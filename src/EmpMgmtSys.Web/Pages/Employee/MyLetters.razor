@@ -1,0 +1,83 @@
+@page "/my-letters"
+@attribute [Authorize]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">📄 My Letters</h1>
+
+@if (letters == null)
+{
+    <div class="loading"><div class="spinner"></div></div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body" style="padding:0;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Subject</th>
+                            <th>Issued By</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (letters.Any())
+                        {
+                            @foreach (var letter in letters)
+                            {
+                                <tr>
+                                    <td><span class="badge badge-info">@letter.LetterType</span></td>
+                                    <td>@letter.Subject</td>
+                                    <td>@letter.IssuedByName</td>
+                                    <td>@letter.IssuedDate.ToString("MMM dd, yyyy")</td>
+                                    <td><button class="btn btn-sm btn-primary" @onclick="() => ViewLetter(letter)">View</button></td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="5" class="text-center" style="color:var(--text-light);">No letters received.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@* View Letter Modal *@
+@if (selectedLetter != null)
+{
+    <div class="modal-overlay" @onclick="() => selectedLetter = null">
+        <div class="modal-content" @onclick:stopPropagation>
+            <div class="modal-header">
+                <h3>@selectedLetter.Subject</h3>
+                <button class="modal-close" @onclick="() => selectedLetter = null">&times;</button>
+            </div>
+            <div style="font-size:0.85rem;color:var(--text-light);margin-bottom:1rem;">
+                <strong>Type:</strong> @selectedLetter.LetterType | 
+                <strong>Issued by:</strong> @selectedLetter.IssuedByName |
+                <strong>Date:</strong> @selectedLetter.IssuedDate.ToString("MMMM dd, yyyy")
+            </div>
+            <div style="line-height:1.8;white-space:pre-wrap;">@selectedLetter.Body</div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<Letter>? letters;
+    private Letter? selectedLetter;
+
+    protected override async Task OnInitializedAsync()
+    {
+        letters = await ApiService.GetAsync<List<Letter>>("api/letters");
+    }
+
+    private void ViewLetter(Letter letter)
+    {
+        selectedLetter = letter;
+    }
+}

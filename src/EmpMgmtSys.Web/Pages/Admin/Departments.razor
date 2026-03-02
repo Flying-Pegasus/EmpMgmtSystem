@@ -1,0 +1,121 @@
+@page "/admin/departments"
+@attribute [Authorize(Roles = "Admin")]
+@inject IApiService ApiService
+
+<div class="d-flex justify-between align-center mb-2">
+    <h1>🏢 Departments</h1>
+    <button class="btn btn-primary" @onclick="() => { showForm = true; editDept = new Department(); }">+ Add
+        Department</button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <div class="alert alert-success">@message</div>
+    }
+
+    @if (departments == null)
+    {
+        <div class="loading">
+            <div class="spinner"></div>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-body" style="padding:0;">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var dept in departments)
+                            {
+                                <tr>
+                                    <td>@dept.Id</td>
+                                    <td><strong>@dept.Name</strong></td>
+                                    <td>@(dept.Description ?? "—")</td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-sm btn-primary"
+                                                    @onclick="() => EditDepartment(dept)">Edit</button>
+                                            <button class="btn btn-sm btn-danger"
+                                                    @onclick="() => DeleteDepartment(dept.Id)">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (showForm)
+    {
+        <div class="modal-overlay" @onclick="() => showForm = false">
+            <div class="modal-content" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>@(editDept.Id > 0 ? "Edit" : "Add") Department</h3>
+                    <button class="modal-close" @onclick="() => showForm = false">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input class="form-control" @bind="editDept.Name" />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" @bind="editDept.Description"></textarea>
+                </div>
+                <button class="btn btn-primary" @onclick="SaveDepartment">Save</button>
+            </div>
+        </div>
+    }
+
+@code {
+    private List<Department>? departments;
+    private Department editDept = new();
+    private bool showForm;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        departments = await ApiService.GetAsync<List<Department>>("api/departments");
+    }
+
+    private void EditDepartment(Department dept)
+    {
+        editDept = new Department { Id = dept.Id, Name = dept.Name, Description = dept.Description };
+        showForm = true;
+    }
+
+    private async Task SaveDepartment()
+    {
+        if (editDept.Id > 0)
+            await ApiService.PutAsync($"api/departments/{editDept.Id}", editDept);
+        else
+            await ApiService.PostAsync("api/departments", editDept);
+
+        showForm = false;
+        message = "Department saved!";
+        await LoadData();
+    }
+
+    private async Task DeleteDepartment(int id)
+    {
+        await ApiService.DeleteAsync($"api/departments/{id}");
+        message = "Department deleted.";
+        await LoadData();
+    }
+}

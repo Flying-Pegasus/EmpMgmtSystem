@@ -1,0 +1,43 @@
+@page "/announcements"
+@attribute [Authorize]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">📢 Announcements</h1>
+
+@if (announcements == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+}
+else if (!announcements.Any())
+{
+    <div class="card">
+        <div class="card-body text-center" style="color:var(--text-light);">No announcements yet.</div>
+    </div>
+}
+else
+{
+    @foreach (var a in announcements)
+    {
+        <div class="card">
+            <div class="card-header">
+                <span>@a.Title</span>
+                <span style="font-size:0.8rem;color:var(--text-light);font-weight:400;">@a.CreatedAt.ToString("MMMM dd,       yyyy")</span>
+            </div>
+            <div class="card-body">
+                <p style="white-space:pre-wrap;">@a.Content</p>
+                <p style="font-size:0.8rem;color:var(--text-light);margin-top:0.5rem;">Posted by @a.PostedByName</p>
+            </div>
+        </div>
+    }
+}
+
+@code {
+    private List<Announcement>? announcements;
+
+    protected override async Task OnInitializedAsync()
+    {
+        announcements = await ApiService.GetAsync<List<Announcement>>("api/announcements");
+    }
+}

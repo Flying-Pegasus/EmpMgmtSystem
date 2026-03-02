@@ -1,0 +1,73 @@
+@page "/admin/attendance"
+@attribute [Authorize(Roles = "Admin")]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">📊 Attendance Report</h1>
+
+<div class="d-flex align-center gap-2 mb-2">
+    <div class="form-group" style="margin-bottom:0;">
+        <input type="date" class="form-control" @bind="selectedDate" @bind:event="onchange" />
+    </div>
+    <button class="btn btn-primary btn-sm" @onclick="LoadData">Load</button>
+</div>
+
+@if (records == null)
+{
+    <div class="loading"><div class="spinner"></div></div>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+            <span>Attendance for @selectedDate.ToString("MMMM dd, yyyy")</span>
+            <span class="badge badge-success">@records.Count present</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Clock In</th>
+                            <th>Clock Out</th>
+                            <th>Hours Worked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (records.Any())
+                        {
+                            @foreach (var r in records)
+                            {
+                                <tr>
+                                    <td><strong>@r.EmployeeName</strong></td>
+                                    <td>@(r.ClockIn?.ToString("hh:mm tt") ?? "—")</td>
+                                    <td>@(r.ClockOut?.ToString("hh:mm tt") ?? "—")</td>
+                                    <td>@(r.HoursWorked?.ToString("F1") ?? "—")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="4" class="text-center" style="color:var(--text-light);">No records for this date.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private DateTime selectedDate = DateTime.Today;
+    private List<Attendance>? records;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        records = await ApiService.GetAsync<List<Attendance>>($"api/attendance/all?date={selectedDate:yyyy-MM-dd}");
+    }
+}

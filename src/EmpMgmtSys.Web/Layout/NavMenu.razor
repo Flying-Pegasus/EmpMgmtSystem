@@ -1,0 +1,60 @@
+@inject NavigationManager Navigation
+
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h3>EMS</h3>
+        <small>Employee Portal</small>
+    </div>
+    <nav class="sidebar-nav">
+        <NavLink class="nav-item" href="dashboard" Match="NavLinkMatch.All">
+            <span class="nav-icon">📊</span> Dashboard
+        </NavLink>
+
+        <AuthorizeView>
+            <Authorized>
+                <NavLink class="nav-item" href="messages" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">✉️</span> Messages
+                </NavLink>
+                <NavLink class="nav-item" href="leaves" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📅</span> Leaves
+                </NavLink>
+                <NavLink class="nav-item" href="attendance" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">⏰</span> Attendance
+                </NavLink>
+                <NavLink class="nav-item" href="announcements" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📢</span> Announcements
+                </NavLink>
+                <NavLink class="nav-item" href="my-letters" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📄</span> My Letters
+                </NavLink>
+                <NavLink class="nav-item" href="profile" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">👤</span> Profile
+                </NavLink>
+            </Authorized>
+        </AuthorizeView>
+
+        <AuthorizeView Roles="Admin">
+            <Authorized>
+                <div class="nav-section">Admin</div>
+                <NavLink class="nav-item" href="admin/employees" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">👥</span> Employees
+                </NavLink>
+                <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">🏢</span> Departments
+                </NavLink>
+                <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📋</span> Leave Requests
+                </NavLink>
+                <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">✅</span> Approvals
+                </NavLink>
+                <NavLink class="nav-item" href="admin/letters" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📝</span> Issue Letters
+                </NavLink>
+                <NavLink class="nav-item" href="admin/attendance" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📊</span> Attendance Report
+                </NavLink>
+            </Authorized>
+        </AuthorizeView>
+    </nav>
+</div>

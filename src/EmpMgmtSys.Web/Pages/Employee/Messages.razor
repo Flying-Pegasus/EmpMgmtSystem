@@ -1,0 +1,174 @@
+@page "/messages"
+@page "/messages/{View}"
+@attribute [Authorize]
+@inject IApiService ApiService
+
+<div class="d-flex justify-between align-center mb-2">
+    <h1>✉️ Messages</h1>
+    <button class="btn btn-primary" @onclick="() => showCompose = true">+ Compose</button>
+</div>
+
+<div class="d-flex gap-1 mb-2">
+    <button class="btn @(currentView == "inbox" ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick='() => SwitchView("inbox")'>Inbox</button>
+    <button class="btn @(currentView == "sent" ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick='() => SwitchView("sent")'>Sent</button>
+</div>
+
+@if (messages == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body" style="padding:0;">
+            <ul class="message-list">
+                @if (!messages.Any())
+                {
+                    <li class="message-item"><span style="color:var(--text-light);">No messages</span></li>
+                }
+                @foreach (var msg in messages)
+                {
+                    <li class="message-item @(!msg.IsRead && currentView == "inbox" ? "unread" : "")"
+                        @onclick="() => OpenMessage(msg)">
+                        <span class="star @(msg.IsStarred ? "starred" : "")" @onclick:stopPropagation
+                              @onclick="() => ToggleStar(msg.Id)">
+                            @(msg.IsStarred ? "★" : "☆")
+                        </span>
+                        <span class="sender">@(currentView == "inbox" ? msg.SenderName : msg.ReceiverName)</span>
+                        <span class="subject">@msg.Subject — <span style="color:var(--text-light);">@(msg.Body.Length > 60 ?
+                                                    msg.Body[..60] + "..." : msg.Body)</span></span>
+                            <span class="date">@msg.CreatedAt.ToString("MMM dd")</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+
+    @* View Message Modal *@
+    @if (selectedMessage != null)
+    {
+        <div class="modal-overlay" @onclick="() => selectedMessage = null">
+            <div class="modal-content" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>@selectedMessage.Subject</h3>
+                    <button class="modal-close" @onclick="() => selectedMessage = null">&times;</button>
+                </div>
+                <div style="font-size:0.85rem;color:var(--text-light);margin-bottom:1rem;">
+                    <strong>From:</strong> @selectedMessage.SenderName (@selectedMessage.SenderEmail)<br />
+                    <strong>To:</strong> @selectedMessage.ReceiverName (@selectedMessage.ReceiverEmail)<br />
+                    <strong>Date:</strong> @selectedMessage.CreatedAt.ToString("MMMM dd, yyyy hh:mm tt")
+                </div>
+                <div style="line-height:1.8;white-space:pre-wrap;">@selectedMessage.Body</div>
+                <div class="mt-2 d-flex gap-1">
+                    <button class="btn btn-primary btn-sm" @onclick="ReplyToMessage">↩ Reply</button>
+                    <button class="btn btn-danger btn-sm" @onclick="() => DeleteMessage(selectedMessage.Id)">🗑 Delete</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Compose Modal *@
+    @if (showCompose)
+    {
+        <div class="modal-overlay" @onclick="() => showCompose = false">
+            <div class="modal-content" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>Compose Message</h3>
+                    <button class="modal-close" @onclick="() => showCompose = false">&times;</button>
+                </div>
+
+                <div class="form-group">
+                    <label>To (Employee ID)</label>
+                    <InputNumber class="form-control" @bind-Value="composeModel.ReceiverId" />
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <InputText class="form-control" @bind-Value="composeModel.Subject" />
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <InputTextArea class="form-control" @bind-Value="composeModel.Body" rows="6" />
+                </div>
+                <button class="btn btn-primary" @onclick="SendMessage">Send Message</button>
+            </div>
+        </div>
+    }
+
+@code {
+    [Parameter] public string View { get; set; } = "inbox";
+
+    private string currentView = "inbox";
+    private List<Message>? messages;
+    private Message? selectedMessage;
+    private bool showCompose;
+    private ComposeMessageDto composeModel = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        currentView = View ?? "inbox";
+        await LoadMessages();
+    }
+
+    private async Task SwitchView(string view)
+    {
+        currentView = view;
+        await LoadMessages();
+    }
+
+    private async Task LoadMessages()
+    {
+        messages = currentView == "inbox"
+            ? await ApiService.GetAsync<List<Message>>("api/messages/inbox")
+            : await ApiService.GetAsync<List<Message>>("api/messages/sent");
+    }
+
+    private async Task OpenMessage(Message msg)
+    {
+        selectedMessage = await ApiService.GetAsync<Message>($"api/messages/{msg.Id}");
+        if (currentView == "inbox" && !msg.IsRead)
+        {
+            await ApiService.PutAsync($"api/messages/{msg.Id}/read", new { });
+            msg.IsRead = true;
+        }
+    }
+
+    private async Task ToggleStar(int id)
+    {
+        await ApiService.PutAsync($"api/messages/{id}/star", new { });
+        var msg = messages?.FirstOrDefault(m => m.Id == id);
+        if (msg != null) msg.IsStarred = !msg.IsStarred;
+    }
+
+    private async Task SendMessage()
+    {
+        await ApiService.PostAsync("api/messages", composeModel);
+        showCompose = false;
+        composeModel = new();
+        await LoadMessages();
+    }
+
+    private void ReplyToMessage()
+    {
+        if (selectedMessage == null) return;
+        composeModel = new ComposeMessageDto
+        {
+            ReceiverId = selectedMessage.SenderId,
+            Subject = $"Re: {selectedMessage.Subject}",
+            ParentMessageId = selectedMessage.ParentMessageId ?? selectedMessage.Id
+        };
+        selectedMessage = null;
+        showCompose = true;
+    }
+
+    private async Task DeleteMessage(int id)
+    {
+        await ApiService.DeleteAsync($"api/messages/{id}");
+        selectedMessage = null;
+        await LoadMessages();
+    }
+}

@@ -1,0 +1,11 @@
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/bin/Debug/net9.0/EmpMgmtSys.Core.deps.json
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/bin/Debug/net9.0/EmpMgmtSys.Core.dll
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/bin/Debug/net9.0/EmpMgmtSys.Core.pdb
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/EmpMgmtSys.Core.GeneratedMSBuildEditorConfig.editorconfig
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/EmpMgmtSys.Core.AssemblyInfoInputs.cache
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/EmpMgmtSys.Core.AssemblyInfo.cs
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/EmpMgmtSys.Core.csproj.CoreCompileInputs.cache
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/EmpMgmtSys.Core.dll
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/refint/EmpMgmtSys.Core.dll
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/EmpMgmtSys.Core.pdb
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Core/obj/Debug/net9.0/ref/EmpMgmtSys.Core.dll

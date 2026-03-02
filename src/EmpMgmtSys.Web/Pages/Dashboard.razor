@@ -1,0 +1,91 @@
+@page "/dashboard"
+@attribute [Authorize]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">Dashboard</h1>
+
+@if (dashboard == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading dashboard...</p>
+    </div>
+}
+else
+{
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">@dashboard.TotalEmployees</div>
+            <div class="stat-label">Total Employees</div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-value">@dashboard.TodayPresent</div>
+            <div class="stat-label">Present Today</div>
+        </div>
+        <div class="stat-card warning">
+            <div class="stat-value">@dashboard.PendingLeaveRequests</div>
+            <div class="stat-label">Pending Leave Requests</div>
+        </div>
+        <div class="stat-card info">
+            <div class="stat-value">@dashboard.UnreadMessages</div>
+            <div class="stat-label">Unread Messages</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">@dashboard.TotalDepartments</div>
+            <div class="stat-label">Departments</div>
+        </div>
+        <div class="stat-card danger">
+            <div class="stat-value">@dashboard.PendingApprovals</div>
+            <div class="stat-label">Pending Approvals</div>
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <div class="card">
+            <div class="card-header">📢 Recent Announcements</div>
+            <div class="card-body">
+                @if (announcements?.Any() == true)
+                {
+                    @foreach (var a in announcements.Take(5))
+                    {
+                        <div style="margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);">
+                            <strong>@a.Title</strong>
+                            <div style="font-size:0.8rem;color:var(--text-light);">@a.CreatedAt.ToString("MMM dd, yyyy") by
+                                @a.PostedByName</div>
+                                <p style="font-size:0.9rem;margin-top:0.3rem;">@(a.Content.Length > 100 ? a.Content[..100] + "..." :
+                                                        a.Content)</p>
+                                </div>
+                            }
+                        }
+                else
+                        {
+                            <p style="color:var(--text-light);">No announcements yet.</p>
+                        }
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">📅 Quick Actions</div>
+                    <div class="card-body">
+                        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                            <a href="messages" class="btn btn-primary" style="text-align:center;">✉️ Check Messages</a>
+                            <a href="leaves" class="btn btn-success" style="text-align:center;">📅 Apply for Leave</a>
+                            <a href="attendance" class="btn btn-warning" style="text-align:center;">⏰ Mark Attendance</a>
+                            <a href="announcements" class="btn btn-info" style="text-align:center;color:#fff;">📢 View
+                                Announcements</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+@code {
+    private DashboardDto? dashboard;
+    private List<Announcement>? announcements;
+
+    protected override async Task OnInitializedAsync()
+    {
+        dashboard = await ApiService.GetAsync<DashboardDto>("api/dashboard");
+        announcements = await ApiService.GetAsync<List<Announcement>>("api/announcements");
+    }
+}

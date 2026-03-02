@@ -1,0 +1,144 @@
+@page "/leaves"
+@attribute [Authorize]
+@inject IApiService ApiService
+
+<div class="d-flex justify-between align-center mb-2">
+    <h1>📅 My Leaves</h1>
+    <button class="btn btn-primary" @onclick="() => showApply = true">+ Apply for Leave</button>
+</div>
+
+@* Leave Balance *@
+@if (balance != null)
+{
+    <div class="stats-grid" style="margin-bottom:1.5rem;">
+        <div class="stat-card success">
+            <div class="stat-value">@(balance.CasualLeaves - balance.CasualUsed)</div>
+            <div class="stat-label">Casual (@balance.CasualUsed / @balance.CasualLeaves used)</div>
+        </div>
+        <div class="stat-card info">
+            <div class="stat-value">@(balance.SickLeaves - balance.SickUsed)</div>
+            <div class="stat-label">Sick (@balance.SickUsed / @balance.SickLeaves used)</div>
+        </div>
+        <div class="stat-card warning">
+            <div class="stat-value">@(balance.EarnedLeaves - balance.EarnedUsed)</div>
+            <div class="stat-label">Earned (@balance.EarnedUsed / @balance.EarnedLeaves used)</div>
+        </div>
+    </div>
+}
+
+@* Leave History *@
+<div class="card">
+    <div class="card-header">Leave History</div>
+    <div class="card-body" style="padding:0;">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Days</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (leaves?.Any() == true)
+                    {
+                        @foreach (var leave in leaves)
+                        {
+                            <tr>
+                                <td>@leave.LeaveType</td>
+                                <td>@leave.StartDate.ToString("MMM dd, yyyy")</td>
+                                <td>@leave.EndDate.ToString("MMM dd, yyyy")</td>
+                                <td>@leave.TotalDays</td>
+                                <td>@leave.Reason</td>
+                                <td>
+                                    <span class="badge @GetStatusBadge(leave.Status)">@leave.Status</span>
+                                </td>
+                                <td>@(leave.AdminRemarks ?? "—")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="7" class="text-center" style="color:var(--text-light);">No leave requests yet.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* Apply Leave Modal *@
+@if (showApply)
+{
+    <div class="modal-overlay" @onclick="() => showApply = false">
+        <div class="modal-content" @onclick:stopPropagation>
+            <div class="modal-header">
+                <h3>Apply for Leave</h3>
+                <button class="modal-close" @onclick="() => showApply = false">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label>Leave Type</label>
+                <select class="form-control" @bind="leaveModel.LeaveType">
+                    @foreach (var type in Enum.GetValues<LeaveType>())
+                    {
+                        <option value="@type">@type</option>
+                    }
+                </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <InputDate class="form-control" @bind-Value="leaveModel.StartDate" />
+                </div>
+                <div class="form-group">
+                    <label>End Date</label>
+                    <InputDate class="form-control" @bind-Value="leaveModel.EndDate" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Reason</label>
+                <InputTextArea class="form-control" @bind-Value="leaveModel.Reason" rows="3" />
+            </div>
+            <button class="btn btn-primary" @onclick="SubmitLeave">Submit Request</button>
+        </div>
+    </div>
+}
+
+@code {
+    private List<LeaveRequest>? leaves;
+    private LeaveBalance? balance;
+    private bool showApply;
+    private LeaveRequestDto leaveModel = new() { StartDate = DateTime.Today, EndDate = DateTime.Today };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        leaves = await ApiService.GetAsync<List<LeaveRequest>>("api/leaves");
+        balance = await ApiService.GetAsync<LeaveBalance>("api/leaves/balance");
+    }
+
+    private async Task SubmitLeave()
+    {
+        await ApiService.PostAsync("api/leaves", leaveModel);
+        showApply = false;
+        leaveModel = new() { StartDate = DateTime.Today, EndDate = DateTime.Today };
+        await LoadData();
+    }
+
+    private string GetStatusBadge(LeaveStatus status) => status switch
+    {
+        LeaveStatus.Pending => "badge-pending",
+        LeaveStatus.Approved => "badge-approved",
+        LeaveStatus.Rejected => "badge-rejected",
+        _ => "badge-info"
+    };
+}

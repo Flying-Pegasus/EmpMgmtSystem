@@ -1,0 +1,110 @@
+@page "/admin/leave-requests"
+@attribute [Authorize(Roles = "Admin")]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">📋 Leave Requests</h1>
+
+<div class="d-flex gap-1 mb-2">
+    <button class="btn @(showPending ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick="() => { showPending = true; LoadData(); }">Pending</button>
+    <button class="btn @(!showPending ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick="() => { showPending = false; LoadData(); }">All</button>
+</div>
+
+@if (leaves == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body" style="padding:0;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Days</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var leave in leaves)
+                        {
+                            <tr>
+                                <td><strong>@leave.ApplicantName</strong></td>
+                                <td>@leave.LeaveType</td>
+                                <td>@leave.StartDate.ToString("MMM dd")</td>
+                                <td>@leave.EndDate.ToString("MMM dd")</td>
+                                <td>@leave.TotalDays</td>
+                                <td>@leave.Reason</td>
+                                <td>
+                                    <span class="badge @GetStatusBadge(leave.Status)">@leave.Status</span>
+                                </td>
+                                <td>
+                                    @if (leave.Status == LeaveStatus.Pending)
+                                    {
+                                        <div class="btn-group">
+                                            <button class="btn btn-sm btn-success"
+                                                    @onclick="() => TakeAction(leave.Id, LeaveStatus.Approved)">Approve</button>
+                                            <button class="btn btn-sm btn-danger"
+                                                    @onclick="() => TakeAction(leave.Id, LeaveStatus.Rejected)">Reject</button>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:var(--text-light);">—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<LeaveRequest>? leaves;
+    private bool showPending = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        leaves = showPending
+            ? await ApiService.GetAsync<List<LeaveRequest>>("api/leaves/pending")
+            : await ApiService.GetAsync<List<LeaveRequest>>("api/leaves/all");
+    }
+
+    private async Task TakeAction(int id, LeaveStatus status)
+    {
+        var action = new LeaveActionDto
+        {
+            Status = status,
+            AdminRemarks = status == LeaveStatus.Approved ? "Approved" :
+"Rejected by admin"
+        };
+        await ApiService.PutAsync($"api/leaves/{id}/action", action);
+        await LoadData();
+    }
+
+    private string GetStatusBadge(LeaveStatus status) => status switch
+    {
+        LeaveStatus.Pending => "badge-pending",
+        LeaveStatus.Approved => "badge-approved",
+        LeaveStatus.Rejected => "badge-rejected",
+        _ => "badge-info"
+    };
+}

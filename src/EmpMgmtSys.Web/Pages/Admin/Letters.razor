@@ -1,0 +1,136 @@
+@page "/admin/letters"
+@attribute [Authorize(Roles = "Admin")]
+@inject IApiService ApiService
+
+<div class="d-flex justify-between align-center mb-2">
+    <h1>📝 Issue Letters</h1>
+    <button class="btn btn-primary" @onclick="() => showForm = true">+ Issue New Letter</button>
+</div>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success">@message</div>
+}
+
+@if (letters == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body" style="padding:0;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Subject</th>
+                            <th>Issued To</th>
+                            <th>Issued By</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var letter in letters)
+                        {
+                            <tr>
+                                <td><span class="badge badge-info">@letter.LetterType</span></td>
+                                <td>@letter.Subject</td>
+                                <td>@letter.IssuedToName</td>
+                                <td>@letter.IssuedByName</td>
+                                <td>@letter.IssuedDate.ToString("MMM dd, yyyy")</td>
+                                <td><button class="btn btn-sm btn-primary"
+                                                @onclick="() => selectedLetter = letter">View</button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Issue Letter Form *@
+    @if (showForm)
+    {
+        <div class="modal-overlay" @onclick="() => showForm = false">
+            <div class="modal-content" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>Issue Letter</h3>
+                    <button class="modal-close" @onclick="() => showForm = false">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label>Employee ID</label>
+                    <InputNumber class="form-control" @bind-Value="letterModel.IssuedToUserId" />
+                </div>
+                <div class="form-group">
+                    <label>Letter Type</label>
+                    <select class="form-control" @bind="letterModel.LetterType">
+                        @foreach (var type in Enum.GetValues<LetterType>())
+                        {
+                            <option value="@type">@type</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input class="form-control" @bind="letterModel.Subject" />
+                </div>
+                <div class="form-group">
+                    <label>Body</label>
+                    <textarea class="form-control" @bind="letterModel.Body" rows="8"></textarea>
+                </div>
+                <button class="btn btn-primary" @onclick="IssueLetter">Issue Letter</button>
+            </div>
+        </div>
+    }
+
+    @* View Letter Modal *@
+    @if (selectedLetter != null)
+    {
+        <div class="modal-overlay" @onclick="() => selectedLetter = null">
+            <div class="modal-content" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>@selectedLetter.Subject</h3>
+                    <button class="modal-close" @onclick="() => selectedLetter = null">&times;</button>
+                </div>
+                <div style="font-size:0.85rem;color:var(--text-light);margin-bottom:1rem;">
+                    <strong>To:</strong> @selectedLetter.IssuedToName |
+                    <strong>Type:</strong> @selectedLetter.LetterType |
+                    <strong>Date:</strong> @selectedLetter.IssuedDate.ToString("MMMM dd, yyyy")
+                </div>
+                <div style="line-height:1.8;white-space:pre-wrap;">@selectedLetter.Body</div>
+            </div>
+        </div>
+    }
+
+@code {
+    private List<Letter>? letters;
+    private CreateLetterDto letterModel = new();
+    private Letter? selectedLetter;
+    private bool showForm;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        letters = await ApiService.GetAsync<List<Letter>>("api/letters/all");
+    }
+
+    private async Task IssueLetter()
+    {
+        await ApiService.PostAsync("api/letters", letterModel);
+        showForm = false;
+        letterModel = new();
+        message = "Letter issued!";
+        await LoadData();
+    }
+}

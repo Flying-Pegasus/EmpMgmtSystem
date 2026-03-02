@@ -1,0 +1,105 @@
+@page "/register"
+@layout MainLayout
+@inject IAuthService AuthService
+@inject IApiService ApiService
+@inject NavigationManager Navigation
+
+<div class="auth-card">
+    <h2>📝 Register</h2>
+    <p class="subtitle">Create your employee account</p>
+
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <div class="alert @(isSuccess ? "alert-success" : "alert-danger")">@message</div>
+    }
+
+    <EditForm Model="registerModel" OnValidSubmit="HandleRegister">
+        <DataAnnotationsValidator />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+                <label>First Name</label>
+                <InputText class="form-control" @bind-Value="registerModel.FirstName" />
+                <ValidationMessage For="@(() => registerModel.FirstName)" />
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <InputText class="form-control" @bind-Value="registerModel.LastName" />
+                <ValidationMessage For="@(() => registerModel.LastName)" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <InputText class="form-control" @bind-Value="registerModel.Email" placeholder="your@email.com" />
+            <ValidationMessage For="@(() => registerModel.Email)" />
+        </div>
+
+        <div class="form-group">
+            <label>Phone</label>
+            <InputText class="form-control" @bind-Value="registerModel.Phone" placeholder="+91-XXXXXXXXXX" />
+        </div>
+
+        <div class="form-group">
+            <label>Job Title</label>
+            <InputText class="form-control" @bind-Value="registerModel.JobTitle" placeholder="e.g. Software Engineer" />
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <InputNumber class="form-control" @bind-Value="registerModel.DepartmentId" />
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <InputText class="form-control" @bind-Value="registerModel.Password" type="password"
+                       placeholder="Min 6 characters" />
+            <ValidationMessage For="@(() => registerModel.Password)" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;" disabled="@isLoading">
+            @(isLoading ? "Registering..." : "Register")
+        </button>
+    </EditForm>
+
+    <p class="text-center mt-2" style="font-size:0.9rem; color:var(--text-light);">
+        Already have an account? <a href="login" style="color:var(--primary);">Login here</a>
+    </p>
+</div>
+
+@code {
+    private RegisterDto registerModel = new();
+    private string? message;
+    private bool isSuccess;
+    private bool isLoading;
+
+    private async Task HandleRegister()
+    {
+        isLoading = true;
+        message = null;
+
+        try
+        {
+            var success = await AuthService.Register(registerModel);
+            if (success)
+            {
+                isSuccess = true;
+                message = "Registration successful! Please wait for admin approval.";
+            }
+            else
+            {
+                isSuccess = false;
+                message = "Registration failed. Email may already be taken.";
+            }
+        }
+        catch
+        {
+            isSuccess = false;
+            message = "An error occurred. Please try again.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

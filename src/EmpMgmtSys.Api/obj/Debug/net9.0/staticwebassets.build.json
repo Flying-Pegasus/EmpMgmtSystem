@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "Sb+CjFf1BV6nd0Dwom5CG5r25W6zM4Jqzvhdhgm1Wdk=",
+  "Source": "EmpMgmtSys.Api",
+  "BasePath": "_content/EmpMgmtSys.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

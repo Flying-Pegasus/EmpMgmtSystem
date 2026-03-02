@@ -1,0 +1,111 @@
+@page "/profile"
+@attribute [Authorize]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">👤 My Profile</h1>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert @(isSuccess ? "alert-success" : "alert-danger")">@message</div>
+}
+
+@if (user == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+}
+else
+{
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <div class="card">
+            <div class="card-header">Profile Information</div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input class="form-control" @bind="profileModel.FirstName" />
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input class="form-control" @bind="profileModel.LastName" />
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input class="form-control" @bind="profileModel.Phone" />
+                </div>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input class="form-control" @bind="profileModel.JobTitle" />
+                </div>
+                <button class="btn btn-primary" @onclick="UpdateProfile">Save Changes</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="card">
+                <div class="card-header">Account Details</div>
+                <div class="card-body">
+                    <p><strong>Email:</strong> @user.Email</p>
+                    <p><strong>Role:</strong> <span class="badge badge-admin">@user.Role</span></p>
+                    <p><strong>Status:</strong> <span class="badge badge-success">@user.Status</span></p>
+                    <p><strong>Department:</strong> @(user.DepartmentName ?? "Not assigned")</p>
+                    <p><strong>Joined:</strong> @user.DateOfJoining.ToString("MMMM dd, yyyy")</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Change Password</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" class="form-control" @bind="changePasswordModel.CurrentPassword" />
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" class="form-control" @bind="changePasswordModel.NewPassword" />
+                    </div>
+                    <button class="btn btn-warning" @onclick="ChangePassword">Change Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private User? user;
+    private UpdateProfileDto profileModel = new();
+    private ChangePasswordDto changePasswordModel = new();
+    private string? message;
+    private bool isSuccess;
+
+    protected override async Task OnInitializedAsync()
+    {
+        user = await ApiService.GetAsync<User>("api/employees/profile");
+        if (user != null)
+        {
+            profileModel = new UpdateProfileDto
+            {
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Phone = user.Phone,
+                JobTitle = user.JobTitle,
+                DepartmentId = user.DepartmentId
+            };
+        }
+    }
+
+    private async Task UpdateProfile()
+    {
+        var response = await ApiService.PutAsync("api/employees/profile", profileModel);
+        isSuccess = response.IsSuccessStatusCode;
+        message = isSuccess ? "Profile updated!" : "Failed to update.";
+    }
+
+    private async Task ChangePassword()
+    {
+        var response = await ApiService.PostAsync("api/auth/change-password", changePasswordModel);
+        isSuccess = response.IsSuccessStatusCode;
+        message = isSuccess ? "Password changed!" : "Failed. Check current password.";
+        changePasswordModel = new();
+    }
+}

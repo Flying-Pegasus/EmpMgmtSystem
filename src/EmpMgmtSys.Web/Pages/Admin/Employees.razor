@@ -1,0 +1,81 @@
+@page "/admin/employees"
+@attribute [Authorize(Roles = "Admin")]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">👥 Employee Directory</h1>
+
+<div class="form-group" style="max-width:300px;margin-bottom:1rem;">
+    <input class="form-control" placeholder="🔍 Search employees..." @bind="searchTerm" @bind:event="oninput" />
+</div>
+
+@if (employees == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body" style="padding:0;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Job Title</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var emp in FilteredEmployees)
+                        {
+                            <tr>
+                                <td>@emp.Id</td>
+                                <td><strong>@emp.FullName</strong></td>
+                                <td>@emp.Email</td>
+                                <td>@(emp.DepartmentName ?? "—")</td>
+                                <td>@(emp.JobTitle ?? "—")</td>
+                                <td><span class="badge badge-admin">@emp.Role</span></td>
+                                <td>
+                                    <span class="badge @GetStatusBadge(emp.Status)">@emp.Status</span>
+                                </td>
+                                <td>@emp.DateOfJoining.ToString("MMM dd, yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<User>? employees;
+    private string searchTerm = "";
+
+    private IEnumerable<User> FilteredEmployees =>
+        employees?.Where(e =>
+            e.FullName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+            e.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+            (e.DepartmentName ?? "").Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+        ) ?? Enumerable.Empty<User>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        employees = await ApiService.GetAsync<List<User>>("api/employees");
+    }
+
+    private string GetStatusBadge(AccountStatus status) => status switch
+    {
+        AccountStatus.Active => "badge-success",
+        AccountStatus.PendingApproval => "badge-pending",
+        AccountStatus.Suspended => "badge-danger",
+        _ => "badge-info"
+    };
+}
