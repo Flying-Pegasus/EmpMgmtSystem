@@ -301,8 +301,8 @@
       ]
     },
     {
-      "Route": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm",
+      "Route": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb",
+      "AssetFile": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -315,168 +315,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "26901"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/wasm"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 16:19:31 GMT"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "l5wofsw4p1"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU="
-        },
-        {
-          "Name": "label",
-          "Value": "_framework/EmpMgmtSys.Core.wasm"
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000096599691"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "10351"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/wasm"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"IKL8CFbn9kgf3UVtBfJduYp1CciAD6WOAtPFglg7DWM=\""
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 16:19:32 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "l5wofsw4p1"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU="
-        },
-        {
-          "Name": "label",
-          "Value": "_framework/EmpMgmtSys.Core.wasm"
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "10351"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/wasm"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"IKL8CFbn9kgf3UVtBfJduYp1CciAD6WOAtPFglg7DWM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 16:19:32 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "l5wofsw4p1"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-IKL8CFbn9kgf3UVtBfJduYp1CciAD6WOAtPFglg7DWM="
-        },
-        {
-          "Name": "label",
-          "Value": "_framework/EmpMgmtSys.Core.wasm.gz"
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Core.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "19792"
+          "Value": "19992"
         },
         {
           "Name": "Content-Type",
@@ -484,158 +323,21 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE=\""
+          "Value": "\"8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 17:54:26 GMT"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE="
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Core.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000099383820"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "10061"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/octet-stream"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"zC9vBKyPCcOLa32YoSFforA6wdKSdmJggLRs1FohDCY=\""
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE="
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Core.pdb.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "10061"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/octet-stream"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"zC9vBKyPCcOLa32YoSFforA6wdKSdmJggLRs1FohDCY=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-zC9vBKyPCcOLa32YoSFforA6wdKSdmJggLRs1FohDCY="
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "19792"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/octet-stream"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 17:54:26 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:24 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "uu89vsn4m5"
+          "Value": "gw6c2vhnnl"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE="
+          "Value": "sha256-8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI="
         },
         {
           "Name": "label",
@@ -644,13 +346,13 @@
       ]
     },
     {
-      "Route": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb.gz",
+      "Route": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb",
+      "AssetFile": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000099383820"
+          "Quality": "0.000097933601"
         }
       ],
       "ResponseHeaders": [
@@ -668,7 +370,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "10061"
+          "Value": "10210"
         },
         {
           "Name": "Content-Type",
@@ -676,15 +378,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"zC9vBKyPCcOLa32YoSFforA6wdKSdmJggLRs1FohDCY=\""
+          "Value": "\"M8f7vGx1dItjvZgEZEBy3p8Q5HIio6G12dftvjCYuv4=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE=\""
+          "Value": "W/\"8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -694,11 +396,11 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "uu89vsn4m5"
+          "Value": "gw6c2vhnnl"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-FnSIf3wzg94rr1tLaEYaOPUyDrEEMjHuvtdeEXukvUE="
+          "Value": "sha256-8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI="
         },
         {
           "Name": "label",
@@ -707,8 +409,8 @@
       ]
     },
     {
-      "Route": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Core.uu89vsn4m5.pdb.gz",
+      "Route": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -725,7 +427,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "10061"
+          "Value": "10210"
         },
         {
           "Name": "Content-Type",
@@ -733,11 +435,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"zC9vBKyPCcOLa32YoSFforA6wdKSdmJggLRs1FohDCY=\""
+          "Value": "\"M8f7vGx1dItjvZgEZEBy3p8Q5HIio6G12dftvjCYuv4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -747,11 +449,11 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "uu89vsn4m5"
+          "Value": "gw6c2vhnnl"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-zC9vBKyPCcOLa32YoSFforA6wdKSdmJggLRs1FohDCY="
+          "Value": "sha256-M8f7vGx1dItjvZgEZEBy3p8Q5HIio6G12dftvjCYuv4="
         },
         {
           "Name": "label",
@@ -760,8 +462,306 @@
       ]
     },
     {
+      "Route": "_framework/EmpMgmtSys.Core.pdb",
+      "AssetFile": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "19992"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:24 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI="
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Core.pdb",
+      "AssetFile": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000097933601"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10210"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"M8f7vGx1dItjvZgEZEBy3p8Q5HIio6G12dftvjCYuv4=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-8Js4RVbhPXwp2hvZdTOak6jBhmtn1KdiwjIXyx/LmWI="
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Core.pdb.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Core.gw6c2vhnnl.pdb.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10210"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"M8f7vGx1dItjvZgEZEBy3p8Q5HIio6G12dftvjCYuv4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-M8f7vGx1dItjvZgEZEBy3p8Q5HIio6G12dftvjCYuv4="
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm",
+      "AssetFile": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "26901"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/wasm"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:36 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tcuchnfhw4"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI="
+        },
+        {
+          "Name": "label",
+          "Value": "_framework/EmpMgmtSys.Core.wasm"
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm",
+      "AssetFile": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000095675469"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10451"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/wasm"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"JZx+RtgG9B49xVeTHe/O8bQQQMVVrg+NMnDdiwGEjTM=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tcuchnfhw4"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI="
+        },
+        {
+          "Name": "label",
+          "Value": "_framework/EmpMgmtSys.Core.wasm"
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10451"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/wasm"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"JZx+RtgG9B49xVeTHe/O8bQQQMVVrg+NMnDdiwGEjTM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tcuchnfhw4"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-JZx+RtgG9B49xVeTHe/O8bQQQMVVrg+NMnDdiwGEjTM="
+        },
+        {
+          "Name": "label",
+          "Value": "_framework/EmpMgmtSys.Core.wasm.gz"
+        }
+      ]
+    },
+    {
       "Route": "_framework/EmpMgmtSys.Core.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm",
+      "AssetFile": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -782,28 +782,28 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU=\""
+          "Value": "\"Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 16:19:31 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:36 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU="
+          "Value": "sha256-Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI="
         }
       ]
     },
     {
       "Route": "_framework/EmpMgmtSys.Core.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000096599691"
+          "Quality": "0.000095675469"
         }
       ],
       "ResponseHeaders": [
@@ -821,7 +821,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "10351"
+          "Value": "10451"
         },
         {
           "Name": "Content-Type",
@@ -829,15 +829,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"IKL8CFbn9kgf3UVtBfJduYp1CciAD6WOAtPFglg7DWM=\""
+          "Value": "\"JZx+RtgG9B49xVeTHe/O8bQQQMVVrg+NMnDdiwGEjTM=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU=\""
+          "Value": "W/\"Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 16:19:32 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -847,13 +847,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-yRfk8tVs65d7s3OD//0vVZpdo+JT+4PA3fe3PJdJKGU="
+          "Value": "sha256-Uz7KA1vmu6jdlw+57W74VbYXCyDmT9Z7fyzVSBV2WBI="
         }
       ]
     },
     {
       "Route": "_framework/EmpMgmtSys.Core.wasm.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Core.l5wofsw4p1.wasm.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Core.tcuchnfhw4.wasm.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -870,7 +870,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "10351"
+          "Value": "10451"
         },
         {
           "Name": "Content-Type",
@@ -878,11 +878,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"IKL8CFbn9kgf3UVtBfJduYp1CciAD6WOAtPFglg7DWM=\""
+          "Value": "\"JZx+RtgG9B49xVeTHe/O8bQQQMVVrg+NMnDdiwGEjTM=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 16:19:32 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -892,13 +892,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-IKL8CFbn9kgf3UVtBfJduYp1CciAD6WOAtPFglg7DWM="
+          "Value": "sha256-JZx+RtgG9B49xVeTHe/O8bQQQMVVrg+NMnDdiwGEjTM="
         }
       ]
     },
     {
-      "Route": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm",
+      "Route": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb",
+      "AssetFile": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -911,168 +911,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "132885"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/wasm"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:20 GMT"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "2dr46sphuq"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM="
-        },
-        {
-          "Name": "label",
-          "Value": "_framework/EmpMgmtSys.Web.wasm"
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000022691173"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "44069"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/wasm"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"bvScSyQBCycUvp+CnyDZkD2glIqbni4KIxmb/BUFh1c=\""
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "2dr46sphuq"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM="
-        },
-        {
-          "Name": "label",
-          "Value": "_framework/EmpMgmtSys.Web.wasm"
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "44069"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "application/wasm"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"bvScSyQBCycUvp+CnyDZkD2glIqbni4KIxmb/BUFh1c=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "2dr46sphuq"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-bvScSyQBCycUvp+CnyDZkD2glIqbni4KIxmb/BUFh1c="
-        },
-        {
-          "Name": "label",
-          "Value": "_framework/EmpMgmtSys.Web.wasm.gz"
-        }
-      ]
-    },
-    {
-      "Route": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "88744"
+          "Value": "89000"
         },
         {
           "Name": "Content-Type",
@@ -1080,21 +919,21 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ=\""
+          "Value": "\"9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:20 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:36 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "8x1n4uyg9g"
+          "Value": "g5386b3jzy"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ="
+          "Value": "sha256-9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg="
         },
         {
           "Name": "label",
@@ -1103,13 +942,13 @@
       ]
     },
     {
-      "Route": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb.gz",
+      "Route": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb",
+      "AssetFile": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000014509787"
+          "Quality": "0.000014452120"
         }
       ],
       "ResponseHeaders": [
@@ -1127,7 +966,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "68918"
+          "Value": "69193"
         },
         {
           "Name": "Content-Type",
@@ -1135,15 +974,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"KoJcoq+/6Vj8CyX7ErgNoAOWUERbRS1bxN2uob6hhl4=\""
+          "Value": "\"5NKBRXTNUvVt1cuA0R5nPU/yTRKSYd6hgIIRoarZ0gc=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ=\""
+          "Value": "W/\"9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -1153,11 +992,11 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "8x1n4uyg9g"
+          "Value": "g5386b3jzy"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ="
+          "Value": "sha256-9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg="
         },
         {
           "Name": "label",
@@ -1166,8 +1005,8 @@
       ]
     },
     {
-      "Route": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb.gz",
+      "Route": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -1184,7 +1023,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "68918"
+          "Value": "69193"
         },
         {
           "Name": "Content-Type",
@@ -1192,11 +1031,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"KoJcoq+/6Vj8CyX7ErgNoAOWUERbRS1bxN2uob6hhl4=\""
+          "Value": "\"5NKBRXTNUvVt1cuA0R5nPU/yTRKSYd6hgIIRoarZ0gc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -1206,11 +1045,11 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "8x1n4uyg9g"
+          "Value": "g5386b3jzy"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-KoJcoq+/6Vj8CyX7ErgNoAOWUERbRS1bxN2uob6hhl4="
+          "Value": "sha256-5NKBRXTNUvVt1cuA0R5nPU/yTRKSYd6hgIIRoarZ0gc="
         },
         {
           "Name": "label",
@@ -1220,7 +1059,7 @@
     },
     {
       "Route": "_framework/EmpMgmtSys.Web.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb",
+      "AssetFile": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -1233,7 +1072,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "88744"
+          "Value": "89000"
         },
         {
           "Name": "Content-Type",
@@ -1241,28 +1080,28 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ=\""
+          "Value": "\"9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:20 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:36 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ="
+          "Value": "sha256-9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg="
         }
       ]
     },
     {
       "Route": "_framework/EmpMgmtSys.Web.pdb",
-      "AssetFile": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000014509787"
+          "Quality": "0.000014452120"
         }
       ],
       "ResponseHeaders": [
@@ -1280,7 +1119,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "68918"
+          "Value": "69193"
         },
         {
           "Name": "Content-Type",
@@ -1288,15 +1127,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"KoJcoq+/6Vj8CyX7ErgNoAOWUERbRS1bxN2uob6hhl4=\""
+          "Value": "\"5NKBRXTNUvVt1cuA0R5nPU/yTRKSYd6hgIIRoarZ0gc=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ=\""
+          "Value": "W/\"9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -1306,13 +1145,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-fEVTjHYsdLRkqprsoOvrYqmD2bYb+wwNatvQjkwIhbQ="
+          "Value": "sha256-9IP75ujTN5QmYzyMzcqyUk0zhpnSaPz3QOl0ZC7TVTg="
         }
       ]
     },
     {
       "Route": "_framework/EmpMgmtSys.Web.pdb.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Web.8x1n4uyg9g.pdb.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Web.g5386b3jzy.pdb.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -1329,7 +1168,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "68918"
+          "Value": "69193"
         },
         {
           "Name": "Content-Type",
@@ -1337,11 +1176,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"KoJcoq+/6Vj8CyX7ErgNoAOWUERbRS1bxN2uob6hhl4=\""
+          "Value": "\"5NKBRXTNUvVt1cuA0R5nPU/yTRKSYd6hgIIRoarZ0gc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -1351,13 +1190,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-KoJcoq+/6Vj8CyX7ErgNoAOWUERbRS1bxN2uob6hhl4="
+          "Value": "sha256-5NKBRXTNUvVt1cuA0R5nPU/yTRKSYd6hgIIRoarZ0gc="
         }
       ]
     },
     {
       "Route": "_framework/EmpMgmtSys.Web.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm",
+      "AssetFile": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -1378,28 +1217,28 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM=\""
+          "Value": "\"PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:20 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:36 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM="
+          "Value": "sha256-PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o="
         }
       ]
     },
     {
       "Route": "_framework/EmpMgmtSys.Web.wasm",
-      "AssetFile": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000022691173"
+          "Quality": "0.000022629042"
         }
       ],
       "ResponseHeaders": [
@@ -1417,7 +1256,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "44069"
+          "Value": "44190"
         },
         {
           "Name": "Content-Type",
@@ -1425,15 +1264,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"bvScSyQBCycUvp+CnyDZkD2glIqbni4KIxmb/BUFh1c=\""
+          "Value": "\"CpoYoBnRKosiiL7JD3nxyjxY2KwTVnJ1tf4umq6K5pk=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM=\""
+          "Value": "W/\"PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -1443,13 +1282,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-hukXDxioZWkbq1PZfpiDxFmU7Ia71Uq+nNMCp5zunZM="
+          "Value": "sha256-PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o="
         }
       ]
     },
     {
       "Route": "_framework/EmpMgmtSys.Web.wasm.gz",
-      "AssetFile": "_framework/EmpMgmtSys.Web.2dr46sphuq.wasm.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -1466,7 +1305,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "44069"
+          "Value": "44190"
         },
         {
           "Name": "Content-Type",
@@ -1474,11 +1313,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"bvScSyQBCycUvp+CnyDZkD2glIqbni4KIxmb/BUFh1c=\""
+          "Value": "\"CpoYoBnRKosiiL7JD3nxyjxY2KwTVnJ1tf4umq6K5pk=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -1488,7 +1327,168 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-bvScSyQBCycUvp+CnyDZkD2glIqbni4KIxmb/BUFh1c="
+          "Value": "sha256-CpoYoBnRKosiiL7JD3nxyjxY2KwTVnJ1tf4umq6K5pk="
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm",
+      "AssetFile": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "132885"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/wasm"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:36 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xoor2ikhup"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o="
+        },
+        {
+          "Name": "label",
+          "Value": "_framework/EmpMgmtSys.Web.wasm"
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm",
+      "AssetFile": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000022629042"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "44190"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/wasm"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CpoYoBnRKosiiL7JD3nxyjxY2KwTVnJ1tf4umq6K5pk=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xoor2ikhup"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-PwDIqya0kjeKXsleTr/xzDbCICZz+ci76XkcinuZA4o="
+        },
+        {
+          "Name": "label",
+          "Value": "_framework/EmpMgmtSys.Web.wasm"
+        }
+      ]
+    },
+    {
+      "Route": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm.gz",
+      "AssetFile": "_framework/EmpMgmtSys.Web.xoor2ikhup.wasm.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "44190"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/wasm"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CpoYoBnRKosiiL7JD3nxyjxY2KwTVnJ1tf4umq6K5pk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xoor2ikhup"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-CpoYoBnRKosiiL7JD3nxyjxY2KwTVnJ1tf4umq6K5pk="
+        },
+        {
+          "Name": "label",
+          "Value": "_framework/EmpMgmtSys.Web.wasm.gz"
         }
       ]
     },
@@ -59625,17 +59625,17 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"TT0SEjYcPggl/f5+hVPasviMgq+6Twad8LaMYefkRwY=\""
+          "Value": "\"YYFu943MyfujLIWUGTouGkn3FtHn/rfk+yCusMa87hI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:39 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:44 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-TT0SEjYcPggl/f5+hVPasviMgq+6Twad8LaMYefkRwY="
+          "Value": "sha256-YYFu943MyfujLIWUGTouGkn3FtHn/rfk+yCusMa87hI="
         }
       ]
     },
@@ -59672,15 +59672,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"cY0ha3Q6S5XFUe9Yx5B5rzoIiyQHC3woLvsX6R2+QQ0=\""
+          "Value": "\"czh4sP77cbSDy2lHx4/D5gMmdv7VNNkHcFDPd+IalVI=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"TT0SEjYcPggl/f5+hVPasviMgq+6Twad8LaMYefkRwY=\""
+          "Value": "W/\"YYFu943MyfujLIWUGTouGkn3FtHn/rfk+yCusMa87hI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -59690,7 +59690,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-TT0SEjYcPggl/f5+hVPasviMgq+6Twad8LaMYefkRwY="
+          "Value": "sha256-YYFu943MyfujLIWUGTouGkn3FtHn/rfk+yCusMa87hI="
         }
       ]
     },
@@ -59721,11 +59721,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"cY0ha3Q6S5XFUe9Yx5B5rzoIiyQHC3woLvsX6R2+QQ0=\""
+          "Value": "\"czh4sP77cbSDy2lHx4/D5gMmdv7VNNkHcFDPd+IalVI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 02 Mar 2026 18:03:21 GMT"
+          "Value": "Thu, 05 Mar 2026 08:52:37 GMT"
         },
         {
           "Name": "Vary",
@@ -59735,7 +59735,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-cY0ha3Q6S5XFUe9Yx5B5rzoIiyQHC3woLvsX6R2+QQ0="
+          "Value": "sha256-czh4sP77cbSDy2lHx4/D5gMmdv7VNNkHcFDPd+IalVI="
         }
       ]
     },

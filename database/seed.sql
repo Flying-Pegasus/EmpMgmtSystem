@@ -7,6 +7,18 @@ USE EmpMgmtSysDb;
 GO
 
 -- ============================================
+-- CLEANUP: Truncate existing data (if re-running)
+-- ============================================
+DELETE FROM Messages;
+DELETE FROM Attendance;
+DELETE FROM LeaveRequests;
+DELETE FROM LeaveBalances;
+DELETE FROM Letters;
+DELETE FROM Announcements;
+DELETE FROM Users;
+GO
+
+-- ============================================
 -- Seed Departments
 -- ============================================
 INSERT INTO Departments
@@ -28,7 +40,7 @@ INSERT INTO Users
 VALUES
     (
         'admin@empmgmt.com',
-        '$2a$11$K7k4F9G8H3J5L2M1N0P4R.abcdefghijklmnopqrstuvwxyz012345',
+        '$2a$11$tfU1Whrtr4kf71CNWFCg3ug22MKmAKw9nAft/qNaLDjMtQBfuJpyG',
         'System',
         'Admin',
         '+91-9999999999',
@@ -47,10 +59,10 @@ GO
 INSERT INTO Users
     (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, DateOfJoining)
 VALUES
-    ('john.doe@empmgmt.com', '$2a$11$K7k4F9G8H3J5L2M1N0P4R.abcdefghijklmnopqrstuvwxyz012345', 'John', 'Doe', '+91-9876543210', 0, 1, 1, 'Software Engineer', '2024-01-15'),
-    ('jane.smith@empmgmt.com', '$2a$11$K7k4F9G8H3J5L2M1N0P4R.abcdefghijklmnopqrstuvwxyz012345', 'Jane', 'Smith', '+91-9876543211', 0, 1, 1, 'Senior Developer', '2023-06-20'),
-    ('mike.wilson@empmgmt.com', '$2a$11$K7k4F9G8H3J5L2M1N0P4R.abcdefghijklmnopqrstuvwxyz012345', 'Mike', 'Wilson', '+91-9876543212', 0, 1, 3, 'Marketing Manager', '2024-03-01'),
-    ('sara.jones@empmgmt.com', '$2a$11$K7k4F9G8H3J5L2M1N0P4R.abcdefghijklmnopqrstuvwxyz012345', 'Sara', 'Jones', '+91-9876543213', 0, 0, NULL, 'Intern', '2025-01-10');
+    ('john.doe@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'John', 'Doe', '+91-9876543210', 0, 1, 1, 'Software Engineer', '2024-01-15'),
+    ('jane.smith@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Jane', 'Smith', '+91-9876543211', 0, 1, 1, 'Senior Developer', '2023-06-20'),
+    ('mike.wilson@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Mike', 'Wilson', '+91-9876543212', 0, 1, 3, 'Marketing Manager', '2024-03-01'),
+    ('sara.jones@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Sara', 'Jones', '+91-9876543213', 0, 0, NULL, 'Intern', '2025-01-10');
 GO
 
 -- ============================================

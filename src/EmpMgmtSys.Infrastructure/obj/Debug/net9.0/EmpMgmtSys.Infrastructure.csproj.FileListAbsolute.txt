@@ -13,3 +13,4 @@
 /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Infrastructure/obj/Debug/net9.0/refint/EmpMgmtSys.Infrastructure.dll
 /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Infrastructure/obj/Debug/net9.0/EmpMgmtSys.Infrastructure.pdb
 /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Infrastructure/obj/Debug/net9.0/ref/EmpMgmtSys.Infrastructure.dll
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Infrastructure/obj/Debug/net9.0/EmpMgmtSys.Infrastructure.sourcelink.json

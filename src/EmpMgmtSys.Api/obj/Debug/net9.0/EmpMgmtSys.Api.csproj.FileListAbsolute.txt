@@ -85,3 +85,4 @@
 /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Api/obj/Debug/net9.0/EmpMgmtSys.Api.pdb
 /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Api/obj/Debug/net9.0/EmpMgmtSys.Api.genruntimeconfig.cache
 /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Api/obj/Debug/net9.0/ref/EmpMgmtSys.Api.dll
+/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Api/obj/Debug/net9.0/EmpMgmtSys.Api.sourcelink.json
