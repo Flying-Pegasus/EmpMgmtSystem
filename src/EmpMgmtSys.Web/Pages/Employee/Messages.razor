@@ -83,16 +83,42 @@ else
                 </div>
 
                 <div class="form-group">
-                    <label>To (Employee ID)</label>
-                    <InputNumber class="form-control" @bind-Value="composeModel.ReceiverId" />
+                    <label>To</label>
+                    <input class="form-control" placeholder="Search users..." @bind="userSearch" @bind:event="oninput"
+                           @onfocus="() => showUserDropdown = true" />
+                    @if (showUserDropdown && FilteredUsers.Any())
+                    {
+                        <div class="dropdown-list"
+                             style="max-height:150px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;background:var(--surface);position:relative;z-index:10;">
+                            @foreach (var u in FilteredUsers.Take(10))
+                            {
+                                <div style="padding:0.5rem;cursor:pointer;border-bottom:1px solid var(--border);"
+                                     @onclick="() => AddRecipient(u)">
+                                    <strong>@u.FullName</strong> <span style="color:var(--text-light);font-size:0.8rem;">(@u.Email) -
+                                    @u.Role</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (selectedRecipients.Any())
+                    {
+                        <div class="d-flex gap-1" style="flex-wrap:wrap;margin-top:0.5rem;">
+                            @foreach (var r in selectedRecipients)
+                            {
+                                <span class="badge badge-info" style="cursor:pointer;" @onclick="() => RemoveRecipient(r)">
+                                    @r.FullName &times;
+                                </span>
+                            }
+                        </div>
+                    }
                 </div>
                 <div class="form-group">
                     <label>Subject</label>
-                    <InputText class="form-control" @bind-Value="composeModel.Subject" />
+                    <InputText class="form-control" @bind-Value="composeSubject" />
                 </div>
                 <div class="form-group">
                     <label>Message</label>
-                    <InputTextArea class="form-control" @bind-Value="composeModel.Body" rows="6" />
+                    <InputTextArea class="form-control" @bind-Value="composeBody" rows="6" />
                 </div>
                 <button class="btn btn-primary" @onclick="SendMessage">Send Message</button>
             </div>
@@ -106,12 +132,27 @@ else
     private List<Message>? messages;
     private Message? selectedMessage;
     private bool showCompose;
-    private ComposeMessageDto composeModel = new();
+    private string composeSubject = "";
+    private string composeBody = "";
+    private int? composeParentId;
+
+    // User search for recipients
+    private string userSearch = "";
+    private bool showUserDropdown;
+    private List<UserSearchDto> allUsers = new();
+    private List<UserSearchDto> selectedRecipients = new();
+
+    private IEnumerable<UserSearchDto> FilteredUsers => allUsers
+    .Where(u => !selectedRecipients.Any(r => r.Id == u.Id))
+    .Where(u => string.IsNullOrEmpty(userSearch) ||
+    u.FullName.Contains(userSearch, StringComparison.OrdinalIgnoreCase) ||
+    u.Email.Contains(userSearch, StringComparison.OrdinalIgnoreCase));
 
     protected override async Task OnInitializedAsync()
     {
         currentView = View ?? "inbox";
         await LoadMessages();
+        allUsers = await ApiService.GetAsync<List<UserSearchDto>>("api/employees/search") ?? new();
     }
 
     private async Task SwitchView(string view)
@@ -123,8 +164,8 @@ else
     private async Task LoadMessages()
     {
         messages = currentView == "inbox"
-            ? await ApiService.GetAsync<List<Message>>("api/messages/inbox")
-            : await ApiService.GetAsync<List<Message>>("api/messages/sent");
+                    ? await ApiService.GetAsync<List<Message>>("api/messages/inbox")
+        : await ApiService.GetAsync<List<Message>>("api/messages/sent");
     }
 
     private async Task OpenMessage(Message msg)
@@ -144,23 +185,53 @@ else
         if (msg != null) msg.IsStarred = !msg.IsStarred;
     }
 
+    private void AddRecipient(UserSearchDto user)
+    {
+        if (!selectedRecipients.Any(r => r.Id == user.Id))
+            selectedRecipients.Add(user);
+        userSearch = "";
+        showUserDropdown = false;
+    }
+
+    private void RemoveRecipient(UserSearchDto user)
+    {
+        selectedRecipients.RemoveAll(r => r.Id == user.Id);
+    }
+
     private async Task SendMessage()
     {
-        await ApiService.PostAsync("api/messages", composeModel);
+        if (!selectedRecipients.Any()) return;
+        var dto = new ComposeMessageDto
+        {
+            ReceiverIds = selectedRecipients.Select(r => r.Id).ToList(),
+            Subject = composeSubject,
+            Body = composeBody,
+            ParentMessageId = composeParentId
+        };
+        await ApiService.PostAsync("api/messages", dto);
         showCompose = false;
-        composeModel = new();
+        selectedRecipients.Clear();
+        composeSubject = "";
+        composeBody = "";
+        composeParentId = null;
         await LoadMessages();
     }
 
     private void ReplyToMessage()
     {
         if (selectedMessage == null) return;
-        composeModel = new ComposeMessageDto
-        {
-            ReceiverId = selectedMessage.SenderId,
-            Subject = $"Re: {selectedMessage.Subject}",
-            ParentMessageId = selectedMessage.ParentMessageId ?? selectedMessage.Id
-        };
+        selectedRecipients = new List<UserSearchDto>
+{
+new UserSearchDto
+{
+Id = selectedMessage.SenderId,
+FullName = selectedMessage.SenderName ?? "Unknown",
+Email = selectedMessage.SenderEmail ?? ""
+            }
+};
+        composeSubject = $"Re: {selectedMessage.Subject}";
+        composeParentId = selectedMessage.ParentMessageId ?? selectedMessage.Id;
+        composeBody = "";
         selectedMessage = null;
         showCompose = true;
     }

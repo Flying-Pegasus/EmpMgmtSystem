@@ -9,6 +9,7 @@ public interface ILeaveRepository
     Task<IEnumerable<LeaveRequest>> GetByUserIdAsync(int userId);
     Task<IEnumerable<LeaveRequest>> GetAllAsync();
     Task<IEnumerable<LeaveRequest>> GetPendingAsync();
+    Task<IEnumerable<LeaveRequest>> GetPendingByApplicantRoleAsync(int role);
     Task<int> CreateAsync(LeaveRequest leave);
     Task UpdateStatusAsync(int id, LeaveStatus status, int approvedById, string? remarks);
     Task<LeaveBalance?> GetBalanceAsync(int userId, int year);

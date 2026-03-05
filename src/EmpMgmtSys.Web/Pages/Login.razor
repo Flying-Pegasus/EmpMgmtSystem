@@ -45,9 +45,10 @@
     private string? errorMessage;
     private bool isLoading;
 
-    protected override async Task OnInitializedAsync()
+    protected override Task OnInitializedAsync()
     {
         // If already logged in, redirect to dashboard
+        return Task.CompletedTask;
     }
 
     private async Task HandleLogin()

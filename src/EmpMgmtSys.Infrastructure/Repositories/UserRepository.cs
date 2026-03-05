@@ -52,6 +52,32 @@ public class UserRepository : IUserRepository
         return await connection.QueryAsync<User>(sql, new { DepartmentId = departmentId });
     }
 
+    public async Task<IEnumerable<User>> GetByRoleAsync(UserRole role)
+    {
+        const string sql = @"SELECT u.*, d.Name AS DepartmentName 
+                             FROM Users u 
+                             LEFT JOIN Departments d ON u.DepartmentId = d.Id 
+                             WHERE u.Role = @Role AND u.Status = @Status
+                             ORDER BY u.FirstName";
+        using var connection = _context.CreateConnection();
+        return await connection.QueryAsync<User>(sql, new { Role = (int)role, Status = (int)AccountStatus.Active });
+    }
+
+    public async Task<IEnumerable<User>> SearchUsersAsync(string? query)
+    {
+        const string sql = @"SELECT u.Id, u.FirstName + ' ' + u.LastName AS FullName, u.Email, u.Role,
+                             d.Name AS DepartmentName
+                             FROM Users u 
+                             LEFT JOIN Departments d ON u.DepartmentId = d.Id 
+                             WHERE u.Status = @Status
+                             AND (@Query IS NULL OR u.FirstName LIKE '%' + @Query + '%' 
+                                  OR u.LastName LIKE '%' + @Query + '%' 
+                                  OR u.Email LIKE '%' + @Query + '%')
+                             ORDER BY u.FirstName";
+        using var connection = _context.CreateConnection();
+        return await connection.QueryAsync<User>(sql, new { Query = query, Status = (int)AccountStatus.Active });
+    }
+
     public async Task<IEnumerable<User>> GetPendingApprovalsAsync()
     {
         const string sql = @"SELECT u.*, d.Name AS DepartmentName 
@@ -64,8 +90,8 @@ public class UserRepository : IUserRepository
 
     public async Task<int> CreateAsync(User user)
     {
-        const string sql = @"INSERT INTO Users (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, DateOfJoining, ProfileImageUrl, CreatedAt, UpdatedAt)
-                             VALUES (@Email, @PasswordHash, @FirstName, @LastName, @Phone, @Role, @Status, @DepartmentId, @JobTitle, @DateOfJoining, @ProfileImageUrl, @CreatedAt, @UpdatedAt);
+        const string sql = @"INSERT INTO Users (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, Salary, DateOfJoining, ProfileImageUrl, CreatedAt, UpdatedAt)
+                             VALUES (@Email, @PasswordHash, @FirstName, @LastName, @Phone, @Role, @Status, @DepartmentId, @JobTitle, @Salary, @DateOfJoining, @ProfileImageUrl, @CreatedAt, @UpdatedAt);
                              SELECT CAST(SCOPE_IDENTITY() AS INT);";
         using var connection = _context.CreateConnection();
         return await connection.QuerySingleAsync<int>(sql, user);
@@ -74,7 +100,7 @@ public class UserRepository : IUserRepository
     public async Task UpdateAsync(User user)
     {
         const string sql = @"UPDATE Users SET FirstName = @FirstName, LastName = @LastName, Phone = @Phone, 
-                             DepartmentId = @DepartmentId, JobTitle = @JobTitle, Role = @Role,
+                             DepartmentId = @DepartmentId, JobTitle = @JobTitle, Role = @Role, Salary = @Salary,
                              UpdatedAt = @UpdatedAt WHERE Id = @Id";
         using var connection = _context.CreateConnection();
         await connection.ExecuteAsync(sql, user);
@@ -92,6 +118,20 @@ public class UserRepository : IUserRepository
         const string sql = "UPDATE Users SET PasswordHash = @PasswordHash, UpdatedAt = GETUTCDATE() WHERE Id = @Id";
         using var connection = _context.CreateConnection();
         await connection.ExecuteAsync(sql, new { Id = userId, PasswordHash = passwordHash });
+    }
+
+    public async Task UpdateRoleAsync(int userId, UserRole role)
+    {
+        const string sql = "UPDATE Users SET Role = @Role, UpdatedAt = GETUTCDATE() WHERE Id = @Id";
+        using var connection = _context.CreateConnection();
+        await connection.ExecuteAsync(sql, new { Id = userId, Role = (int)role });
+    }
+
+    public async Task UpdateSalaryAsync(int userId, decimal salary)
+    {
+        const string sql = "UPDATE Users SET Salary = @Salary, UpdatedAt = GETUTCDATE() WHERE Id = @Id";
+        using var connection = _context.CreateConnection();
+        await connection.ExecuteAsync(sql, new { Id = userId, Salary = salary });
     }
 
     public async Task<int> GetTotalCountAsync()

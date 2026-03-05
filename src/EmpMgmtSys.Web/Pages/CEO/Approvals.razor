@@ -1,0 +1,155 @@
+@page "/ceo/approvals"
+@attribute [Authorize(Roles = "CEO")]
+@inject IApiService ApiService
+
+<h1 style="margin-bottom:1.5rem;">✅ CEO Approvals</h1>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success">@message</div>
+}
+
+<div class="d-flex gap-1 mb-2">
+    <button class="btn @(currentTab == "pending" ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick='async () => { currentTab = "pending"; await LoadData(); }'>Pending</button>
+    <button class="btn @(currentTab == "all" ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick='async () => { currentTab = "all"; await LoadData(); }'>All History</button>
+</div>
+
+@if (approvals == null)
+{
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+}
+else if (!approvals.Any())
+{
+    <div class="card">
+        <div class="card-body text-center" style="color:var(--text-light);">No @currentTab approval requests.</div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body" style="padding:0;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Requested By</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var req in approvals)
+                        {
+                            <tr>
+                                <td>@req.Id</td>
+                                <td><span class="badge badge-info">@req.ApprovalType</span></td>
+                                <td><strong>@req.RequestedByName</strong></td>
+                                <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;">
+                                    @(req.DataJson.Length > 50 ? req.DataJson[..50] + "..." : req.DataJson)
+                                </td>
+                                <td>
+                                    <span class="badge @GetApprovalBadge(req.Status)">@req.Status</span>
+                                </td>
+                                <td>@req.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    @if (req.Status == ApprovalStatus.Pending)
+                                    {
+                                        <div class="btn-group">
+                                            <button class="btn btn-sm btn-success"
+                                                    @onclick="() => TakeAction(req.Id, ApprovalStatus.Approved)">Approve</button>
+                                            <button class="btn btn-sm btn-danger"
+                                                    @onclick="() => ShowRejectDialog(req.Id)">Reject</button>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:var(--text-light);">@(req.ReviewRemarks ?? "—")</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@* Reject with remarks modal *@
+@if (showRejectDialog)
+{
+    <div class="modal-overlay" @onclick="() => showRejectDialog = false">
+        <div class="modal-content" @onclick:stopPropagation>
+            <div class="modal-header">
+                <h3>Reject Request</h3>
+                <button class="modal-close" @onclick="() => showRejectDialog = false">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Remarks (optional)</label>
+                <textarea class="form-control" @bind="rejectRemarks" rows="3"></textarea>
+            </div>
+            <button class="btn btn-danger" @onclick="ConfirmReject">Reject</button>
+        </div>
+    </div>
+}
+
+@code {
+    private List<ApprovalRequest>? approvals;
+    private string currentTab = "pending";
+    private string? message;
+    private bool showRejectDialog;
+    private int rejectTargetId;
+    private string rejectRemarks = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        approvals = currentTab == "pending"
+            ? await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/pending")
+            : await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/all");
+    }
+
+    private async Task TakeAction(int id, ApprovalStatus status)
+    {
+        var dto = new { Status = (int)status, Remarks = status == ApprovalStatus.Approved ? "Approved by CEO" : rejectRemarks };
+        await ApiService.PutAsync($"api/approvals/{id}/action", dto);
+        message = $"Request {status}!";
+        await LoadData();
+    }
+
+    private void ShowRejectDialog(int id)
+    {
+        rejectTargetId = id;
+        rejectRemarks = "";
+        showRejectDialog = true;
+    }
+
+    private async Task ConfirmReject()
+    {
+        var dto = new { Status = (int)ApprovalStatus.Rejected, Remarks = string.IsNullOrEmpty(rejectRemarks) ? "Rejected by CEO" : rejectRemarks };
+        await ApiService.PutAsync($"api/approvals/{rejectTargetId}/action", dto);
+        showRejectDialog = false;
+        message = "Request rejected.";
+        await LoadData();
+    }
+
+    private string GetApprovalBadge(ApprovalStatus status) => status switch
+    {
+        ApprovalStatus.Pending => "badge-pending",
+        ApprovalStatus.Approved => "badge-approved",
+        ApprovalStatus.Rejected => "badge-rejected",
+        _ => "badge-info"
+    };
+}

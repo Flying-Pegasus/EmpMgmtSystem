@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using EmpMgmtSys.Core.DTOs;
 using EmpMgmtSys.Core.Interfaces;
 using EmpMgmtSys.Core.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -62,10 +63,38 @@ public class AttendanceController : ControllerBase
     }
 
     [HttpGet("all")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult<IEnumerable<Attendance>>> GetAllByDate([FromQuery] DateTime? date)
     {
         var targetDate = date ?? DateTime.UtcNow;
         return Ok(await _attendanceRepo.GetAllByDateAsync(targetDate));
+    }
+
+    [HttpGet("monthly")]
+    [Authorize(Roles = "Admin,CEO")]
+    public async Task<ActionResult<IEnumerable<AttendanceReportDto>>> GetMonthlyReport(
+        [FromQuery] int? year, [FromQuery] int? month)
+    {
+        var y = year ?? DateTime.UtcNow.Year;
+        var m = month ?? DateTime.UtcNow.Month;
+        var records = await _attendanceRepo.GetAllByMonthAsync(y, m);
+
+        var report = records
+            .GroupBy(r => r.UserId)
+            .Select(g => new AttendanceReportDto
+            {
+                UserId = g.Key,
+                EmployeeName = g.First().EmployeeName ?? "Unknown",
+                TotalDaysWorked = g.Select(r => r.Date.Date).Distinct().Count(),
+                TotalHoursWorked = g.Where(r => r.HoursWorked.HasValue).Sum(r => r.HoursWorked!.Value),
+                AvgHoursPerDay = g.Where(r => r.HoursWorked.HasValue && r.HoursWorked > 0).Any()
+                    ? g.Where(r => r.HoursWorked.HasValue && r.HoursWorked > 0).Average(r => r.HoursWorked!.Value)
+                    : 0,
+                LateArrivals = g.Count(r => r.ClockIn.HasValue && r.ClockIn.Value.TimeOfDay > TimeSpan.FromHours(9.5))
+            })
+            .OrderBy(r => r.EmployeeName)
+            .ToList();
+
+        return Ok(report);
     }
 }

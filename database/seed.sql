@@ -15,6 +15,7 @@ DELETE FROM LeaveRequests;
 DELETE FROM LeaveBalances;
 DELETE FROM Letters;
 DELETE FROM Announcements;
+DELETE FROM ApprovalRequests;
 DELETE FROM Users;
 GO
 
@@ -32,11 +33,33 @@ VALUES
 GO
 
 -- ============================================
+-- Seed CEO User
+-- Password: Ceo@123 (BCrypt hash)
+-- ============================================
+INSERT INTO Users
+    (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, Salary, DateOfJoining)
+VALUES
+    (
+        'ceo@empmgmt.com',
+        '$2a$11$yrgF1QComJsIpUQzhUmg8emWr8b/PWJY28uFsNofinlxpFfx/o4Y.',
+        'Rajesh',
+        'Sharma',
+        '+91-9000000001',
+        3, -- CEO role
+        1, -- Active status
+        NULL, -- No department (CEO)
+        'Chief Executive Officer',
+        500000.00,
+        '2020-01-01'
+);
+GO
+
+-- ============================================
 -- Seed Admin User
 -- Password: Admin@123 (BCrypt hash)
 -- ============================================
 INSERT INTO Users
-    (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, DateOfJoining)
+    (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, Salary, DateOfJoining)
 VALUES
     (
         'admin@empmgmt.com',
@@ -48,6 +71,7 @@ VALUES
         1, -- Active status
         2, -- HR Department
         'System Administrator',
+        150000.00,
         GETUTCDATE()
 );
 GO
@@ -57,12 +81,12 @@ GO
 -- Password for all: Test@123
 -- ============================================
 INSERT INTO Users
-    (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, DateOfJoining)
+    (Email, PasswordHash, FirstName, LastName, Phone, Role, Status, DepartmentId, JobTitle, Salary, DateOfJoining)
 VALUES
-    ('john.doe@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'John', 'Doe', '+91-9876543210', 0, 1, 1, 'Software Engineer', '2024-01-15'),
-    ('jane.smith@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Jane', 'Smith', '+91-9876543211', 0, 1, 1, 'Senior Developer', '2023-06-20'),
-    ('mike.wilson@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Mike', 'Wilson', '+91-9876543212', 0, 1, 3, 'Marketing Manager', '2024-03-01'),
-    ('sara.jones@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Sara', 'Jones', '+91-9876543213', 0, 0, NULL, 'Intern', '2025-01-10');
+    ('john.doe@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'John', 'Doe', '+91-9876543210', 0, 1, 1, 'Software Engineer', 75000.00, '2024-01-15'),
+    ('jane.smith@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Jane', 'Smith', '+91-9876543211', 0, 1, 1, 'Senior Developer', 95000.00, '2023-06-20'),
+    ('mike.wilson@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Mike', 'Wilson', '+91-9876543212', 0, 1, 3, 'Marketing Manager', 85000.00, '2024-03-01'),
+    ('sara.jones@empmgmt.com', '$2a$11$Ofu4VKotgEG/BTi822noxuUlBr1HEHeUtOjd1WVC4LcD6pM7U9Vji', 'Sara', 'Jones', '+91-9876543213', 0, 0, NULL, 'Intern', 25000.00, '2025-01-10');
 GO
 
 -- ============================================

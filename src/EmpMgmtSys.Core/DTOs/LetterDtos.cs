@@ -6,7 +6,7 @@ namespace EmpMgmtSys.Core.DTOs;
 public class CreateLetterDto
 {
     [Required]
-    public int IssuedToUserId { get; set; }
+    public List<int> IssuedToUserIds { get; set; } = new();
 
     [Required]
     public LetterType LetterType { get; set; }

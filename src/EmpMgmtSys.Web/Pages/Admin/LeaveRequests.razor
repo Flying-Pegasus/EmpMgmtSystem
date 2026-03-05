@@ -1,14 +1,14 @@
 @page "/admin/leave-requests"
-@attribute [Authorize(Roles = "Admin")]
+@attribute [Authorize(Roles = "Admin,CEO")]
 @inject IApiService ApiService
 
 <h1 style="margin-bottom:1.5rem;">📋 Leave Requests</h1>
 
 <div class="d-flex gap-1 mb-2">
     <button class="btn @(showPending ? "btn-primary" : "btn-secondary") btn-sm"
-            @onclick="() => { showPending = true; LoadData(); }">Pending</button>
+            @onclick="async () => { showPending = true; await LoadData(); }">Pending</button>
     <button class="btn @(!showPending ? "btn-primary" : "btn-secondary") btn-sm"
-            @onclick="() => { showPending = false; LoadData(); }">All</button>
+            @onclick="async () => { showPending = false; await LoadData(); }">All</button>
 </div>
 
 @if (leaves == null)

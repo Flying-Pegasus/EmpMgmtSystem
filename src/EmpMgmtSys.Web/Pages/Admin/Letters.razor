@@ -1,5 +1,5 @@
 @page "/admin/letters"
-@attribute [Authorize(Roles = "Admin")]
+@attribute [Authorize(Roles = "Admin,CEO")]
 @inject IApiService ApiService
 
 <div class="d-flex justify-between align-center mb-2">
@@ -64,12 +64,35 @@ else
                     <button class="modal-close" @onclick="() => showForm = false">&times;</button>
                 </div>
                 <div class="form-group">
-                    <label>Employee ID</label>
-                    <InputNumber class="form-control" @bind-Value="letterModel.IssuedToUserId" />
+                    <label>Recipients</label>
+                    <input class="form-control" placeholder="Search users..." @bind="userSearch" @bind:event="oninput" @onfocus="() => showUserDropdown = true" />
+                    @if (showUserDropdown && FilteredUsers.Any())
+                    {
+                        <div style="max-height:150px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;background:var(--surface);position:relative;z-index:10;">
+                            @foreach (var u in FilteredUsers.Take(10))
+                            {
+                                <div style="padding:0.5rem;cursor:pointer;border-bottom:1px solid var(--border);"
+                                     @onclick="() => AddLetterRecipient(u)">
+                                    <strong>@u.FullName</strong> <span style="color:var(--text-light);font-size:0.8rem;">(@u.Email) - @u.Role</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (selectedRecipients.Any())
+                    {
+                        <div class="d-flex gap-1" style="flex-wrap:wrap;margin-top:0.5rem;">
+                            @foreach (var r in selectedRecipients)
+                            {
+                                <span class="badge badge-info" style="cursor:pointer;" @onclick="() => RemoveLetterRecipient(r)">
+                                    @r.FullName &times;
+                                </span>
+                            }
+                        </div>
+                    }
                 </div>
                 <div class="form-group">
                     <label>Letter Type</label>
-                    <select class="form-control" @bind="letterModel.LetterType">
+                    <select class="form-control" @bind="letterType">
                         @foreach (var type in Enum.GetValues<LetterType>())
                         {
                             <option value="@type">@type</option>
@@ -78,11 +101,11 @@ else
                 </div>
                 <div class="form-group">
                     <label>Subject</label>
-                    <input class="form-control" @bind="letterModel.Subject" />
+                    <input class="form-control" @bind="letterSubject" />
                 </div>
                 <div class="form-group">
                     <label>Body</label>
-                    <textarea class="form-control" @bind="letterModel.Body" rows="8"></textarea>
+                    <textarea class="form-control" @bind="letterBody" rows="8"></textarea>
                 </div>
                 <button class="btn btn-primary" @onclick="IssueLetter">Issue Letter</button>
             </div>
@@ -110,14 +133,31 @@ else
 
 @code {
     private List<Letter>? letters;
-    private CreateLetterDto letterModel = new();
     private Letter? selectedLetter;
     private bool showForm;
     private string? message;
 
+    // Letter form fields
+    private LetterType letterType = LetterType.OfferLetter;
+    private string letterSubject = "";
+    private string letterBody = "";
+
+    // User search for recipients
+    private string userSearch = "";
+    private bool showUserDropdown;
+    private List<UserSearchDto> allUsers = new();
+    private List<UserSearchDto> selectedRecipients = new();
+
+    private IEnumerable<UserSearchDto> FilteredUsers => allUsers
+        .Where(u => !selectedRecipients.Any(r => r.Id == u.Id))
+        .Where(u => string.IsNullOrEmpty(userSearch) ||
+                     u.FullName.Contains(userSearch, StringComparison.OrdinalIgnoreCase) ||
+                     u.Email.Contains(userSearch, StringComparison.OrdinalIgnoreCase));
+
     protected override async Task OnInitializedAsync()
     {
         await LoadData();
+        allUsers = await ApiService.GetAsync<List<UserSearchDto>>("api/employees/search") ?? new();
     }
 
     private async Task LoadData()
@@ -125,11 +165,34 @@ else
         letters = await ApiService.GetAsync<List<Letter>>("api/letters/all");
     }
 
+    private void AddLetterRecipient(UserSearchDto user)
+    {
+        if (!selectedRecipients.Any(r => r.Id == user.Id))
+            selectedRecipients.Add(user);
+        userSearch = "";
+        showUserDropdown = false;
+    }
+
+    private void RemoveLetterRecipient(UserSearchDto user)
+    {
+        selectedRecipients.RemoveAll(r => r.Id == user.Id);
+    }
+
     private async Task IssueLetter()
     {
-        await ApiService.PostAsync("api/letters", letterModel);
+        if (!selectedRecipients.Any()) return;
+        var dto = new CreateLetterDto
+        {
+            IssuedToUserIds = selectedRecipients.Select(r => r.Id).ToList(),
+            LetterType = letterType,
+            Subject = letterSubject,
+            Body = letterBody
+        };
+        await ApiService.PostAsync("api/letters", dto);
         showForm = false;
-        letterModel = new();
+        selectedRecipients.Clear();
+        letterSubject = "";
+        letterBody = "";
         message = "Letter issued!";
         await LoadData();
     }
