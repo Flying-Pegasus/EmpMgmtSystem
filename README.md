@@ -100,7 +100,7 @@ Edit `src/EmpMgmtSys.Api/appsettings.json`:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=YOUR_SERVER;Database=EmpMgmtSysDb;Trusted_Connection=true;TrustServerCertificate=true;"
+    "DefaultConnection": "Server=localhost;Database=EmpMgmtSysDb;User ID=YOUR_ID;Password=YOUR_PASSWORD;TrustServerCertificate=true;" for linux in which Windows Auth won't work so we used SQL login
   }
 }
 ```
@@ -108,16 +108,16 @@ Edit `src/EmpMgmtSys.Api/appsettings.json`:
 ### 3. Run the API
 ```bash
 cd src/EmpMgmtSys.Api
-dotnet run --launch-profile https
+dotnet run --launch-profile http
 ```
-API runs at: `https://localhost:5001`
+API runs at: `http://localhost:500`
 
 ### 4. Run the Blazor Frontend
 ```bash
 cd src/EmpMgmtSys.Web
-dotnet run --launch-profile https
+dotnet run --launch-profile http
 ```
-Web app runs at: `https://localhost:5002`
+Web app runs at: `http://localhost:5003`
 
 ### 5. Default Credentials
 Register a new user via the UI, then manually set their Role to `2` (Admin) in the database:
