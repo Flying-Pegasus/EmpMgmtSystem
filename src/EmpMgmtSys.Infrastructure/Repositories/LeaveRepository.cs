@@ -105,6 +105,18 @@ public class LeaveRepository : ILeaveRepository
         await connection.ExecuteAsync(sql, balance);
     }
 
+    public async Task<IEnumerable<LeaveRequest>> GetPendingByApplicantRoleAsync(int role)
+    {
+        const string sql = @"SELECT lr.*, 
+                             u1.FirstName + ' ' + u1.LastName AS ApplicantName
+                             FROM LeaveRequests lr
+                             LEFT JOIN Users u1 ON lr.UserId = u1.Id
+                             WHERE lr.Status = @Status AND u1.Role = @Role
+                             ORDER BY lr.CreatedAt";
+        using var connection = _context.CreateConnection();
+        return await connection.QueryAsync<LeaveRequest>(sql, new { Status = (int)LeaveStatus.Pending, Role = role });
+    }
+
     public async Task<int> GetPendingCountAsync()
     {
         const string sql = "SELECT COUNT(*) FROM LeaveRequests WHERE Status = @Status";

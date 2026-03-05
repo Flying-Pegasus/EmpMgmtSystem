@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using EmpMgmtSys.Core.Enums;
 using EmpMgmtSys.Core.Interfaces;
 using EmpMgmtSys.Core.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -11,10 +13,12 @@ namespace EmpMgmtSys.Api.Controllers;
 public class DepartmentsController : ControllerBase
 {
     private readonly IDepartmentRepository _deptRepo;
+    private readonly IApprovalRepository _approvalRepo;
 
-    public DepartmentsController(IDepartmentRepository deptRepo)
+    public DepartmentsController(IDepartmentRepository deptRepo, IApprovalRepository approvalRepo)
     {
         _deptRepo = deptRepo;
+        _approvalRepo = approvalRepo;
     }
 
     [HttpGet]
@@ -32,7 +36,7 @@ public class DepartmentsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Create([FromBody] Department department)
     {
         department.CreatedAt = DateTime.UtcNow;
@@ -41,16 +45,36 @@ public class DepartmentsController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Update(int id, [FromBody] Department department)
     {
+        var callerRole = User.FindFirst(ClaimTypes.Role)?.Value;
+        var callerId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+
+        // Admin edits need CEO approval; CEO edits directly
+        if (callerRole == "Admin")
+        {
+            var dataJson = System.Text.Json.JsonSerializer.Serialize(new { department.Name, department.Description });
+            var approvalRequest = new ApprovalRequest
+            {
+                ApprovalType = ApprovalType.DepartmentEdit,
+                RequestedById = callerId,
+                TargetEntityId = id,
+                DataJson = dataJson,
+                Status = ApprovalStatus.Pending,
+                CreatedAt = DateTime.UtcNow
+            };
+            await _approvalRepo.CreateAsync(approvalRequest);
+            return Ok(new { message = "Department edit submitted for CEO approval" });
+        }
+
         department.Id = id;
         await _deptRepo.UpdateAsync(department);
         return Ok(new { message = "Department updated" });
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Delete(int id)
     {
         await _deptRepo.DeleteAsync(id);

@@ -34,7 +34,7 @@ public class AnnouncementsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Create([FromBody] CreateAnnouncementDto dto)
     {
         var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
@@ -53,7 +53,7 @@ public class AnnouncementsController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Update(int id, [FromBody] CreateAnnouncementDto dto)
     {
         var announcement = await _announcementRepo.GetByIdAsync(id);
@@ -67,7 +67,7 @@ public class AnnouncementsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Delete(int id)
     {
         await _announcementRepo.DeactivateAsync(id);

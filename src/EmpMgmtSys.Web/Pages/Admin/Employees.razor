@@ -1,5 +1,5 @@
 @page "/admin/employees"
-@attribute [Authorize(Roles = "Admin")]
+@attribute [Authorize(Roles = "Admin,CEO")]
 @inject IApiService ApiService
 
 <h1 style="margin-bottom:1.5rem;">👥 Employee Directory</h1>
@@ -7,6 +7,11 @@
 <div class="form-group" style="max-width:300px;margin-bottom:1rem;">
     <input class="form-control" placeholder="🔍 Search employees..." @bind="searchTerm" @bind:event="oninput" />
 </div>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success">@message</div>
+}
 
 @if (employees == null)
 {
@@ -28,8 +33,9 @@ else
                             <th>Department</th>
                             <th>Job Title</th>
                             <th>Role</th>
+                            <th>Salary</th>
                             <th>Status</th>
-                            <th>Joined</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -42,10 +48,14 @@ else
                                 <td>@(emp.DepartmentName ?? "—")</td>
                                 <td>@(emp.JobTitle ?? "—")</td>
                                 <td><span class="badge badge-admin">@emp.Role</span></td>
+                                <td>@(emp.Salary > 0 ? emp.Salary.ToString("C0") : "—")</td>
                                 <td>
                                     <span class="badge @GetStatusBadge(emp.Status)">@emp.Status</span>
                                 </td>
-                                <td>@emp.DateOfJoining.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary"
+                                            @onclick="() => OpenEmployeeDetail(emp)">Details</button>
+                                </td>
                             </tr>
                         }
                     </tbody>
@@ -55,9 +65,60 @@ else
     </div>
 }
 
+@* Employee Detail Modal (CEO features) *@
+@if (selectedEmployee != null)
+{
+    <div class="modal-overlay" @onclick="() => selectedEmployee = null">
+        <div class="modal-content" @onclick:stopPropagation>
+            <div class="modal-header">
+                <h3>@selectedEmployee.FullName</h3>
+                <button class="modal-close" @onclick="() => selectedEmployee = null">&times;</button>
+            </div>
+            <div style="margin-bottom:1rem;">
+                <p><strong>Email:</strong> @selectedEmployee.Email</p>
+                <p><strong>Department:</strong> @(selectedEmployee.DepartmentName ?? "Not assigned")</p>
+                <p><strong>Job Title:</strong> @(selectedEmployee.JobTitle ?? "—")</p>
+                <p><strong>Role:</strong> @selectedEmployee.Role</p>
+                <p><strong>Salary:</strong> @(selectedEmployee.Salary > 0 ? selectedEmployee.Salary.ToString("C0") : "Not                set")</p>
+                <p><strong>Joined:</strong> @selectedEmployee.DateOfJoining.ToString("MMM dd, yyyy")</p>
+            </div>
+
+            <AuthorizeView Roles="CEO">
+                <Authorized>
+                    <div style="border-top:1px solid var(--border);padding-top:1rem;">
+                        <h4 style="margin-bottom:0.75rem;">CEO Actions</h4>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                            <div class="form-group">
+                                <label>Change Role</label>
+                                <select class="form-control" @bind="newRole">
+                                    <option value="0">Employee</option>
+                                    <option value="1">Manager</option>
+                                    <option value="2">Admin</option>
+                                </select>
+                                <button class="btn btn-warning btn-sm" style="margin-top:0.5rem;"
+                                        @onclick="UpdateRole">Update Role</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Change Salary</label>
+                                <input type="number" class="form-control" @bind="newSalary" />
+                                <button class="btn btn-success btn-sm" style="margin-top:0.5rem;"
+                                        @onclick="UpdateSalary">Update Salary</button>
+                            </div>
+                        </div>
+                    </div>
+                </Authorized>
+            </AuthorizeView>
+        </div>
+    </div>
+}
+
 @code {
     private List<User>? employees;
     private string searchTerm = "";
+    private User? selectedEmployee;
+    private int newRole;
+    private decimal newSalary;
+    private string? message;
 
     private IEnumerable<User> FilteredEmployees =>
         employees?.Where(e =>
@@ -68,6 +129,31 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        employees = await ApiService.GetAsync<List<User>>("api/employees");
+    }
+
+    private void OpenEmployeeDetail(User emp)
+    {
+        selectedEmployee = emp;
+        newRole = (int)emp.Role;
+        newSalary = emp.Salary;
+    }
+
+    private async Task UpdateRole()
+    {
+        if (selectedEmployee == null) return;
+        await ApiService.PutAsync($"api/employees/{selectedEmployee.Id}/role", new { Role = newRole });
+        message = $"Role updated for {selectedEmployee.FullName}";
+        selectedEmployee = null;
+        employees = await ApiService.GetAsync<List<User>>("api/employees");
+    }
+
+    private async Task UpdateSalary()
+    {
+        if (selectedEmployee == null) return;
+        await ApiService.PutAsync($"api/employees/{selectedEmployee.Id}/salary", new { Salary = newSalary });
+        message = $"Salary updated for {selectedEmployee.FullName}";
+        selectedEmployee = null;
         employees = await ApiService.GetAsync<List<User>>("api/employees");
     }
 

@@ -1,5 +1,5 @@
 @page "/admin/approvals"
-@attribute [Authorize(Roles = "Admin")]
+@attribute [Authorize(Roles = "Admin,CEO")]
 @inject IApiService ApiService
 
 <h1 style="margin-bottom:1.5rem;">✅ Pending Employee Approvals</h1>

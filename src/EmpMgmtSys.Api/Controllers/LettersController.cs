@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using EmpMgmtSys.Core.DTOs;
+using EmpMgmtSys.Core.Enums;
 using EmpMgmtSys.Core.Interfaces;
 using EmpMgmtSys.Core.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -13,10 +14,12 @@ namespace EmpMgmtSys.Api.Controllers;
 public class LettersController : ControllerBase
 {
     private readonly ILetterRepository _letterRepo;
+    private readonly IUserRepository _userRepo;
 
-    public LettersController(ILetterRepository letterRepo)
+    public LettersController(ILetterRepository letterRepo, IUserRepository userRepo)
     {
         _letterRepo = letterRepo;
+        _userRepo = userRepo;
     }
 
     [HttpGet]
@@ -27,7 +30,7 @@ public class LettersController : ControllerBase
     }
 
     [HttpGet("all")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult<IEnumerable<Letter>>> GetAll()
     {
         return Ok(await _letterRepo.GetAllAsync());
@@ -42,23 +45,38 @@ public class LettersController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Create([FromBody] CreateLetterDto dto)
     {
-        var adminId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var issuerId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var callerRole = User.FindFirst(ClaimTypes.Role)?.Value;
+        var ids = new List<int>();
 
-        var letter = new Letter
+        foreach (var recipientId in dto.IssuedToUserIds)
         {
-            IssuedToUserId = dto.IssuedToUserId,
-            IssuedByUserId = adminId,
-            LetterType = dto.LetterType,
-            Subject = dto.Subject,
-            Body = dto.Body,
-            IssuedDate = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow
-        };
+            // Admin can only issue to employees/managers, not admins/CEO
+            if (callerRole == "Admin")
+            {
+                var recipient = await _userRepo.GetByIdAsync(recipientId);
+                if (recipient != null && (recipient.Role == UserRole.Admin || recipient.Role == UserRole.CEO))
+                    continue; // skip admin/CEO recipients for admin issuers
+            }
 
-        var id = await _letterRepo.CreateAsync(letter);
-        return Ok(new { message = "Letter issued", id });
+            var letter = new Letter
+            {
+                IssuedToUserId = recipientId,
+                IssuedByUserId = issuerId,
+                LetterType = dto.LetterType,
+                Subject = dto.Subject,
+                Body = dto.Body,
+                IssuedDate = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            var id = await _letterRepo.CreateAsync(letter);
+            ids.Add(id);
+        }
+
+        return Ok(new { message = $"Letter issued to {ids.Count} recipient(s)", ids });
     }
 }

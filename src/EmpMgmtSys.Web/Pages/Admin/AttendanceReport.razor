@@ -1,65 +1,155 @@
 @page "/admin/attendance"
-@attribute [Authorize(Roles = "Admin")]
+@attribute [Authorize(Roles = "Admin,CEO")]
 @inject IApiService ApiService
 
 <h1 style="margin-bottom:1.5rem;">📊 Attendance Report</h1>
 
-<div class="d-flex align-center gap-2 mb-2">
-    <div class="form-group" style="margin-bottom:0;">
-        <input type="date" class="form-control" @bind="selectedDate" @bind:event="onchange" />
-    </div>
-    <button class="btn btn-primary btn-sm" @onclick="LoadData">Load</button>
+<div class="d-flex gap-1 mb-2">
+    <button class="btn @(viewMode == "daily" ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick='() => { viewMode = "daily"; }'>Daily View</button>
+    <button class="btn @(viewMode == "monthly" ? "btn-primary" : "btn-secondary") btn-sm"
+            @onclick='async () => { viewMode = "monthly"; await LoadMonthlyData(); }'>Monthly Summary</button>
 </div>
 
-@if (records == null)
+@if (viewMode == "daily")
 {
-    <div class="loading"><div class="spinner"></div></div>
+    <div class="d-flex align-center gap-2 mb-2">
+        <div class="form-group" style="margin-bottom:0;">
+            <input type="date" class="form-control" @bind="selectedDate" @bind:event="onchange" />
+        </div>
+        <button class="btn btn-primary btn-sm" @onclick="LoadData">Load</button>
+    </div>
+
+    @if (records == null)
+    {
+        <div class="loading">
+            <div class="spinner"></div>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-header">
+                <span>Attendance for @selectedDate.ToString("MMMM dd, yyyy")</span>
+                <span class="badge badge-success">@records.Count present</span>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Clock In</th>
+                                <th>Clock Out</th>
+                                <th>Hours Worked</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (records.Any())
+                            {
+                                @foreach (var r in records)
+                                {
+                                    <tr>
+                                        <td><strong>@r.EmployeeName</strong></td>
+                                        <td>@(r.ClockIn?.ToString("hh:mm tt") ?? "—")</td>
+                                        <td>@(r.ClockOut?.ToString("hh:mm tt") ?? "—")</td>
+                                        <td>@(r.HoursWorked?.ToString("F1") ?? "—")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center" style="color:var(--text-light);">No records for this date.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
 }
 else
 {
-    <div class="card">
-        <div class="card-header">
-            <span>Attendance for @selectedDate.ToString("MMMM dd, yyyy")</span>
-            <span class="badge badge-success">@records.Count present</span>
+    <div class="d-flex align-center gap-2 mb-2">
+        <div class="form-group" style="margin-bottom:0;">
+            <select class="form-control" @bind="selectedMonth">
+                @for (int i = 1; i <= 12; i++)
+                {
+                    <option value="@i">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)</option>
+                }
+            </select>
         </div>
-        <div class="card-body" style="padding:0;">
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Employee</th>
-                            <th>Clock In</th>
-                            <th>Clock Out</th>
-                            <th>Hours Worked</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (records.Any())
-                        {
-                            @foreach (var r in records)
-                            {
-                                <tr>
-                                    <td><strong>@r.EmployeeName</strong></td>
-                                    <td>@(r.ClockIn?.ToString("hh:mm tt") ?? "—")</td>
-                                    <td>@(r.ClockOut?.ToString("hh:mm tt") ?? "—")</td>
-                                    <td>@(r.HoursWorked?.ToString("F1") ?? "—")</td>
-                                </tr>
-                            }
-                        }
-                        else
-                        {
-                            <tr><td colspan="4" class="text-center" style="color:var(--text-light);">No records for this date.</td></tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+        <div class="form-group" style="margin-bottom:0;">
+            <input type="number" class="form-control" style="width:100px;" @bind="selectedYear" />
         </div>
+        <button class="btn btn-primary btn-sm" @onclick="LoadMonthlyData">Load</button>
     </div>
-}
+
+    @if (monthlyReport == null)
+    {
+        <div class="loading">
+            <div class="spinner"></div>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-header">
+                <span>Monthly Summary —
+                    @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(selectedMonth)
+                    @selectedYear</span>
+                </div>
+                <div class="card-body" style="padding:0;">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Days Worked</th>
+                                    <th>Total Hours</th>
+                                    <th>Avg Hours/Day</th>
+                                    <th>Late Arrivals</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (monthlyReport.Any())
+                                {
+                                    @foreach (var r in monthlyReport)
+                                    {
+                                        <tr>
+                                            <td><strong>@r.EmployeeName</strong></td>
+                                            <td>@r.TotalDaysWorked</td>
+                                            <td>@r.TotalHoursWorked.ToString("F1")</td>
+                                            <td>@r.AvgHoursPerDay.ToString("F1")</td>
+                                            <td>@r.LateArrivals</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center" style="color:var(--text-light);">No records for this month.
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    }
 
 @code {
+    private string viewMode = "daily";
     private DateTime selectedDate = DateTime.Today;
+    private int selectedMonth = DateTime.Today.Month;
+    private int selectedYear = DateTime.Today.Year;
     private List<Attendance>? records;
+    private List<AttendanceReportDto>? monthlyReport;
 
     protected override async Task OnInitializedAsync()
     {
@@ -69,5 +159,11 @@ else
     private async Task LoadData()
     {
         records = await ApiService.GetAsync<List<Attendance>>($"api/attendance/all?date={selectedDate:yyyy-MM-dd}");
+    }
+
+    private async Task LoadMonthlyData()
+    {
+        monthlyReport = await
+        ApiService.GetAsync<List<AttendanceReportDto>>($"api/attendance/monthly?year={selectedYear}&month={selectedMonth}");
     }
 }

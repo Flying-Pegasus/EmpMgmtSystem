@@ -14,6 +14,7 @@ public class User
     public AccountStatus Status { get; set; } = AccountStatus.PendingApproval;
     public int? DepartmentId { get; set; }
     public string? JobTitle { get; set; }
+    public decimal Salary { get; set; }
     public DateTime DateOfJoining { get; set; }
     public string? ProfileImageUrl { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

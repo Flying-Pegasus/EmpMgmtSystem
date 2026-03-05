@@ -51,19 +51,24 @@ public class MessagesController : ControllerBase
     public async Task<ActionResult> Send([FromBody] ComposeMessageDto dto)
     {
         var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var ids = new List<int>();
 
-        var message = new Message
+        foreach (var receiverId in dto.ReceiverIds)
         {
-            SenderId = userId,
-            ReceiverId = dto.ReceiverId,
-            ParentMessageId = dto.ParentMessageId,
-            Subject = dto.Subject,
-            Body = dto.Body,
-            CreatedAt = DateTime.UtcNow
-        };
+            var message = new Message
+            {
+                SenderId = userId,
+                ReceiverId = receiverId,
+                ParentMessageId = dto.ParentMessageId,
+                Subject = dto.Subject,
+                Body = dto.Body,
+                CreatedAt = DateTime.UtcNow
+            };
+            var id = await _msgRepo.CreateAsync(message);
+            ids.Add(id);
+        }
 
-        var id = await _msgRepo.CreateAsync(message);
-        return Ok(new { message = "Message sent", id });
+        return Ok(new { message = $"Message sent to {ids.Count} recipient(s)", ids });
     }
 
     [HttpPut("{id}/read")]

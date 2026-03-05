@@ -14,10 +14,12 @@ namespace EmpMgmtSys.Api.Controllers;
 public class LeavesController : ControllerBase
 {
     private readonly ILeaveRepository _leaveRepo;
+    private readonly IUserRepository _userRepo;
 
-    public LeavesController(ILeaveRepository leaveRepo)
+    public LeavesController(ILeaveRepository leaveRepo, IUserRepository userRepo)
     {
         _leaveRepo = leaveRepo;
+        _userRepo = userRepo;
     }
 
     [HttpGet]
@@ -28,17 +30,43 @@ public class LeavesController : ControllerBase
     }
 
     [HttpGet("all")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult<IEnumerable<LeaveRequest>>> GetAll()
     {
         return Ok(await _leaveRepo.GetAllAsync());
     }
 
     [HttpGet("pending")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult<IEnumerable<LeaveRequest>>> GetPending()
     {
-        return Ok(await _leaveRepo.GetPendingAsync());
+        var callerRole = User.FindFirst(ClaimTypes.Role)?.Value;
+
+        if (callerRole == "CEO")
+        {
+            // CEO sees all pending leaves
+            return Ok(await _leaveRepo.GetPendingAsync());
+        }
+
+        // Admin sees only non-admin pending leaves (employee/manager leaves)
+        var allPending = await _leaveRepo.GetPendingAsync();
+        var filtered = new List<LeaveRequest>();
+        foreach (var leave in allPending)
+        {
+            var applicant = await _userRepo.GetByIdAsync(leave.UserId);
+            if (applicant != null && applicant.Role != UserRole.Admin && applicant.Role != UserRole.CEO)
+                filtered.Add(leave);
+        }
+        return Ok(filtered);
+    }
+
+    [HttpGet("pending-admin")]
+    [Authorize(Roles = "CEO")]
+    public async Task<ActionResult<IEnumerable<LeaveRequest>>> GetPendingAdminLeaves()
+    {
+        // CEO-only: get pending leaves from Admin users
+        var adminLeaves = await _leaveRepo.GetPendingByApplicantRoleAsync((int)UserRole.Admin);
+        return Ok(adminLeaves);
     }
 
     [HttpGet("{id}")]
@@ -71,11 +99,21 @@ public class LeavesController : ControllerBase
     }
 
     [HttpPut("{id}/action")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> TakeAction(int id, [FromBody] LeaveActionDto dto)
     {
-        var adminId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-        await _leaveRepo.UpdateStatusAsync(id, dto.Status, adminId, dto.AdminRemarks);
+        var callerId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var callerRole = User.FindFirst(ClaimTypes.Role)?.Value;
+
+        var leave = await _leaveRepo.GetByIdAsync(id);
+        if (leave == null) return NotFound();
+
+        // Check: Admin leaves can only be acted on by CEO
+        var applicant = await _userRepo.GetByIdAsync(leave.UserId);
+        if (applicant?.Role == UserRole.Admin && callerRole != "CEO")
+            return Forbid();
+
+        await _leaveRepo.UpdateStatusAsync(id, dto.Status, callerId, dto.AdminRemarks);
         return Ok(new { message = $"Leave request {dto.Status}" });
     }
 

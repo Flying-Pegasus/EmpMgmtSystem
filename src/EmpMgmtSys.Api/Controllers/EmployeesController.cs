@@ -14,18 +14,25 @@ namespace EmpMgmtSys.Api.Controllers;
 public class EmployeesController : ControllerBase
 {
     private readonly IUserRepository _userRepo;
+    private readonly IApprovalRepository _approvalRepo;
 
-    public EmployeesController(IUserRepository userRepo)
+    public EmployeesController(IUserRepository userRepo, IApprovalRepository approvalRepo)
     {
         _userRepo = userRepo;
+        _approvalRepo = approvalRepo;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<User>>> GetAll()
     {
         var users = await _userRepo.GetAllAsync();
-        // Strip password hashes before returning
-        foreach (var u in users) u.PasswordHash = string.Empty;
+        var callerRole = User.FindFirst(ClaimTypes.Role)?.Value;
+        foreach (var u in users)
+        {
+            u.PasswordHash = string.Empty;
+            // Only CEO can see salary
+            if (callerRole != "CEO") u.Salary = 0;
+        }
         return Ok(users);
     }
 
@@ -35,6 +42,8 @@ public class EmployeesController : ControllerBase
         var user = await _userRepo.GetByIdAsync(id);
         if (user == null) return NotFound();
         user.PasswordHash = string.Empty;
+        var callerRole = User.FindFirst(ClaimTypes.Role)?.Value;
+        if (callerRole != "CEO") user.Salary = 0;
         return Ok(user);
     }
 
@@ -46,8 +55,22 @@ public class EmployeesController : ControllerBase
         return Ok(users);
     }
 
+    [HttpGet("search")]
+    public async Task<ActionResult<IEnumerable<UserSearchDto>>> SearchUsers([FromQuery] string? q)
+    {
+        var users = await _userRepo.SearchUsersAsync(q);
+        var results = users.Select(u => new UserSearchDto
+        {
+            Id = u.Id,
+            FullName = u.FullName,
+            Email = u.Email,
+            Role = u.Role.ToString()
+        });
+        return Ok(results);
+    }
+
     [HttpGet("pending-approvals")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult<IEnumerable<User>>> GetPendingApprovals()
     {
         var users = await _userRepo.GetPendingApprovalsAsync();
@@ -56,7 +79,7 @@ public class EmployeesController : ControllerBase
     }
 
     [HttpPut("{id}/approve")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Approve(int id)
     {
         await _userRepo.UpdateStatusAsync(id, AccountStatus.Active);
@@ -64,7 +87,7 @@ public class EmployeesController : ControllerBase
     }
 
     [HttpPut("{id}/reject")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Reject(int id)
     {
         await _userRepo.UpdateStatusAsync(id, AccountStatus.Inactive);
@@ -72,19 +95,52 @@ public class EmployeesController : ControllerBase
     }
 
     [HttpPut("{id}/suspend")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,CEO")]
     public async Task<ActionResult> Suspend(int id)
     {
         await _userRepo.UpdateStatusAsync(id, AccountStatus.Suspended);
         return Ok(new { message = "Employee suspended" });
     }
 
+    [HttpPut("{id}/role")]
+    [Authorize(Roles = "CEO")]
+    public async Task<ActionResult> UpdateRole(int id, [FromBody] UpdateRoleDto dto)
+    {
+        await _userRepo.UpdateRoleAsync(id, dto.Role);
+        return Ok(new { message = $"Role updated to {dto.Role}" });
+    }
+
+    [HttpPut("{id}/salary")]
+    [Authorize(Roles = "CEO")]
+    public async Task<ActionResult> UpdateSalary(int id, [FromBody] UpdateSalaryDto dto)
+    {
+        await _userRepo.UpdateSalaryAsync(id, dto.Salary);
+        return Ok(new { message = "Salary updated" });
+    }
+
     [HttpPut("profile")]
     public async Task<ActionResult> UpdateProfile([FromBody] UpdateProfileDto dto)
     {
         var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
         var user = await _userRepo.GetByIdAsync(userId);
         if (user == null) return NotFound();
+
+        // Employees need approval for profile edits; Admin/CEO can edit directly
+        if (userRole == "Employee" || userRole == "Manager")
+        {
+            var approvalRequest = new ApprovalRequest
+            {
+                ApprovalType = ApprovalType.ProfileEdit,
+                RequestedById = userId,
+                TargetEntityId = userId,
+                DataJson = System.Text.Json.JsonSerializer.Serialize(dto),
+                Status = ApprovalStatus.Pending,
+                CreatedAt = DateTime.UtcNow
+            };
+            await _approvalRepo.CreateAsync(approvalRequest);
+            return Ok(new { message = "Profile update submitted for approval" });
+        }
 
         user.FirstName = dto.FirstName;
         user.LastName = dto.LastName;

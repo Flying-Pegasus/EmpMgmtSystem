@@ -60,6 +60,19 @@ public class AttendanceRepository : IAttendanceRepository
         await connection.ExecuteAsync(sql, new { Id = id });
     }
 
+    public async Task<IEnumerable<Attendance>> GetAllByMonthAsync(int year, int month)
+    {
+        const string sql = @"SELECT a.*, u.FirstName + ' ' + u.LastName AS EmployeeName,
+                             d.Name AS DepartmentName
+                             FROM Attendance a
+                             JOIN Users u ON a.UserId = u.Id
+                             LEFT JOIN Departments d ON u.DepartmentId = d.Id
+                             WHERE YEAR(a.Date) = @Year AND MONTH(a.Date) = @Month
+                             ORDER BY u.FirstName, a.Date";
+        using var connection = _context.CreateConnection();
+        return await connection.QueryAsync<Attendance>(sql, new { Year = year, Month = month });
+    }
+
     public async Task<int> GetTodayPresentCountAsync()
     {
         const string sql = "SELECT COUNT(DISTINCT UserId) FROM Attendance WHERE CAST(Date AS DATE) = CAST(GETUTCDATE() AS DATE)";

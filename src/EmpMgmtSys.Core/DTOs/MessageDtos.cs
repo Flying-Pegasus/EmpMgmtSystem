@@ -5,7 +5,7 @@ namespace EmpMgmtSys.Core.DTOs;
 public class ComposeMessageDto
 {
     [Required]
-    public int ReceiverId { get; set; }
+    public List<int> ReceiverIds { get; set; } = new();
 
     [Required]
     public string Subject { get; set; } = string.Empty;
