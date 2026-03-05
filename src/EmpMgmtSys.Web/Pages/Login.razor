@@ -1,4 +1,6 @@
+@page "/"
 @page "/login"
+@attribute [AllowAnonymous]
 @layout MainLayout
 @inject IAuthService AuthService
 @inject NavigationManager Navigation
@@ -23,7 +25,8 @@
 
         <div class="form-group">
             <label>Password</label>
-            <InputText class="form-control" @bind-Value="loginModel.Password" type="password" placeholder="••••••••" />
+            <InputText class="form-control" @bind-Value="loginModel.Password" type="password"
+                       placeholder="Enter your password" />
             <ValidationMessage For="@(() => loginModel.Password)" />
         </div>
 
