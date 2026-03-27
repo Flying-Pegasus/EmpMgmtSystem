@@ -511,13 +511,13 @@
           }
         }
       },
-      "Microsoft.NET.ILLink.Tasks/9.0.12": {
+      "Microsoft.NET.ILLink.Tasks/9.0.13": {
         "type": "package",
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
         }
       },
-      "Microsoft.NET.Sdk.WebAssembly.Pack/9.0.12": {
+      "Microsoft.NET.Sdk.WebAssembly.Pack/9.0.13": {
         "type": "package",
         "build": {
           "build/Microsoft.NET.Sdk.WebAssembly.Pack.props": {},
@@ -1062,13 +1062,13 @@
           }
         }
       },
-      "Microsoft.NET.ILLink.Tasks/9.0.12": {
+      "Microsoft.NET.ILLink.Tasks/9.0.13": {
         "type": "package",
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
         }
       },
-      "Microsoft.NET.Sdk.WebAssembly.Pack/9.0.12": {
+      "Microsoft.NET.Sdk.WebAssembly.Pack/9.0.13": {
         "type": "package",
         "build": {
           "build/Microsoft.NET.Sdk.WebAssembly.Pack.props": {},
@@ -2023,10 +2023,10 @@
         "microsoft.jsinterop.webassembly.nuspec"
       ]
     },
-    "Microsoft.NET.ILLink.Tasks/9.0.12": {
-      "sha512": "unPfI5/WO2TXemDyvyT5UopGJX7uiSdCLVUL76Sp/tq4CYEMf5zjVfUGuwHamPVJ9x9dj9OSxo15kCRTMitrHg==",
+    "Microsoft.NET.ILLink.Tasks/9.0.13": {
+      "sha512": "EMLJG/ZGTsFamstZlU++8AmIhOrA4J0RWubTHAhWmhcNEOl6lyCDTXmwjbCLt7oJ5NU586/YYu+Q6ptmWUEiKQ==",
       "type": "package",
-      "path": "microsoft.net.illink.tasks/9.0.12",
+      "path": "microsoft.net.illink.tasks/9.0.13",
       "hasTools": true,
       "files": [
         ".nupkg.metadata",
@@ -2039,7 +2039,7 @@
         "build/Microsoft.NET.ILLink.Analyzers.props",
         "build/Microsoft.NET.ILLink.Tasks.props",
         "build/Microsoft.NET.ILLink.targets",
-        "microsoft.net.illink.tasks.9.0.12.nupkg.sha512",
+        "microsoft.net.illink.tasks.9.0.13.nupkg.sha512",
         "microsoft.net.illink.tasks.nuspec",
         "tools/net9.0/ILLink.Tasks.deps.json",
         "tools/net9.0/ILLink.Tasks.dll",
@@ -2057,10 +2057,10 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Microsoft.NET.Sdk.WebAssembly.Pack/9.0.12": {
-      "sha512": "c3yi+Cd4xnmpcXOf5H2so5VFaYM2gI+FYVuQ5Q2g6Nyw9E1FHnJYMOlJkI1aPBHiC7/pkhW9sFg2xaS7lYEW7g==",
+    "Microsoft.NET.Sdk.WebAssembly.Pack/9.0.13": {
+      "sha512": "e+CleofN1umJh1DnidTL8EHkSjvXV9sryL5Eq55lizHp7T+Kt8aL0cprh+vXet2pKfO0N7Cb89hxKHBkGR2Mfg==",
       "type": "package",
-      "path": "microsoft.net.sdk.webassembly.pack/9.0.12",
+      "path": "microsoft.net.sdk.webassembly.pack/9.0.13",
       "hasTools": true,
       "files": [
         ".nupkg.metadata",
@@ -2091,7 +2091,7 @@
         "build/Microsoft.NET.Sdk.WebAssembly.Pack.targets",
         "build/Wasm.web.config",
         "build/browser.runtimeconfig.template.json",
-        "microsoft.net.sdk.webassembly.pack.9.0.12.nupkg.sha512",
+        "microsoft.net.sdk.webassembly.pack.9.0.13.nupkg.sha512",
         "microsoft.net.sdk.webassembly.pack.nuspec",
         "tools/net472/Microsoft.NET.Sdk.WebAssembly.Pack.Tasks.dll",
         "tools/net472/Microsoft.NET.WebAssembly.Webcil.dll",
@@ -2138,8 +2138,8 @@
       "Microsoft.AspNetCore.Components.Authorization >= 9.0.6",
       "Microsoft.AspNetCore.Components.WebAssembly >= 9.0.12",
       "Microsoft.AspNetCore.Components.WebAssembly.DevServer >= 9.0.12",
-      "Microsoft.NET.ILLink.Tasks >= 9.0.12",
-      "Microsoft.NET.Sdk.WebAssembly.Pack >= 9.0.12",
+      "Microsoft.NET.ILLink.Tasks >= 9.0.13",
+      "Microsoft.NET.Sdk.WebAssembly.Pack >= 9.0.13",
       "System.IdentityModel.Tokens.Jwt >= 8.16.0"
     ]
   },
@@ -2211,13 +2211,13 @@
           "Microsoft.NET.ILLink.Tasks": {
             "suppressParent": "All",
             "target": "Package",
-            "version": "[9.0.12, )",
+            "version": "[9.0.13, )",
             "autoReferenced": true
           },
           "Microsoft.NET.Sdk.WebAssembly.Pack": {
             "suppressParent": "All",
             "target": "Package",
-            "version": "[9.0.12, )",
+            "version": "[9.0.13, )",
             "autoReferenced": true
           },
           "System.IdentityModel.Tokens.Jwt": {
@@ -2239,7 +2239,7 @@
         "downloadDependencies": [
           {
             "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm",
-            "version": "[9.0.12, 9.0.12]"
+            "version": "[9.0.13, 9.0.13]"
           }
         ],
         "frameworkReferences": {
@@ -2247,7 +2247,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/9.0.113/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/9.0.114/PortableRuntimeIdentifierGraph.json"
       }
     },
     "runtimes": {
