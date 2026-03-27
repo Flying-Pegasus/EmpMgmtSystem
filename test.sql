@@ -13,7 +13,7 @@ UPDATE Users
 SET Phone='9408706962'
 WHERE Id=7;
 
-DROP DATABASE EmpMgmtSysDb;
 
 DELETE FROM Messages
 where Id = 8;
+

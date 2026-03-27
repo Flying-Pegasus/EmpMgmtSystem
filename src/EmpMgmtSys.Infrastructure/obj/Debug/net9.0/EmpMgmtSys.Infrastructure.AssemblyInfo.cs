@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EmpMgmtSys.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32d39cfb258c4015229345ce95687a31941a6d63")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6740254e3e650903561d3b8eae475ae353b32f2c")]
 [assembly: System.Reflection.AssemblyProductAttribute("EmpMgmtSys.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EmpMgmtSys.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
