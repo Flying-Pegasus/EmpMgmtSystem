@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "EmpMgmtSys.Web",
   "resources": {
-    "hash": "sha256-NXmI+b+MB51qjVMME6vQtYMU/+nhbWhwBF2bB5iBpHs=",
+    "hash": "sha256-pT2yavTwcZyVuSMLobG6qRYQC97HhfN4THZOZ9ZzJw4=",
     "fingerprinting": {
       "Blazored.LocalStorage.rtee5ama0k.wasm": "Blazored.LocalStorage.wasm",
       "Microsoft.AspNetCore.Authorization.j0mj4vhukl.wasm": "Microsoft.AspNetCore.Authorization.wasm",
@@ -202,25 +202,25 @@
       "netstandard.yg21u65s4h.wasm": "netstandard.wasm",
       "System.Private.CoreLib.m8l0lrv2y9.wasm": "System.Private.CoreLib.wasm",
       "dotnet.js": "dotnet.js",
-      "dotnet.native.6m0hb3g78a.js": "dotnet.native.js",
-      "dotnet.native.zw8ib5pvmp.wasm": "dotnet.native.wasm",
-      "dotnet.runtime.7laf4z0i7i.js": "dotnet.runtime.js",
+      "dotnet.native.l1ds2rhypd.js": "dotnet.native.js",
+      "dotnet.native.etgrtk5jba.wasm": "dotnet.native.wasm",
+      "dotnet.runtime.2hocyfcbj2.js": "dotnet.runtime.js",
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "EmpMgmtSys.Core.o9esw3jlso.wasm": "EmpMgmtSys.Core.wasm",
-      "EmpMgmtSys.Core.91w0kzv4bl.pdb": "EmpMgmtSys.Core.pdb",
-      "EmpMgmtSys.Web.br0bzelpk0.wasm": "EmpMgmtSys.Web.wasm",
-      "EmpMgmtSys.Web.yyiror27og.pdb": "EmpMgmtSys.Web.pdb"
+      "EmpMgmtSys.Core.33kw6oe2qo.wasm": "EmpMgmtSys.Core.wasm",
+      "EmpMgmtSys.Core.f0r2y0yec8.pdb": "EmpMgmtSys.Core.pdb",
+      "EmpMgmtSys.Web.ppntua6soc.wasm": "EmpMgmtSys.Web.wasm",
+      "EmpMgmtSys.Web.jugz3dlp2a.pdb": "EmpMgmtSys.Web.pdb"
     },
     "jsModuleNative": {
-      "dotnet.native.6m0hb3g78a.js": "sha256-oksVqHEW5dic8ULICrYkuUVNascZfAw7ZPMG45TR/ak="
+      "dotnet.native.l1ds2rhypd.js": "sha256-CU8oL4L0VAwGe3hCyxZDy7keJq9dcsWED0JKqrvlUb4="
     },
     "jsModuleRuntime": {
-      "dotnet.runtime.7laf4z0i7i.js": "sha256-W1NVCHdXLsZwmcxPLLatkJOSnfn1UNne6uSpSi63ozM="
+      "dotnet.runtime.2hocyfcbj2.js": "sha256-5oRcSUQSLbUYyq9jPgwB6domrDHYrvLX+53QxY+0y48="
     },
     "wasmNative": {
-      "dotnet.native.zw8ib5pvmp.wasm": "sha256-o2x4vkXl29AT7+ydjSBFXzuxrlVCqlbu0dnKYeMk3RM="
+      "dotnet.native.etgrtk5jba.wasm": "sha256-HlUDSN0oXsH1WmjLNtyyvh9W0WQWWPGv3SJsHPJAwTE="
     },
     "icu": {
       "icudt_CJK.tjcz0u77k5.dat": "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
@@ -428,12 +428,12 @@
       "WindowsBase.300iq62cmr.wasm": "sha256-gyJyeSLAns1YIwrPLmw2VAbNeQgpzgW5xIJovvySzEc=",
       "mscorlib.560m239brp.wasm": "sha256-XShGzkyhqE1Qwz15C0W5EDSl0wiqbw4NUP1UtzupbE4=",
       "netstandard.yg21u65s4h.wasm": "sha256-PjcsgKDGCmf1+ahJpjBZtaqHugXi6ZJaAVAkX0OzhaI=",
-      "EmpMgmtSys.Core.o9esw3jlso.wasm": "sha256-xEwSHtohcXDVKp4c8ewCLg7cDiufAaCIMyxTAxoH2p8=",
-      "EmpMgmtSys.Web.br0bzelpk0.wasm": "sha256-aZwdWK43Oo3ttiiNs1sOvToC2zitIYsTj3Znauwz5E8="
+      "EmpMgmtSys.Core.33kw6oe2qo.wasm": "sha256-r7NZvGP9SQ0Cs0uzAJ0RPSTEgPTrzHvcU49pOcEbar8=",
+      "EmpMgmtSys.Web.ppntua6soc.wasm": "sha256-szz+6zjHmWP6poOv6tXOV1MmjoxzAksXcHbMMQjdDDM="
     },
     "pdb": {
-      "EmpMgmtSys.Core.91w0kzv4bl.pdb": "sha256-022P/q7P8LC2B+rInE4XIsT8kU92gCqGVLsLOLRDmY8=",
-      "EmpMgmtSys.Web.yyiror27og.pdb": "sha256-NiPc6+kBuIqgLQXaRHbmpfLIZgZRoXpjNagPMR+I9f8="
+      "EmpMgmtSys.Core.f0r2y0yec8.pdb": "sha256-wQhDbrcy6SiYD7StEueqKAXhbC3VtYCMiTkxyYbZ/90=",
+      "EmpMgmtSys.Web.jugz3dlp2a.pdb": "sha256-Cwd7YECqvzgPod65aCTz4t8WUsr7Yjz6CuHwVt6DSyg="
     }
   },
   "cacheBootResources": true,

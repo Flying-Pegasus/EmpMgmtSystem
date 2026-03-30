@@ -12,7 +12,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 // API HttpClient  
 builder.Services.AddScoped(sp => new HttpClient
 {
-    BaseAddress = new Uri("http://localhost:5000/")
+    BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)
 });
 
 // Blazored LocalStorage for JWT token persistence

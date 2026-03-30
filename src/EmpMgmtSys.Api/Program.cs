@@ -50,16 +50,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi();
 
-// CORS for Blazor WASM
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("BlazorClient", policy =>
-    {
-        policy.WithOrigins("https://localhost:5002", "http://localhost:5003", "http://localhost:5002")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
-});
+
 
 var app = builder.Build();
 
@@ -68,9 +59,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseCors("BlazorClient");
+app.UseBlazorFrameworkFiles();
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapFallbackToFile("index.html");
 
 app.Run();

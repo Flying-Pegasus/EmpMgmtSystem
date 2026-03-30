@@ -10,11 +10,13 @@
     <PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.6" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.12" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\EmpMgmtSys.Core\EmpMgmtSys.Core.csproj" />
     <ProjectReference Include="..\EmpMgmtSys.Infrastructure\EmpMgmtSys.Infrastructure.csproj" />
+    <ProjectReference Include="..\EmpMgmtSys.Web\EmpMgmtSys.Web.csproj" />
   </ItemGroup>
 
 </Project>

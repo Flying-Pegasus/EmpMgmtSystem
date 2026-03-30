@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EmpMgmtSys.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6740254e3e650903561d3b8eae475ae353b32f2c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73bf24f8b5350d0b8248aa646f384d03cac26403")]
 [assembly: System.Reflection.AssemblyProductAttribute("EmpMgmtSys.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EmpMgmtSys.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
