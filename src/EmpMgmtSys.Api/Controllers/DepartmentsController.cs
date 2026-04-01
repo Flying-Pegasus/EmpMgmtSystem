@@ -54,7 +54,16 @@ public class DepartmentsController : ControllerBase
         // Admin edits need CEO approval; CEO edits directly
         if (callerRole == "Admin")
         {
-            var dataJson = System.Text.Json.JsonSerializer.Serialize(new { department.Name, department.Description });
+            var currentDept = await _deptRepo.GetByIdAsync(id);
+            if (currentDept == null) return NotFound();
+
+            var changes = new Dictionary<string, object>();
+            if (currentDept.Name != department.Name) changes["Name"] = department.Name;
+            if (currentDept.Description != department.Description) changes["Description"] = department.Description;
+
+            if (!changes.Any()) return BadRequest(new { message = "No changes detected" });
+
+            var dataJson = System.Text.Json.JsonSerializer.Serialize(changes);
             var approvalRequest = new ApprovalRequest
             {
                 ApprovalType = ApprovalType.DepartmentEdit,
