@@ -53,9 +53,9 @@ else
                                     {
                                         <div class="btn-group">
                                             <button class="btn btn-sm btn-success"
-                                                    @onclick="() => TakeAction(leave.Id, LeaveStatus.Approved)">Approve</button>
+                                                    @onclick="() => PromptAction(leave, LeaveStatus.Approved)">Approve</button>
                                             <button class="btn btn-sm btn-danger"
-                                                    @onclick="() => TakeAction(leave.Id, LeaveStatus.Rejected)">Reject</button>
+                                                    @onclick="() => PromptAction(leave, LeaveStatus.Rejected)">Reject</button>
                                         </div>
                                     }
                                     else
@@ -70,6 +70,27 @@ else
             </div>
         </div>
     </div>
+
+    @* Action Modal *@
+    @if (actionLeave != null)
+    {
+        <div class="modal-overlay" @onclick="() => actionLeave = null">
+            <div class="modal-content" style="max-width:400px;" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>Confirm @actionStatus</h3>
+                    <button class="modal-close" @onclick="() => actionLeave = null">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label>Remarks (optional)</label>
+                    <textarea class="form-control" @bind="actionRemark" rows="3" placeholder="Enter remarks..."></textarea>
+                </div>
+                <div class="d-flex gap-1" style="margin-top:1rem;">
+                    <button class="btn @(actionStatus == LeaveStatus.Approved ? "btn-success" : "btn-danger")" @onclick="ConfirmAction">Confirm @actionStatus</button>
+                    <button class="btn btn-secondary" @onclick="() => actionLeave = null">Cancel</button>
+                </div>
+            </div>
+        </div>
+    }
 }
 
 @code {
@@ -88,15 +109,30 @@ else
             : await ApiService.GetAsync<List<LeaveRequest>>("api/leaves/all");
     }
 
-    private async Task TakeAction(int id, LeaveStatus status)
+    private LeaveRequest? actionLeave;
+    private LeaveStatus actionStatus;
+    private string actionRemark = "";
+
+    private void PromptAction(LeaveRequest leave, LeaveStatus status)
     {
+        actionLeave = leave;
+        actionStatus = status;
+        actionRemark = "";
+    }
+
+    private async Task ConfirmAction()
+    {
+        if (actionLeave == null) return;
+
         var action = new LeaveActionDto
         {
-            Status = status,
-            AdminRemarks = status == LeaveStatus.Approved ? "Approved" :
-"Rejected by admin"
+            Status = actionStatus,
+            AdminRemarks = string.IsNullOrWhiteSpace(actionRemark) 
+                ? (actionStatus == LeaveStatus.Approved ? "Approved" : "Rejected by admin")
+                : actionRemark
         };
-        await ApiService.PutAsync($"api/leaves/{id}/action", action);
+        await ApiService.PutAsync($"api/leaves/{actionLeave.Id}/action", action);
+        actionLeave = null;
         await LoadData();
     }
 

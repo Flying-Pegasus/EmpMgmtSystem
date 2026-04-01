@@ -1,4 +1,6 @@
+@using EmpMgmtSys.Core.DTOs
 @inject NavigationManager Navigation
+@inject IApiService ApiService
 
 <div class="sidebar">
     <div class="sidebar-header">
@@ -12,8 +14,12 @@
 
         <AuthorizeView>
             <Authorized>
-                <NavLink class="nav-item" href="messages" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✉️</span> Messages
+                <NavLink class="nav-item d-flex justify-content-between" href="messages" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">✉️</span> Messages</div>
+                    @if (dashboard?.UnreadMessages > 0)
+                    {
+                        <span class="badge badge-pending" style="font-size:0.7rem;">@dashboard.UnreadMessages</span>
+                    }
                 </NavLink>
                 <NavLink class="nav-item" href="announcements" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">📢</span> Announcements
@@ -49,11 +55,19 @@
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">🏢</span> Departments
                 </NavLink>
-                <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📋</span> Leave Requests
+                <NavLink class="nav-item d-flex justify-content-between" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">📋</span> Leave Requests</div>
+                    @if (dashboard?.PendingLeaveRequests > 0)
+                    {
+                        <span class="badge badge-warning" style="font-size:0.7rem;">@dashboard.PendingLeaveRequests</span>
+                    }
                 </NavLink>
-                <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✅</span> Approvals
+                <NavLink class="nav-item d-flex justify-content-between" href="admin/approvals" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">✅</span> Approvals</div>
+                    @if (dashboard?.PendingApprovals > 0)
+                    {
+                        <span class="badge badge-danger" style="font-size:0.7rem;">@dashboard.PendingApprovals</span>
+                    }
                 </NavLink>
                 <NavLink class="nav-item" href="admin/letters" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">📝</span> Issue Letters
@@ -74,11 +88,19 @@
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">🏢</span> Departments
                 </NavLink>
-                <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📋</span> Leave Requests
+                <NavLink class="nav-item d-flex justify-content-between" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">📋</span> Leave Requests</div>
+                    @if (dashboard?.PendingLeaveRequests > 0)
+                    {
+                        <span class="badge badge-warning" style="font-size:0.7rem;">@dashboard.PendingLeaveRequests</span>
+                    }
                 </NavLink>
-                <NavLink class="nav-item" href="ceo/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✅</span> CEO Approvals
+                <NavLink class="nav-item d-flex justify-content-between" href="ceo/approvals" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">✅</span> CEO Approvals</div>
+                    @if (dashboard?.PendingApprovals > 0)
+                    {
+                        <span class="badge badge-danger" style="font-size:0.7rem;">@dashboard.PendingApprovals</span>
+                    }
                 </NavLink>
                 <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">👤</span> Employee Approvals
@@ -93,3 +115,19 @@
         </AuthorizeView>
     </nav>
 </div>
+
+@code {
+    private DashboardDto? dashboard;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            dashboard = await ApiService.GetAsync<DashboardDto>("api/dashboard");
+        }
+        catch
+        {
+            // Ignore if unauthorized or not logged in yet
+        }
+    }
+}
