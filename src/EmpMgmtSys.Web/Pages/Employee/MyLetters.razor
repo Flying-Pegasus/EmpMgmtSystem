@@ -1,6 +1,9 @@
 @page "/my-letters"
 @attribute [Authorize]
+@using EmpMgmtSys.Web.Services
 @inject IApiService ApiService
+@inject IJSRuntime JS
+@inject NotificationState NotifState
 
 <h1 style="margin-bottom:1.5rem;">📄 My Letters</h1>
 
@@ -74,6 +77,13 @@ else
     protected override async Task OnInitializedAsync()
     {
         letters = await ApiService.GetAsync<List<Letter>>("api/letters");
+        if (letters?.Any() == true)
+        {
+            var ids = letters.Select(l => l.Id);
+            await JS.InvokeVoidAsync("localStorage.setItem", "seenLtr", string.Join(",", ids));
+            NotifState.UnreadLetters = 0;
+            NotifState.NotifyStateChanged();
+        }
     }
 
     private void ViewLetter(Letter letter)

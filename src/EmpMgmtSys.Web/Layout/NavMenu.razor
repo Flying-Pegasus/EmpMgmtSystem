@@ -1,6 +1,11 @@
 @using EmpMgmtSys.Core.DTOs
+@using EmpMgmtSys.Core.Models
+@using EmpMgmtSys.Web.Services
 @inject NavigationManager Navigation
 @inject IApiService ApiService
+@inject NotificationState NotifState
+@inject IJSRuntime JS
+@implements IDisposable
 
 <div class="sidebar">
     <div class="sidebar-header">
@@ -21,8 +26,12 @@
                         <span class="badge badge-pending" style="font-size:0.7rem;">@dashboard.UnreadMessages</span>
                     }
                 </NavLink>
-                <NavLink class="nav-item" href="announcements" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📢</span> Announcements
+                <NavLink class="nav-item d-flex justify-content-between" href="announcements" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">📢</span> Announcements</div>
+                    @if (NotifState.UnreadAnnouncements > 0)
+                    {
+                        <span class="badge badge-info" style="font-size:0.7rem;">@NotifState.UnreadAnnouncements</span>
+                    }
                 </NavLink>
             </Authorized>
         </AuthorizeView>
@@ -30,17 +39,29 @@
         @* Employee/Manager items (NOT CEO) *@
         <AuthorizeView Roles="Employee,Manager,Admin">
             <Authorized>
-                <NavLink class="nav-item" href="leaves" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📅</span> Leaves
+                <NavLink class="nav-item d-flex justify-content-between" href="leaves" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">📅</span> Leaves</div>
+                    @if (NotifState.UnreadLeaves > 0)
+                    {
+                        <span class="badge badge-info" style="font-size:0.7rem;">@NotifState.UnreadLeaves</span>
+                    }
                 </NavLink>
                 <NavLink class="nav-item" href="attendance" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">⏰</span> Attendance
                 </NavLink>
-                <NavLink class="nav-item" href="my-letters" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📄</span> My Letters
+                <NavLink class="nav-item d-flex justify-content-between" href="my-letters" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">📄</span> My Letters</div>
+                    @if (NotifState.UnreadLetters > 0)
+                    {
+                        <span class="badge badge-warning" style="font-size:0.7rem;">@NotifState.UnreadLetters</span>
+                    }
                 </NavLink>
-                <NavLink class="nav-item" href="profile" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👤</span> Profile
+                <NavLink class="nav-item d-flex justify-content-between" href="profile" Match="NavLinkMatch.Prefix">
+                    <div><span class="nav-icon">👤</span> Profile</div>
+                    @if (NotifState.UnreadProfileEdits > 0)
+                    {
+                        <span class="badge badge-success" style="font-size:0.7rem;">@NotifState.UnreadProfileEdits</span>
+                    }
                 </NavLink>
             </Authorized>
         </AuthorizeView>
@@ -121,13 +142,40 @@
 
     protected override async Task OnInitializedAsync()
     {
-        try
-        {
-            dashboard = await ApiService.GetAsync<DashboardDto>("api/dashboard");
-        }
-        catch
-        {
-            // Ignore if unauthorized or not logged in yet
-        }
+        NotifState.OnChange += StateHasChanged;
+        try { dashboard = await ApiService.GetAsync<DashboardDto>("api/dashboard"); } catch {}
+        _ = LoadNotificationsAsync();
+    }
+
+    private async Task LoadNotificationsAsync()
+    {
+        try {
+            var allAnc = await ApiService.GetAsync<List<Announcement>>("api/announcements");
+            var lastAncStr = await JS.InvokeAsync<string>("localStorage.getItem", "lastAnc");
+            int.TryParse(lastAncStr, out int lastAncId);
+            NotifState.UnreadAnnouncements = allAnc?.Count(a => a.Id > lastAncId) ?? 0;
+
+            var leaves = await ApiService.GetAsync<List<LeaveRequest>>("api/leaves");
+            var seenLeavesStr = await JS.InvokeAsync<string>("localStorage.getItem", "seenLeaves") ?? "";
+            var seenLIds = seenLeavesStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+            NotifState.UnreadLeaves = leaves?.Count(l => (l.Status == LeaveStatus.Approved || l.Status == LeaveStatus.Rejected) && !seenLIds.Contains(l.Id)) ?? 0;
+
+            var letters = await ApiService.GetAsync<List<Letter>>("api/letters");
+            var seenLtrStr = await JS.InvokeAsync<string>("localStorage.getItem", "seenLtr") ?? "";
+            var seenLetterIds = seenLtrStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+            NotifState.UnreadLetters = letters?.Count(l => !seenLetterIds.Contains(l.Id)) ?? 0;
+
+            var profiles = await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/my-profile-history");
+            var seenProfStr = await JS.InvokeAsync<string>("localStorage.getItem", "seenProf") ?? "";
+            var seenProfIds = seenProfStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+            NotifState.UnreadProfileEdits = profiles?.Count(p => (p.Status == ApprovalStatus.Approved || p.Status == ApprovalStatus.Rejected) && !seenProfIds.Contains(p.Id)) ?? 0;
+
+            NotifState.NotifyStateChanged();
+        } catch {}
+    }
+
+    public void Dispose()
+    {
+        NotifState.OnChange -= StateHasChanged;
     }
 }

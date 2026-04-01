@@ -1,6 +1,9 @@
 @page "/announcements"
 @attribute [Authorize]
+@using EmpMgmtSys.Web.Services
 @inject IApiService ApiService
+@inject IJSRuntime JS
+@inject NotificationState NotifState
 
 <div class="d-flex justify-content-between mb-3">
     <h1 style="margin:0;">📢 Announcements</h1>
@@ -99,6 +102,13 @@ else
     private async Task LoadAnnouncements()
     {
         announcements = await ApiService.GetAsync<List<Announcement>>("api/announcements");
+        if (announcements?.Any() == true)
+        {
+            var maxId = announcements.Max(a => a.Id);
+            await JS.InvokeVoidAsync("localStorage.setItem", "lastAnc", maxId.ToString());
+            NotifState.UnreadAnnouncements = 0;
+            NotifState.NotifyStateChanged();
+        }
     }
 
     private async Task HandleCreate()

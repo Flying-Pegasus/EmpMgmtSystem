@@ -1,6 +1,10 @@
 @page "/profile"
 @attribute [Authorize]
+@using EmpMgmtSys.Core.DTOs
+@using EmpMgmtSys.Web.Services
 @inject IApiService ApiService
+@inject IJSRuntime JS
+@inject NotificationState NotifState
 
 <h1 style="margin-bottom:1.5rem;">👤 My Profile</h1>
 
@@ -177,6 +181,15 @@ else
     private async Task LoadHistory()
     {
         profileHistory = await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/profile-history");
+        if (profileHistory?.Any() == true)
+        {
+            var resolvedIds = profileHistory.Where(p => p.Status == ApprovalStatus.Approved || p.Status == ApprovalStatus.Rejected).Select(p => p.Id);
+            if (resolvedIds.Any()) {
+                await JS.InvokeVoidAsync("localStorage.setItem", "seenProf", string.Join(",", resolvedIds));
+            }
+            NotifState.UnreadProfileEdits = 0;
+            NotifState.NotifyStateChanged();
+        }
     }
 
     private async Task UpdateProfile()
