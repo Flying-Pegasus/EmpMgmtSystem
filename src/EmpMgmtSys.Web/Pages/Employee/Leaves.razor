@@ -1,9 +1,11 @@
 @page "/leaves"
 @attribute [Authorize]
 @using EmpMgmtSys.Web.Services
+@using Microsoft.AspNetCore.Components.Authorization
 @inject IApiService ApiService
 @inject IJSRuntime JS
 @inject NotificationState NotifState
+@inject AuthenticationStateProvider AuthState
 
 <div class="d-flex justify-between align-center mb-2">
     <h1>📅 My Leaves</h1>
@@ -125,14 +127,17 @@
 
     private async Task LoadData()
     {
+        var authState = await AuthState.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+
         leaves = await ApiService.GetAsync<List<LeaveRequest>>("api/leaves");
         balance = await ApiService.GetAsync<LeaveBalance>("api/leaves/balance");
 
-        if (leaves?.Any() == true)
+        if (leaves?.Any() == true && !string.IsNullOrEmpty(userId))
         {
             var resolvedIds = leaves.Where(l => l.Status == LeaveStatus.Approved || l.Status == LeaveStatus.Rejected).Select(l => l.Id);
             if (resolvedIds.Any()) {
-                await JS.InvokeVoidAsync("localStorage.setItem", "seenLeaves", string.Join(",", resolvedIds));
+                await JS.InvokeVoidAsync("localStorage.setItem", $"seenLeaves_{userId}", string.Join(",", resolvedIds));
             }
             NotifState.UnreadLeaves = 0;
             NotifState.NotifyStateChanged();

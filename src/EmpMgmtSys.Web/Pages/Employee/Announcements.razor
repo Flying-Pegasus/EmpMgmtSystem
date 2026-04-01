@@ -1,9 +1,11 @@
 @page "/announcements"
 @attribute [Authorize]
 @using EmpMgmtSys.Web.Services
+@using Microsoft.AspNetCore.Components.Authorization
 @inject IApiService ApiService
 @inject IJSRuntime JS
 @inject NotificationState NotifState
+@inject AuthenticationStateProvider AuthState
 
 <div class="d-flex justify-content-between mb-3">
     <h1 style="margin:0;">📢 Announcements</h1>
@@ -68,16 +70,9 @@ else
     @foreach (var a in announcements)
     {
         <div class="card">
-            <div class="card-header d-flex justify-content-between">
-                <div>
-                    <span>@a.Title</span>
-                    <span style="font-size:0.8rem;color:var(--text-light);font-weight:400;margin-left:0.5rem;">@a.CreatedAt.ToString("MMMM dd, yyyy")</span>
-                </div>
-                <AuthorizeView Roles="Admin,CEO">
-                    <Authorized>
-                        <button class="btn btn-sm btn-danger" title="Delete Announcement" @onclick="() => DeleteAnnouncement(a.Id)">🗑️</button>
-                    </Authorized>
-                </AuthorizeView>
+            <div class="card-header">
+                <span>@a.Title</span>
+                <span style="font-size:0.8rem;color:var(--text-light);font-weight:400;">@a.CreatedAt.ToString("MMMM dd,       yyyy")</span>
             </div>
             <div class="card-body">
                 <p style="white-space:pre-wrap;">@a.Content</p>
@@ -101,11 +96,14 @@ else
 
     private async Task LoadAnnouncements()
     {
+        var authState = await AuthState.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+
         announcements = await ApiService.GetAsync<List<Announcement>>("api/announcements");
-        if (announcements?.Any() == true)
+        if (announcements?.Any() == true && !string.IsNullOrEmpty(userId))
         {
             var maxId = announcements.Max(a => a.Id);
-            await JS.InvokeVoidAsync("localStorage.setItem", "lastAnc", maxId.ToString());
+            await JS.InvokeVoidAsync("localStorage.setItem", $"lastAnc_{userId}", maxId.ToString());
             NotifState.UnreadAnnouncements = 0;
             NotifState.NotifyStateChanged();
         }
@@ -131,11 +129,5 @@ else
         {
             isSubmitting = false;
         }
-    }
-
-    private async Task DeleteAnnouncement(int id)
-    {
-        await ApiService.DeleteAsync($"api/announcements/{id}");
-        await LoadAnnouncements();
     }
 }

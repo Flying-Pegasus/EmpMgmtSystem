@@ -2,9 +2,11 @@
 @attribute [Authorize]
 @using EmpMgmtSys.Core.DTOs
 @using EmpMgmtSys.Web.Services
+@using Microsoft.AspNetCore.Components.Authorization
 @inject IApiService ApiService
 @inject IJSRuntime JS
 @inject NotificationState NotifState
+@inject AuthenticationStateProvider AuthState
 
 <h1 style="margin-bottom:1.5rem;">👤 My Profile</h1>
 
@@ -180,12 +182,15 @@ else
 
     private async Task LoadHistory()
     {
+        var authState = await AuthState.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+
         profileHistory = await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/profile-history");
-        if (profileHistory?.Any() == true)
+        if (profileHistory?.Any() == true && !string.IsNullOrEmpty(userId))
         {
             var resolvedIds = profileHistory.Where(p => p.Status == ApprovalStatus.Approved || p.Status == ApprovalStatus.Rejected).Select(p => p.Id);
             if (resolvedIds.Any()) {
-                await JS.InvokeVoidAsync("localStorage.setItem", "seenProf", string.Join(",", resolvedIds));
+                await JS.InvokeVoidAsync("localStorage.setItem", $"seenProf_{userId}", string.Join(",", resolvedIds));
             }
             NotifState.UnreadProfileEdits = 0;
             NotifState.NotifyStateChanged();

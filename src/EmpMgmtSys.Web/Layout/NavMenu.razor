@@ -1,9 +1,11 @@
 @using EmpMgmtSys.Core.DTOs
 @using EmpMgmtSys.Core.Models
 @using EmpMgmtSys.Web.Services
+@using Microsoft.AspNetCore.Components.Authorization
 @inject NavigationManager Navigation
 @inject IApiService ApiService
 @inject NotificationState NotifState
+@inject AuthenticationStateProvider AuthState
 @inject IJSRuntime JS
 @implements IDisposable
 
@@ -21,9 +23,9 @@
             <Authorized>
                 <NavLink class="nav-item d-flex justify-content-between" href="messages" Match="NavLinkMatch.Prefix">
                     <div><span class="nav-icon">✉️</span> Messages</div>
-                    @if (dashboard?.UnreadMessages > 0)
+                    @if (NotifState.UnreadMessages > 0)
                     {
-                        <span class="badge badge-pending" style="font-size:0.7rem;">@dashboard.UnreadMessages</span>
+                        <span class="badge badge-pending" style="font-size:0.7rem;">@NotifState.UnreadMessages</span>
                     }
                 </NavLink>
                 <NavLink class="nav-item d-flex justify-content-between" href="announcements" Match="NavLinkMatch.Prefix">
@@ -76,19 +78,11 @@
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">🏢</span> Departments
                 </NavLink>
-                <NavLink class="nav-item d-flex justify-content-between" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">📋</span> Leave Requests</div>
-                    @if (dashboard?.PendingLeaveRequests > 0)
-                    {
-                        <span class="badge badge-warning" style="font-size:0.7rem;">@dashboard.PendingLeaveRequests</span>
-                    }
+                <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📋</span> Leave Requests
                 </NavLink>
-                <NavLink class="nav-item d-flex justify-content-between" href="admin/approvals" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">✅</span> Approvals</div>
-                    @if (dashboard?.PendingApprovals > 0)
-                    {
-                        <span class="badge badge-danger" style="font-size:0.7rem;">@dashboard.PendingApprovals</span>
-                    }
+                <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">✅</span> Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/letters" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">📝</span> Issue Letters
@@ -109,19 +103,11 @@
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">🏢</span> Departments
                 </NavLink>
-                <NavLink class="nav-item d-flex justify-content-between" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">📋</span> Leave Requests</div>
-                    @if (dashboard?.PendingLeaveRequests > 0)
-                    {
-                        <span class="badge badge-warning" style="font-size:0.7rem;">@dashboard.PendingLeaveRequests</span>
-                    }
+                <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">📋</span> Leave Requests
                 </NavLink>
-                <NavLink class="nav-item d-flex justify-content-between" href="ceo/approvals" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">✅</span> CEO Approvals</div>
-                    @if (dashboard?.PendingApprovals > 0)
-                    {
-                        <span class="badge badge-danger" style="font-size:0.7rem;">@dashboard.PendingApprovals</span>
-                    }
+                <NavLink class="nav-item" href="ceo/approvals" Match="NavLinkMatch.Prefix">
+                    <span class="nav-icon">✅</span> CEO Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">👤</span> Employee Approvals
@@ -139,34 +125,55 @@
 
 @code {
     private DashboardDto? dashboard;
+    private string userId = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
         NotifState.OnChange += StateHasChanged;
-        try { dashboard = await ApiService.GetAsync<DashboardDto>("api/dashboard"); } catch {}
-        _ = LoadNotificationsAsync();
+        AuthState.AuthenticationStateChanged += OnAuthStateChanged;
+        _ = LoadDataAsync();
+    }
+
+    private void OnAuthStateChanged(Task<AuthenticationState> task)
+    {
+        _ = LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
+        var authState = await AuthState.GetAuthenticationStateAsync();
+        if (!authState.User.Identity?.IsAuthenticated ?? true) return;
+        
+        userId = authState.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+
+        try { 
+            dashboard = await ApiService.GetAsync<DashboardDto>("api/dashboard"); 
+            if (dashboard != null) NotifState.UnreadMessages = dashboard.UnreadMessages;
+        } catch {}
+
+        await LoadNotificationsAsync();
     }
 
     private async Task LoadNotificationsAsync()
     {
         try {
             var allAnc = await ApiService.GetAsync<List<Announcement>>("api/announcements");
-            var lastAncStr = await JS.InvokeAsync<string>("localStorage.getItem", "lastAnc");
+            var lastAncStr = await JS.InvokeAsync<string>("localStorage.getItem", $"lastAnc_{userId}");
             int.TryParse(lastAncStr, out int lastAncId);
             NotifState.UnreadAnnouncements = allAnc?.Count(a => a.Id > lastAncId) ?? 0;
 
             var leaves = await ApiService.GetAsync<List<LeaveRequest>>("api/leaves");
-            var seenLeavesStr = await JS.InvokeAsync<string>("localStorage.getItem", "seenLeaves") ?? "";
+            var seenLeavesStr = await JS.InvokeAsync<string>("localStorage.getItem", $"seenLeaves_{userId}") ?? "";
             var seenLIds = seenLeavesStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
             NotifState.UnreadLeaves = leaves?.Count(l => (l.Status == LeaveStatus.Approved || l.Status == LeaveStatus.Rejected) && !seenLIds.Contains(l.Id)) ?? 0;
 
             var letters = await ApiService.GetAsync<List<Letter>>("api/letters");
-            var seenLtrStr = await JS.InvokeAsync<string>("localStorage.getItem", "seenLtr") ?? "";
+            var seenLtrStr = await JS.InvokeAsync<string>("localStorage.getItem", $"seenLtr_{userId}") ?? "";
             var seenLetterIds = seenLtrStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
             NotifState.UnreadLetters = letters?.Count(l => !seenLetterIds.Contains(l.Id)) ?? 0;
 
             var profiles = await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/my-profile-history");
-            var seenProfStr = await JS.InvokeAsync<string>("localStorage.getItem", "seenProf") ?? "";
+            var seenProfStr = await JS.InvokeAsync<string>("localStorage.getItem", $"seenProf_{userId}") ?? "";
             var seenProfIds = seenProfStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
             NotifState.UnreadProfileEdits = profiles?.Count(p => (p.Status == ApprovalStatus.Approved || p.Status == ApprovalStatus.Rejected) && !seenProfIds.Contains(p.Id)) ?? 0;
 
@@ -177,5 +184,6 @@
     public void Dispose()
     {
         NotifState.OnChange -= StateHasChanged;
+        AuthState.AuthenticationStateChanged -= OnAuthStateChanged;
     }
 }
