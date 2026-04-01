@@ -129,7 +129,7 @@ public class EmployeesController : ControllerBase
         // Only CEO can edit directly; others need approval
         if (userRole != "CEO")
         {
-            var changes = new Dictionary<string, object>();
+            var changes = new Dictionary<string, object?>();
             if (user.FirstName != dto.FirstName) changes["FirstName"] = dto.FirstName;
             if (user.LastName != dto.LastName) changes["LastName"] = dto.LastName;
             if (user.Phone != dto.Phone) changes["Phone"] = dto.Phone;
