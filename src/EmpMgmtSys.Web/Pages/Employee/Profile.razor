@@ -37,7 +37,9 @@ else
                     <label>Job Title</label>
                     <input class="form-control" @bind="profileModel.JobTitle" />
                 </div>
-                <button class="btn btn-primary" @onclick="UpdateProfile">Save Changes</button>
+                <button class="btn btn-primary" @onclick="UpdateProfile">
+                    @(user.Role == UserRole.CEO ? "Save Changes" : "Send for Approval")
+                </button>
             </div>
         </div>
 
@@ -69,14 +71,62 @@ else
             </div>
         </div>
     </div>
+
+    <!-- Recent Profile Edits History -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">Recent Profile Edits</div>
+        <div class="card-body" style="padding:0;">
+            @if (profileHistory == null)
+            {
+                <div style="padding:1rem;">Loading history...</div>
+            }
+            else if (!profileHistory.Any())
+            {
+                <div style="padding:1rem;">No recent profile edits found.</div>
+            }
+            else
+            {
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Requested By</th>
+                                <th>Status</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var h in profileHistory)
+                            {
+                                <tr>
+                                    <td>@h.CreatedAt.ToString("MMM dd, yyyy HH:mm")</td>
+                                    <td>@h.RequestedByName</td>
+                                    <td>
+                                        <span class="badge @(h.Status == ApprovalStatus.Approved ? "badge-success" : h.Status == ApprovalStatus.Pending ? "badge-pending" : "badge-danger")">
+                                            @h.Status
+                                        </span>
+                                    </td>
+                                    <td>@(string.IsNullOrEmpty(h.ReviewRemarks) ? "—" : h.ReviewRemarks)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
 }
 
 @code {
     private User? user;
     private UpdateProfileDto profileModel = new();
     private ChangePasswordDto changePasswordModel = new();
+    private List<ApprovalRequest>? profileHistory;
     private string? message;
     private bool isSuccess;
+
+    private class ApiResponse { public string? message { get; set; } }
 
     protected override async Task OnInitializedAsync()
     {
@@ -92,13 +142,28 @@ else
                 DepartmentId = user.DepartmentId
             };
         }
+        await LoadHistory();
+    }
+
+    private async Task LoadHistory()
+    {
+        profileHistory = await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/profile-history");
     }
 
     private async Task UpdateProfile()
     {
         var response = await ApiService.PutAsync("api/employees/profile", profileModel);
         isSuccess = response.IsSuccessStatusCode;
-        message = isSuccess ? "Profile updated!" : "Failed to update.";
+        if (isSuccess)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ApiResponse>();
+            message = result?.message ?? "Profile updated successfully.";
+            await LoadHistory(); // Refresh history
+        }
+        else
+        {
+            message = "Failed to update profile.";
+        }
     }
 
     private async Task ChangePassword()

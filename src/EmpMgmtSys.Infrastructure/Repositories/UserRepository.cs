@@ -65,7 +65,7 @@ public class UserRepository : IUserRepository
 
     public async Task<IEnumerable<User>> SearchUsersAsync(string? query)
     {
-        const string sql = @"SELECT u.Id, u.FirstName + ' ' + u.LastName AS FullName, u.Email, u.Role,
+        const string sql = @"SELECT u.Id, u.FirstName, u.LastName, u.Email, u.Role,
                              d.Name AS DepartmentName
                              FROM Users u 
                              LEFT JOIN Departments d ON u.DepartmentId = d.Id 

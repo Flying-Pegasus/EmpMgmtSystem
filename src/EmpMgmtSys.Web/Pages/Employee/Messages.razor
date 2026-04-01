@@ -90,6 +90,10 @@ else
                     {
                         <div class="dropdown-list"
                              style="max-height:150px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;background:var(--surface);position:relative;z-index:10;">
+                            <div style="padding:0.5rem;cursor:pointer;border-bottom:1px solid var(--border);background:#f0f8ff;"
+                                 @onclick="SelectAllFilteredUsers">
+                                <strong>Select All (@FilteredUsers.Count())</strong>
+                            </div>
                             @foreach (var u in FilteredUsers.Take(10))
                             {
                                 <div style="padding:0.5rem;cursor:pointer;border-bottom:1px solid var(--border);"
@@ -189,6 +193,17 @@ else
     {
         if (!selectedRecipients.Any(r => r.Id == user.Id))
             selectedRecipients.Add(user);
+        userSearch = "";
+        showUserDropdown = false;
+    }
+
+    private void SelectAllFilteredUsers()
+    {
+        foreach (var u in FilteredUsers.ToList())
+        {
+            if (!selectedRecipients.Any(r => r.Id == u.Id))
+                selectedRecipients.Add(u);
+        }
         userSearch = "";
         showUserDropdown = false;
     }

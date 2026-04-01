@@ -1,6 +1,7 @@
 @page "/admin/departments"
 @attribute [Authorize(Roles = "Admin,CEO")]
 @inject IApiService ApiService
+@inject AuthenticationStateProvider AuthStateProvider
 
 <div class="d-flex justify-between align-center mb-2">
     <h1>🏢 Departments</h1>
@@ -73,7 +74,51 @@
                     <label>Description</label>
                     <textarea class="form-control" @bind="editDept.Description"></textarea>
                 </div>
-                <button class="btn btn-primary" @onclick="SaveDepartment">Save</button>
+                <button class="btn btn-primary" @onclick="SaveDepartment">
+                    @(editDept.Id > 0 && currentUserRole == "Admin" ? "Send for Approval" : "Save")
+                </button>
+                @if (editDept.Id > 0)
+                {
+                    <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1rem;">
+                        <h4 style="margin-bottom:0.5rem;">Edit History</h4>
+                        @if (deptHistory == null)
+                        {
+                            <div>Loading...</div>
+                        }
+                        else if (!deptHistory.Any())
+                        {
+                            <div style="color:var(--text-light);">No previous edit history.</div>
+                        }
+                        else
+                        {
+                            <div class="table-container" style="max-height:200px;overflow-y:auto;">
+                                <table style="font-size:0.85rem;margin:0;">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Requested By</th>
+                                            <th>Status</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var h in deptHistory)
+                                        {
+                                            <tr>
+                                                <td>@h.CreatedAt.ToString("MMM dd")</td>
+                                                <td>@h.RequestedByName</td>
+                                                <td>
+                                                    <span class="badge @(h.Status == ApprovalStatus.Approved ? "badge-success" : h.Status == ApprovalStatus.Pending ? "badge-pending" : "badge-danger")" style="font-size:0.7rem;">@h.Status</span>
+                                                </td>
+                                                <td>@(string.IsNullOrEmpty(h.ReviewRemarks) ? "—" : h.ReviewRemarks)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                }
             </div>
         </div>
     }
@@ -81,11 +126,17 @@
 @code {
     private List<Department>? departments;
     private Department editDept = new();
+    private List<ApprovalRequest>? deptHistory;
     private bool showForm;
     private string? message;
+    private string currentUserRole = "";
+
+    private class ApiResponse { public string? message { get; set; } }
 
     protected override async Task OnInitializedAsync()
     {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        currentUserRole = authState.User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "";
         await LoadData();
     }
 
@@ -94,21 +145,33 @@
         departments = await ApiService.GetAsync<List<Department>>("api/departments");
     }
 
-    private void EditDepartment(Department dept)
+    private async Task EditDepartment(Department dept)
     {
         editDept = new Department { Id = dept.Id, Name = dept.Name, Description = dept.Description };
+        deptHistory = null;
         showForm = true;
+        deptHistory = await ApiService.GetAsync<List<ApprovalRequest>>($"api/approvals/department-history/{dept.Id}");
     }
 
     private async Task SaveDepartment()
     {
+        HttpResponseMessage response;
         if (editDept.Id > 0)
-            await ApiService.PutAsync($"api/departments/{editDept.Id}", editDept);
+            response = await ApiService.PutAsync($"api/departments/{editDept.Id}", editDept);
         else
-            await ApiService.PostAsync("api/departments", editDept);
+            response = await ApiService.PostAsync("api/departments", editDept);
+
+        if (response.IsSuccessStatusCode)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ApiResponse>();
+            message = result?.message ?? "Department saved!";
+        }
+        else
+        {
+            message = "Failed to save department.";
+        }
 
         showForm = false;
-        message = "Department saved!";
         await LoadData();
     }
 

@@ -11,7 +11,7 @@ namespace EmpMgmtSys.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "CEO")]
+[Authorize]
 public class ApprovalsController : ControllerBase
 {
     private readonly IApprovalRepository _approvalRepo;
@@ -29,18 +29,35 @@ public class ApprovalsController : ControllerBase
     }
 
     [HttpGet("pending")]
+    [Authorize(Roles = "CEO,Admin")]
     public async Task<ActionResult<IEnumerable<ApprovalRequest>>> GetPending()
     {
         return Ok(await _approvalRepo.GetPendingAsync());
     }
 
     [HttpGet("all")]
+    [Authorize(Roles = "CEO,Admin")]
     public async Task<ActionResult<IEnumerable<ApprovalRequest>>> GetAll()
     {
         return Ok(await _approvalRepo.GetAllAsync());
     }
 
+    [HttpGet("profile-history")]
+    public async Task<ActionResult<IEnumerable<ApprovalRequest>>> GetMyProfileHistory()
+    {
+        var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        return Ok(await _approvalRepo.GetProfileEditsByUserIdAsync(userId));
+    }
+
+    [HttpGet("department-history/{id}")]
+    [Authorize(Roles = "Admin,CEO")]
+    public async Task<ActionResult<IEnumerable<ApprovalRequest>>> GetDepartmentHistory(int id)
+    {
+        return Ok(await _approvalRepo.GetDepartmentEditsAsync(id));
+    }
+
     [HttpGet("{id}")]
+    [Authorize(Roles = "CEO,Admin")]
     public async Task<ActionResult<ApprovalRequest>> GetById(int id)
     {
         var req = await _approvalRepo.GetByIdAsync(id);
@@ -49,6 +66,7 @@ public class ApprovalsController : ControllerBase
     }
 
     [HttpPut("{id}/action")]
+    [Authorize(Roles = "CEO")]
     public async Task<ActionResult> TakeAction(int id, [FromBody] ApprovalActionDto dto)
     {
         var ceoId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
@@ -106,6 +124,7 @@ public class ApprovalsController : ControllerBase
     }
 
     [HttpGet("count")]
+    [Authorize(Roles = "CEO,Admin")]
     public async Task<ActionResult<int>> GetPendingCount()
     {
         return Ok(await _approvalRepo.GetPendingCountAsync());

@@ -126,8 +126,8 @@ public class EmployeesController : ControllerBase
         var user = await _userRepo.GetByIdAsync(userId);
         if (user == null) return NotFound();
 
-        // Employees need approval for profile edits; Admin/CEO can edit directly
-        if (userRole == "Employee" || userRole == "Manager")
+        // Only CEO can edit directly; others need approval
+        if (userRole != "CEO")
         {
             var approvalRequest = new ApprovalRequest
             {

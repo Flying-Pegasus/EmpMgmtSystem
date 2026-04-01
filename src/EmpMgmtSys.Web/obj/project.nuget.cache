@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "4PVrkadMbAI=",
+  "dgSpecHash": "40ZYoJ6iTw0=",
   "success": true,
   "projectFilePath": "/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/EmpMgmtSys.Web.csproj",
   "expectedPackageFiles": [
@@ -12,7 +12,6 @@
     "/home/atulyashah/.nuget/packages/microsoft.aspnetcore.components.forms/9.0.12/microsoft.aspnetcore.components.forms.9.0.12.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/microsoft.aspnetcore.components.web/9.0.12/microsoft.aspnetcore.components.web.9.0.12.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/microsoft.aspnetcore.components.webassembly/9.0.12/microsoft.aspnetcore.components.webassembly.9.0.12.nupkg.sha512",
-    "/home/atulyashah/.nuget/packages/microsoft.aspnetcore.components.webassembly.devserver/9.0.12/microsoft.aspnetcore.components.webassembly.devserver.9.0.12.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/microsoft.aspnetcore.metadata/9.0.12/microsoft.aspnetcore.metadata.9.0.12.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/microsoft.extensions.configuration/9.0.12/microsoft.extensions.configuration.9.0.12.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/microsoft.extensions.configuration.abstractions/9.0.12/microsoft.extensions.configuration.abstractions.9.0.12.nupkg.sha512",
@@ -34,10 +33,10 @@
     "/home/atulyashah/.nuget/packages/microsoft.identitymodel.tokens/8.16.0/microsoft.identitymodel.tokens.8.16.0.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/microsoft.jsinterop/9.0.12/microsoft.jsinterop.9.0.12.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/microsoft.jsinterop.webassembly/9.0.12/microsoft.jsinterop.webassembly.9.0.12.nupkg.sha512",
-    "/home/atulyashah/.nuget/packages/microsoft.net.illink.tasks/9.0.12/microsoft.net.illink.tasks.9.0.12.nupkg.sha512",
-    "/home/atulyashah/.nuget/packages/microsoft.net.sdk.webassembly.pack/9.0.12/microsoft.net.sdk.webassembly.pack.9.0.12.nupkg.sha512",
+    "/home/atulyashah/.nuget/packages/microsoft.net.illink.tasks/9.0.14/microsoft.net.illink.tasks.9.0.14.nupkg.sha512",
+    "/home/atulyashah/.nuget/packages/microsoft.net.sdk.webassembly.pack/9.0.14/microsoft.net.sdk.webassembly.pack.9.0.14.nupkg.sha512",
     "/home/atulyashah/.nuget/packages/system.identitymodel.tokens.jwt/8.16.0/system.identitymodel.tokens.jwt.8.16.0.nupkg.sha512",
-    "/home/atulyashah/.nuget/packages/microsoft.netcore.app.runtime.mono.browser-wasm/9.0.12/microsoft.netcore.app.runtime.mono.browser-wasm.9.0.12.nupkg.sha512"
+    "/home/atulyashah/.nuget/packages/microsoft.netcore.app.runtime.mono.browser-wasm/9.0.14/microsoft.netcore.app.runtime.mono.browser-wasm.9.0.14.nupkg.sha512"
   ],
   "logs": []
 }
