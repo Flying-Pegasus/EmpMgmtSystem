@@ -10,6 +10,8 @@ public interface IApprovalRepository
     Task<IEnumerable<ApprovalRequest>> GetAllAsync();
     Task<IEnumerable<ApprovalRequest>> GetByTypeAsync(ApprovalType type);
     Task<IEnumerable<ApprovalRequest>> GetByRequesterAsync(int userId);
+    Task<IEnumerable<ApprovalRequest>> GetProfileEditsByUserIdAsync(int userId);
+    Task<IEnumerable<ApprovalRequest>> GetDepartmentEditsAsync(int departmentId);
     Task<int> CreateAsync(ApprovalRequest request);
     Task UpdateStatusAsync(int id, ApprovalStatus status, int reviewedById, string? remarks);
     Task<int> GetPendingCountAsync();

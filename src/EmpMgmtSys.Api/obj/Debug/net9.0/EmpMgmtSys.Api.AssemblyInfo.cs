@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EmpMgmtSys.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73bf24f8b5350d0b8248aa646f384d03cac26403")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f3a077f0dc539774457f59729fdf45d5c6d1be75")]
 [assembly: System.Reflection.AssemblyProductAttribute("EmpMgmtSys.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EmpMgmtSys.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

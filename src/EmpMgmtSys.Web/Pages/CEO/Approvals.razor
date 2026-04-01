@@ -52,8 +52,8 @@ else
                                 <td>@req.Id</td>
                                 <td><span class="badge badge-info">@req.ApprovalType</span></td>
                                 <td><strong>@req.RequestedByName</strong></td>
-                                <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;">
-                                    @(req.DataJson.Length > 50 ? req.DataJson[..50] + "..." : req.DataJson)
+                                <td style="max-width:250px;font-size:0.85rem;color:var(--text-light);white-space:pre-wrap;">
+                                    @FormatDetails(req.DataJson)
                                 </td>
                                 <td>
                                     <span class="badge @GetApprovalBadge(req.Status)">@req.Status</span>
@@ -152,4 +152,26 @@ else
         ApprovalStatus.Rejected => "badge-rejected",
         _ => "badge-info"
     };
+
+    private string FormatDetails(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return string.Empty;
+        try
+        {
+            var dict = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, System.Text.Json.JsonElement>>(json);
+            if (dict == null) return json;
+            var parts = new List<string>();
+            foreach (var kv in dict)
+            {
+                var valStr = kv.Value.ToString();
+                if (!string.IsNullOrEmpty(valStr))
+                    parts.Add($"{kv.Key}: {valStr}");
+            }
+            return string.Join("\n", parts);
+        }
+        catch
+        {
+            return json;
+        }
+    }
 }

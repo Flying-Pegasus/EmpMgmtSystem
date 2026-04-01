@@ -4,8 +4,60 @@
 
 <h1 style="margin-bottom:1.5rem;">👥 Employee Directory</h1>
 
-<div class="form-group" style="max-width:300px;margin-bottom:1rem;">
-    <input class="form-control" placeholder="🔍 Search employees..." @bind="searchTerm" @bind:event="oninput" />
+<div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: flex-end;">
+    <div class="form-group" style="min-width: 200px; margin-bottom: 0;">
+        <label style="font-size: 0.85rem; color: #666;">Search</label>
+        <input class="form-control" placeholder="🔍 Search employees..." @bind="searchTerm" @bind:event="oninput" />
+    </div>
+
+    <div class="form-group" style="min-width: 150px; margin-bottom: 0;">
+        <label style="font-size: 0.85rem; color: #666;">Role</label>
+        <select class="form-control" @bind="filterRole">
+            <option value="">All Roles</option>
+            @foreach (var role in Enum.GetValues(typeof(UserRole)))
+            {
+                <option value="@role">@role</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group" style="min-width: 150px; margin-bottom: 0;">
+        <label style="font-size: 0.85rem; color: #666;">Status</label>
+        <select class="form-control" @bind="filterStatus">
+            <option value="">All Statuses</option>
+            @foreach (var status in Enum.GetValues(typeof(AccountStatus)))
+            {
+                <option value="@status">@status</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group" style="min-width: 150px; margin-bottom: 0;">
+        <label style="font-size: 0.85rem; color: #666;">Department</label>
+        <select class="form-control" @bind="filterDepartment">
+            <option value="">All Departments</option>
+            @foreach (var dept in DepartmentsList)
+            {
+                <option value="@dept">@dept</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group" style="min-width: 150px; margin-bottom: 0;">
+        <label style="font-size: 0.85rem; color: #666;">Sort By</label>
+        <select class="form-control" @bind="sortBy">
+            <option value="Name">Name</option>
+            <option value="Salary">Salary</option>
+            <option value="JoinedDate">Joined Date</option>
+            <option value="Department">Department</option>
+        </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+        <button class="btn btn-outline-secondary" @onclick="() => sortDescending = !sortDescending">
+            @(sortDescending ? "🔽 Desc" : "🔼 Asc")
+        </button>
+    </div>
 </div>
 
 @if (!string.IsNullOrEmpty(message))
@@ -120,12 +172,50 @@ else
     private decimal newSalary;
     private string? message;
 
-    private IEnumerable<User> FilteredEmployees =>
-        employees?.Where(e =>
-            e.FullName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
-            e.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
-            (e.DepartmentName ?? "").Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
-        ) ?? Enumerable.Empty<User>();
+    private UserRole? filterRole;
+    private AccountStatus? filterStatus;
+    private string filterDepartment = "";
+    private string sortBy = "Name";
+    private bool sortDescending = false;
+
+    private IEnumerable<string> DepartmentsList => employees?
+        .Where(e => !string.IsNullOrEmpty(e.DepartmentName))
+        .Select(e => e.DepartmentName!)
+        .Distinct()
+        .OrderBy(d => d)
+        .AsEnumerable() ?? Enumerable.Empty<string>();
+
+    private IEnumerable<User> FilteredEmployees
+    {
+        get
+        {
+            if (employees == null) return Enumerable.Empty<User>();
+
+            var query = employees.AsEnumerable();
+
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                query = query.Where(e =>
+                    e.FullName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    e.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    (e.DepartmentName ?? "").Contains(searchTerm, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (filterRole.HasValue) query = query.Where(e => e.Role == filterRole.Value);
+            if (filterStatus.HasValue) query = query.Where(e => e.Status == filterStatus.Value);
+            if (!string.IsNullOrEmpty(filterDepartment)) query = query.Where(e => e.DepartmentName == filterDepartment);
+
+            query = sortBy switch
+            {
+                "Salary" => sortDescending ? query.OrderByDescending(e => e.Salary) : query.OrderBy(e => e.Salary),
+                "JoinedDate" => sortDescending ? query.OrderByDescending(e => e.DateOfJoining) : query.OrderBy(e => e.DateOfJoining),
+                "Department" => sortDescending ? query.OrderByDescending(e => e.DepartmentName) : query.OrderBy(e => e.DepartmentName),
+                _ => sortDescending ? query.OrderByDescending(e => e.FullName) : query.OrderBy(e => e.FullName)
+            };
+
+            return query;
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {

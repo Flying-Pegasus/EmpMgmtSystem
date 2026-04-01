@@ -79,6 +79,34 @@ public class ApprovalRepository : IApprovalRepository
         return await connection.QueryAsync<ApprovalRequest>(sql, new { UserId = userId });
     }
 
+    public async Task<IEnumerable<ApprovalRequest>> GetProfileEditsByUserIdAsync(int userId)
+    {
+        const string sql = @"SELECT TOP 5 ar.*,
+                             u1.FirstName + ' ' + u1.LastName AS RequestedByName,
+                             u2.FirstName + ' ' + u2.LastName AS ReviewedByName
+                             FROM ApprovalRequests ar
+                             LEFT JOIN Users u1 ON ar.RequestedById = u1.Id
+                             LEFT JOIN Users u2 ON ar.ReviewedById = u2.Id
+                             WHERE ar.TargetEntityId = @UserId AND ar.ApprovalType = @Type
+                             ORDER BY ar.CreatedAt DESC";
+        using var connection = _context.CreateConnection();
+        return await connection.QueryAsync<ApprovalRequest>(sql, new { UserId = userId, Type = (int)ApprovalType.ProfileEdit });
+    }
+
+    public async Task<IEnumerable<ApprovalRequest>> GetDepartmentEditsAsync(int departmentId)
+    {
+        const string sql = @"SELECT TOP 10 ar.*,
+                             u1.FirstName + ' ' + u1.LastName AS RequestedByName,
+                             u2.FirstName + ' ' + u2.LastName AS ReviewedByName
+                             FROM ApprovalRequests ar
+                             LEFT JOIN Users u1 ON ar.RequestedById = u1.Id
+                             LEFT JOIN Users u2 ON ar.ReviewedById = u2.Id
+                             WHERE ar.TargetEntityId = @DeptId AND ar.ApprovalType = @Type
+                             ORDER BY ar.CreatedAt DESC";
+        using var connection = _context.CreateConnection();
+        return await connection.QueryAsync<ApprovalRequest>(sql, new { DeptId = departmentId, Type = (int)ApprovalType.DepartmentEdit });
+    }
+
     public async Task<int> CreateAsync(ApprovalRequest request)
     {
         const string sql = @"INSERT INTO ApprovalRequests (ApprovalType, RequestedById, TargetEntityId, DataJson, Status, CreatedAt)
