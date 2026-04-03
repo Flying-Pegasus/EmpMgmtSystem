@@ -21,14 +21,14 @@
 
         <AuthorizeView>
             <Authorized>
-                <NavLink class="nav-item d-flex justify-content-between" href="messages" Match="NavLinkMatch.Prefix">
+                <NavLink class="nav-item d-flex justify-between" href="messages" Match="NavLinkMatch.Prefix">
                     <div><span class="nav-icon">✉️</span> Messages</div>
                     @if (NotifState.UnreadMessages > 0)
                     {
                         <span class="badge badge-pending" style="font-size:0.7rem;">@NotifState.UnreadMessages</span>
                     }
                 </NavLink>
-                <NavLink class="nav-item d-flex justify-content-between" href="announcements" Match="NavLinkMatch.Prefix">
+                <NavLink class="nav-item d-flex justify-between" href="announcements" Match="NavLinkMatch.Prefix">
                     <div><span class="nav-icon">📢</span> Announcements</div>
                     @if (NotifState.UnreadAnnouncements > 0)
                     {
@@ -41,7 +41,7 @@
         @* Employee/Manager items (NOT CEO) *@
         <AuthorizeView Roles="Employee,Manager,Admin">
             <Authorized>
-                <NavLink class="nav-item d-flex justify-content-between" href="leaves" Match="NavLinkMatch.Prefix">
+                <NavLink class="nav-item d-flex justify-between" href="leaves" Match="NavLinkMatch.Prefix">
                     <div><span class="nav-icon">📅</span> Leaves</div>
                     @if (NotifState.UnreadLeaves > 0)
                     {
@@ -51,14 +51,14 @@
                 <NavLink class="nav-item" href="attendance" Match="NavLinkMatch.Prefix">
                     <span class="nav-icon">⏰</span> Attendance
                 </NavLink>
-                <NavLink class="nav-item d-flex justify-content-between" href="my-letters" Match="NavLinkMatch.Prefix">
+                <NavLink class="nav-item d-flex justify-between" href="my-letters" Match="NavLinkMatch.Prefix">
                     <div><span class="nav-icon">📄</span> My Letters</div>
                     @if (NotifState.UnreadLetters > 0)
                     {
                         <span class="badge badge-warning" style="font-size:0.7rem;">@NotifState.UnreadLetters</span>
                     }
                 </NavLink>
-                <NavLink class="nav-item d-flex justify-content-between" href="profile" Match="NavLinkMatch.Prefix">
+                <NavLink class="nav-item d-flex justify-between" href="profile" Match="NavLinkMatch.Prefix">
                     <div><span class="nav-icon">👤</span> Profile</div>
                     @if (NotifState.UnreadProfileEdits > 0)
                     {
