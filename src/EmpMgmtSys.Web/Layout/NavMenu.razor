@@ -16,20 +16,20 @@
     </div>
     <nav class="sidebar-nav">
         <NavLink class="nav-item" href="dashboard" Match="NavLinkMatch.All">
-            <span class="nav-icon">📊</span> Dashboard
+             Dashboard
         </NavLink>
 
         <AuthorizeView>
             <Authorized>
                 <NavLink class="nav-item d-flex justify-between" href="messages" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">✉️</span> Messages</div>
+                    <div>Messages</div>
                     @if (NotifState.UnreadMessages > 0)
                     {
                         <span class="badge badge-pending" style="font-size:0.7rem;">@NotifState.UnreadMessages</span>
                     }
                 </NavLink>
                 <NavLink class="nav-item d-flex justify-between" href="announcements" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">📢</span> Announcements</div>
+                    <div>Announcements</div>
                     @if (NotifState.UnreadAnnouncements > 0)
                     {
                         <span class="badge badge-info" style="font-size:0.7rem;">@NotifState.UnreadAnnouncements</span>
@@ -42,24 +42,24 @@
         <AuthorizeView Roles="Employee,Manager,Admin">
             <Authorized>
                 <NavLink class="nav-item d-flex justify-between" href="leaves" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">📅</span> Leaves</div>
+                    <div>Leaves</div>
                     @if (NotifState.UnreadLeaves > 0)
                     {
                         <span class="badge badge-info" style="font-size:0.7rem;">@NotifState.UnreadLeaves</span>
                     }
                 </NavLink>
                 <NavLink class="nav-item" href="attendance" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">⏰</span> Attendance
+                Attendance
                 </NavLink>
                 <NavLink class="nav-item d-flex justify-between" href="my-letters" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">📄</span> My Letters</div>
+                    <div>My Letters</div>
                     @if (NotifState.UnreadLetters > 0)
                     {
                         <span class="badge badge-warning" style="font-size:0.7rem;">@NotifState.UnreadLetters</span>
                     }
                 </NavLink>
                 <NavLink class="nav-item d-flex justify-between" href="profile" Match="NavLinkMatch.Prefix">
-                    <div><span class="nav-icon">👤</span> Profile</div>
+                    <div>Profile</div>
                     @if (NotifState.UnreadProfileEdits > 0)
                     {
                         <span class="badge badge-success" style="font-size:0.7rem;">@NotifState.UnreadProfileEdits</span>
@@ -73,22 +73,22 @@
             <Authorized>
                 <div class="nav-section">Admin</div>
                 <NavLink class="nav-item" href="admin/employees" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👥</span> Employees
+            Employees
                 </NavLink>
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">🏢</span> Departments
+            Departments
                 </NavLink>
                 <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📋</span> Leave Requests
+            Leave Requests
                 </NavLink>
                 <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✅</span> Approvals
+            Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/letters" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📝</span> Issue Letters
+            Issue Letters
                 </NavLink>
                 <NavLink class="nav-item" href="admin/attendance" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📊</span> Attendance Report
+            Attendance Report
                 </NavLink>
             </Authorized>
         </AuthorizeView>
@@ -98,25 +98,25 @@
             <Authorized>
                 <div class="nav-section">CEO</div>
                 <NavLink class="nav-item" href="admin/employees" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👥</span> Employees
+                Employees
                 </NavLink>
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">🏢</span> Departments
+                Departments
                 </NavLink>
                 <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📋</span> Leave Requests
+                Leave Requests
                 </NavLink>
                 <NavLink class="nav-item" href="ceo/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✅</span> CEO Approvals
+                CEO Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👤</span> Employee Approvals
+                Employee Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/letters" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📝</span> Issue Letters
+                Issue Letters
                 </NavLink>
                 <NavLink class="nav-item" href="admin/attendance" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📊</span> Attendance Report
+                Attendance Report
                 </NavLink>
             </Authorized>
         </AuthorizeView>

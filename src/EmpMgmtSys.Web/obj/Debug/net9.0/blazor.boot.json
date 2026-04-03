@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "EmpMgmtSys.Web",
   "resources": {
-    "hash": "sha256-Smsog70oXLtcoZAMNoyVVvAswgeUZwdk1APflTg+VPQ=",
+    "hash": "sha256-QuoFAk/B3FllHgxl8ViKj+n98pmOeWmHi6m2Ubzf8Nk=",
     "fingerprinting": {
       "Blazored.LocalStorage.rtee5ama0k.wasm": "Blazored.LocalStorage.wasm",
       "Microsoft.AspNetCore.Authorization.j0mj4vhukl.wasm": "Microsoft.AspNetCore.Authorization.wasm",
@@ -208,10 +208,10 @@
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "EmpMgmtSys.Core.5q79cc6pln.wasm": "EmpMgmtSys.Core.wasm",
-      "EmpMgmtSys.Core.4t69zitnnz.pdb": "EmpMgmtSys.Core.pdb",
-      "EmpMgmtSys.Web.npzeutgkr5.wasm": "EmpMgmtSys.Web.wasm",
-      "EmpMgmtSys.Web.bmypviyv24.pdb": "EmpMgmtSys.Web.pdb"
+      "EmpMgmtSys.Core.34uqg0bag0.wasm": "EmpMgmtSys.Core.wasm",
+      "EmpMgmtSys.Core.dxyibw57n9.pdb": "EmpMgmtSys.Core.pdb",
+      "EmpMgmtSys.Web.bmoq2olrgs.wasm": "EmpMgmtSys.Web.wasm",
+      "EmpMgmtSys.Web.bdgmf6jjji.pdb": "EmpMgmtSys.Web.pdb"
     },
     "jsModuleNative": {
       "dotnet.native.l1ds2rhypd.js": "sha256-CU8oL4L0VAwGe3hCyxZDy7keJq9dcsWED0JKqrvlUb4="
@@ -428,12 +428,12 @@
       "WindowsBase.p8fley4coh.wasm": "sha256-aRYzLqbGeHVYVMueB/ppfGVKTJ8jPRnWCHEGfFXiSG4=",
       "mscorlib.gr56bjb982.wasm": "sha256-rGm+fePHcRdNKLvNvl2ALv504HZc6ufZZqaXcOLo8HQ=",
       "netstandard.3vbiim3d7s.wasm": "sha256-j+YhS0xT+ZUStadRqdIFX5q3MfD09IJhCcEkJ3y3Kh0=",
-      "EmpMgmtSys.Core.5q79cc6pln.wasm": "sha256-XWs5bTNvxjk719iGAaW4KoWGZOWFbWou8Ztx5UFh6Qo=",
-      "EmpMgmtSys.Web.npzeutgkr5.wasm": "sha256-teHyRTCesbmX/IyHPXj9d48kVutMk2qdNOys3Ajt8B0="
+      "EmpMgmtSys.Core.34uqg0bag0.wasm": "sha256-81oRUw5yctskiT3mDLVCccKrkCpieCOARG68olepQjw=",
+      "EmpMgmtSys.Web.bmoq2olrgs.wasm": "sha256-3U4tn0XcSGfED6B6T+FsyKEX6Z+rQvjd1HNklKBU4W8="
     },
     "pdb": {
-      "EmpMgmtSys.Core.4t69zitnnz.pdb": "sha256-SFrZJ8bmFjjJHIEpkucZ0ZSCPAQenc2xhFpqKQZhWE0=",
-      "EmpMgmtSys.Web.bmypviyv24.pdb": "sha256-fZ1HKT8iDj7mjVb0ufv+5wftkk9k2yIAxh5Hafo9Utk="
+      "EmpMgmtSys.Core.dxyibw57n9.pdb": "sha256-rwOqbLgq5/D4mHbd3YTEyWBryOBqOY3YChiLUBR9sRk=",
+      "EmpMgmtSys.Web.bdgmf6jjji.pdb": "sha256-oczX8S+gdIuKSkXPuN/hWzbJnalrYZduie3OxvE0hsM="
     }
   },
   "cacheBootResources": true,
