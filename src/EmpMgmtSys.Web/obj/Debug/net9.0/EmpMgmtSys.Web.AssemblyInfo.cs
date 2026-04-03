@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EmpMgmtSys.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8c933814f6673035a8e448e1081227de9e44e6b3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52ed8904d37ca75cf375fe88f5708c56ec830162")]
 [assembly: System.Reflection.AssemblyProductAttribute("EmpMgmtSys.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EmpMgmtSys.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

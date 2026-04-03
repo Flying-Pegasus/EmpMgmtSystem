@@ -67,9 +67,16 @@ else
     @foreach (var a in announcements)
     {
         <div class="card">
-            <div class="card-header">
-                <span>@a.Title</span>
-                <span style="font-size:0.8rem;color:var(--text-light);font-weight:400;">@a.CreatedAt.ToString("MMMM dd,       yyyy")</span>
+            <div class="card-header d-flex justify-between align-center">
+                <div>
+                    <div>@a.Title</div>
+                    <div style="font-size:0.8rem;color:var(--text-light);font-weight:400;">@a.CreatedAt.ToString("MMMM dd, yyyy")</div>
+                </div>
+                <AuthorizeView Roles="Admin,CEO">
+                    <Authorized>
+                        <button class="btn btn-danger btn-sm" @onclick="() => DeleteAnnouncement(a.Id)">🗑 Delete</button>
+                    </Authorized>
+                </AuthorizeView>
             </div>
             <div class="card-body">
                 <p style="white-space:pre-wrap;">@a.Content</p>
@@ -125,6 +132,19 @@ else
         finally
         {
             isSubmitting = false;
+        }
+    }
+
+    private async Task DeleteAnnouncement(int id)
+    {
+        try
+        {
+            await ApiService.DeleteAsync($"api/announcements/{id}");
+            await LoadAnnouncements();
+        }
+        catch
+        {
+            errorMessage = "Failed to delete announcement.";
         }
     }
 }
