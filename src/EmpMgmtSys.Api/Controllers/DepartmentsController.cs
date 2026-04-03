@@ -22,6 +22,7 @@ public class DepartmentsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<IEnumerable<Department>>> GetAll()
     {
         return Ok(await _deptRepo.GetAllAsync());
