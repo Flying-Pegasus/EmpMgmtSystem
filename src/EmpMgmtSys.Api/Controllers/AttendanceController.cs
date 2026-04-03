@@ -97,4 +97,18 @@ public class AttendanceController : ControllerBase
 
         return Ok(report);
     }
+
+    [HttpGet("employee/{userId}")]
+    [Authorize(Roles = "Admin,CEO")]
+    public async Task<ActionResult<IEnumerable<Attendance>>> GetEmployeeMonthlyReport(
+        int userId, [FromQuery] int? year, [FromQuery] int? month)
+    {
+        var y = year ?? DateTime.UtcNow.Year;
+        var m = month ?? DateTime.UtcNow.Month;
+        var start = new DateTime(y, m, 1);
+        var end = start.AddMonths(1).AddTicks(-1);
+        
+        var records = await _attendanceRepo.GetByUserAsync(userId, start, end);
+        return Ok(records);
+    }
 }

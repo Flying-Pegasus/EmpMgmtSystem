@@ -14,30 +14,40 @@
 else
 {
     <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-value">@dashboard.TotalEmployees</div>
-            <div class="stat-label">Total Employees</div>
-        </div>
-        <div class="stat-card success">
-            <div class="stat-value">@dashboard.TodayPresent</div>
-            <div class="stat-label">Present Today</div>
-        </div>
-        <div class="stat-card warning">
-            <div class="stat-value">@dashboard.PendingLeaveRequests</div>
-            <div class="stat-label">Pending Leave Requests</div>
-        </div>
+        <AuthorizeView Roles="Admin,CEO">
+            <Authorized>
+                <div class="stat-card">
+                    <div class="stat-value">@dashboard.TotalEmployees</div>
+                    <div class="stat-label">Total Employees</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-value">@dashboard.TodayPresent</div>
+                    <div class="stat-label">Present Today</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-value">@dashboard.PendingLeaveRequests</div>
+                    <div class="stat-label">Pending Leave Requests</div>
+                </div>
+            </Authorized>
+        </AuthorizeView>
+        
         <div class="stat-card info">
             <div class="stat-value">@dashboard.UnreadMessages</div>
             <div class="stat-label">Unread Messages</div>
         </div>
-        <div class="stat-card">
-            <div class="stat-value">@dashboard.TotalDepartments</div>
-            <div class="stat-label">Departments</div>
-        </div>
-        <div class="stat-card danger">
-            <div class="stat-value">@dashboard.PendingApprovals</div>
-            <div class="stat-label">Pending Approvals</div>
-        </div>
+
+        <AuthorizeView Roles="Admin,CEO">
+            <Authorized>
+                <div class="stat-card">
+                    <div class="stat-value">@dashboard.TotalDepartments</div>
+                    <div class="stat-label">Departments</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-value">@dashboard.PendingApprovals</div>
+                    <div class="stat-label">Pending Approvals</div>
+                </div>
+            </Authorized>
+        </AuthorizeView>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">

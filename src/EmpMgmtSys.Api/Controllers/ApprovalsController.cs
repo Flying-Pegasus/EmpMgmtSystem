@@ -100,17 +100,18 @@ public class ApprovalsController : ControllerBase
                 case ApprovalType.ProfileEdit:
                     if (request.TargetEntityId.HasValue)
                     {
-                        var profileData = JsonSerializer.Deserialize<UpdateProfileDto>(request.DataJson);
-                        if (profileData != null)
+                        var profileChanges = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(request.DataJson);
+                        if (profileChanges != null)
                         {
                             var user = await _userRepo.GetByIdAsync(request.TargetEntityId.Value);
                             if (user != null)
                             {
-                                user.FirstName = profileData.FirstName;
-                                user.LastName = profileData.LastName;
-                                user.Phone = profileData.Phone;
-                                user.JobTitle = profileData.JobTitle;
-                                user.DepartmentId = profileData.DepartmentId;
+                                if (profileChanges.ContainsKey("FirstName")) user.FirstName = profileChanges["FirstName"].GetString() ?? user.FirstName;
+                                if (profileChanges.ContainsKey("LastName")) user.LastName = profileChanges["LastName"].GetString() ?? user.LastName;
+                                if (profileChanges.ContainsKey("Phone")) user.Phone = profileChanges["Phone"].GetString() ?? user.Phone;
+                                if (profileChanges.ContainsKey("JobTitle")) user.JobTitle = profileChanges["JobTitle"].ValueKind == JsonValueKind.Null ? null : profileChanges["JobTitle"].GetString();
+                                if (profileChanges.ContainsKey("DepartmentId")) user.DepartmentId = profileChanges["DepartmentId"].ValueKind == JsonValueKind.Null ? null : profileChanges["DepartmentId"].GetInt32();
+
                                 user.UpdatedAt = DateTime.UtcNow;
                                 await _userRepo.UpdateAsync(user);
                             }

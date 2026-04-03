@@ -1,4 +1,13 @@
+@using EmpMgmtSys.Core.DTOs
+@using EmpMgmtSys.Core.Models
+@using EmpMgmtSys.Web.Services
+@using Microsoft.AspNetCore.Components.Authorization
 @inject NavigationManager Navigation
+@inject IApiService ApiService
+@inject NotificationState NotifState
+@inject AuthenticationStateProvider AuthState
+@inject IJSRuntime JS
+@implements IDisposable
 
 <div class="sidebar">
     <div class="sidebar-header">
@@ -7,16 +16,24 @@
     </div>
     <nav class="sidebar-nav">
         <NavLink class="nav-item" href="dashboard" Match="NavLinkMatch.All">
-            <span class="nav-icon">📊</span> Dashboard
+             Dashboard
         </NavLink>
 
         <AuthorizeView>
             <Authorized>
-                <NavLink class="nav-item" href="messages" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✉️</span> Messages
+                <NavLink class="nav-item d-flex justify-between" href="messages" Match="NavLinkMatch.Prefix">
+                    <div>Messages</div>
+                    @if (NotifState.UnreadMessages > 0)
+                    {
+                        <span class="badge badge-pending" style="font-size:0.7rem;">@NotifState.UnreadMessages</span>
+                    }
                 </NavLink>
-                <NavLink class="nav-item" href="announcements" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📢</span> Announcements
+                <NavLink class="nav-item d-flex justify-between" href="announcements" Match="NavLinkMatch.Prefix">
+                    <div>Announcements</div>
+                    @if (NotifState.UnreadAnnouncements > 0)
+                    {
+                        <span class="badge badge-info" style="font-size:0.7rem;">@NotifState.UnreadAnnouncements</span>
+                    }
                 </NavLink>
             </Authorized>
         </AuthorizeView>
@@ -24,17 +41,29 @@
         @* Employee/Manager items (NOT CEO) *@
         <AuthorizeView Roles="Employee,Manager,Admin">
             <Authorized>
-                <NavLink class="nav-item" href="leaves" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📅</span> Leaves
+                <NavLink class="nav-item d-flex justify-between" href="leaves" Match="NavLinkMatch.Prefix">
+                    <div>Leaves</div>
+                    @if (NotifState.UnreadLeaves > 0)
+                    {
+                        <span class="badge badge-info" style="font-size:0.7rem;">@NotifState.UnreadLeaves</span>
+                    }
                 </NavLink>
                 <NavLink class="nav-item" href="attendance" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">⏰</span> Attendance
+                Attendance
                 </NavLink>
-                <NavLink class="nav-item" href="my-letters" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📄</span> My Letters
+                <NavLink class="nav-item d-flex justify-between" href="my-letters" Match="NavLinkMatch.Prefix">
+                    <div>My Letters</div>
+                    @if (NotifState.UnreadLetters > 0)
+                    {
+                        <span class="badge badge-warning" style="font-size:0.7rem;">@NotifState.UnreadLetters</span>
+                    }
                 </NavLink>
-                <NavLink class="nav-item" href="profile" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👤</span> Profile
+                <NavLink class="nav-item d-flex justify-between" href="profile" Match="NavLinkMatch.Prefix">
+                    <div>Profile</div>
+                    @if (NotifState.UnreadProfileEdits > 0)
+                    {
+                        <span class="badge badge-success" style="font-size:0.7rem;">@NotifState.UnreadProfileEdits</span>
+                    }
                 </NavLink>
             </Authorized>
         </AuthorizeView>
@@ -44,22 +73,22 @@
             <Authorized>
                 <div class="nav-section">Admin</div>
                 <NavLink class="nav-item" href="admin/employees" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👥</span> Employees
+            Employees
                 </NavLink>
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">🏢</span> Departments
+            Departments
                 </NavLink>
                 <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📋</span> Leave Requests
+            Leave Requests
                 </NavLink>
                 <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✅</span> Approvals
+            Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/letters" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📝</span> Issue Letters
+            Issue Letters
                 </NavLink>
                 <NavLink class="nav-item" href="admin/attendance" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📊</span> Attendance Report
+            Attendance Report
                 </NavLink>
             </Authorized>
         </AuthorizeView>
@@ -69,27 +98,92 @@
             <Authorized>
                 <div class="nav-section">CEO</div>
                 <NavLink class="nav-item" href="admin/employees" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👥</span> Employees
+                Employees
                 </NavLink>
                 <NavLink class="nav-item" href="admin/departments" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">🏢</span> Departments
+                Departments
                 </NavLink>
                 <NavLink class="nav-item" href="admin/leave-requests" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📋</span> Leave Requests
+                Leave Requests
                 </NavLink>
                 <NavLink class="nav-item" href="ceo/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">✅</span> CEO Approvals
+                CEO Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/approvals" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">👤</span> Employee Approvals
+                Employee Approvals
                 </NavLink>
                 <NavLink class="nav-item" href="admin/letters" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📝</span> Issue Letters
+                Issue Letters
                 </NavLink>
                 <NavLink class="nav-item" href="admin/attendance" Match="NavLinkMatch.Prefix">
-                    <span class="nav-icon">📊</span> Attendance Report
+                Attendance Report
                 </NavLink>
             </Authorized>
         </AuthorizeView>
     </nav>
 </div>
+
+@code {
+    private DashboardDto? dashboard;
+    private string userId = "";
+
+    protected override void OnInitialized()
+    {
+        NotifState.OnChange += StateHasChanged;
+        AuthState.AuthenticationStateChanged += OnAuthStateChanged;
+        _ = LoadDataAsync();
+    }
+
+    private void OnAuthStateChanged(Task<AuthenticationState> task)
+    {
+        _ = LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
+        var authState = await AuthState.GetAuthenticationStateAsync();
+        if (!authState.User.Identity?.IsAuthenticated ?? true) return;
+        
+        userId = authState.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+
+        try { 
+            dashboard = await ApiService.GetAsync<DashboardDto>("api/dashboard"); 
+            if (dashboard != null) NotifState.UnreadMessages = dashboard.UnreadMessages;
+        } catch {}
+
+        await LoadNotificationsAsync();
+    }
+
+    private async Task LoadNotificationsAsync()
+    {
+        try {
+            var allAnc = await ApiService.GetAsync<List<Announcement>>("api/announcements");
+            var lastAncStr = await JS.InvokeAsync<string>("localStorage.getItem", $"lastAnc_{userId}");
+            int.TryParse(lastAncStr, out int lastAncId);
+            NotifState.UnreadAnnouncements = allAnc?.Count(a => a.Id > lastAncId) ?? 0;
+
+            var leaves = await ApiService.GetAsync<List<LeaveRequest>>("api/leaves");
+            var seenLeavesStr = await JS.InvokeAsync<string>("localStorage.getItem", $"seenLeaves_{userId}") ?? "";
+            var seenLIds = seenLeavesStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+            NotifState.UnreadLeaves = leaves?.Count(l => (l.Status == LeaveStatus.Approved || l.Status == LeaveStatus.Rejected) && !seenLIds.Contains(l.Id)) ?? 0;
+
+            var letters = await ApiService.GetAsync<List<Letter>>("api/letters");
+            var seenLtrStr = await JS.InvokeAsync<string>("localStorage.getItem", $"seenLtr_{userId}") ?? "";
+            var seenLetterIds = seenLtrStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+            NotifState.UnreadLetters = letters?.Count(l => !seenLetterIds.Contains(l.Id)) ?? 0;
+
+            var profiles = await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/my-profile-history");
+            var seenProfStr = await JS.InvokeAsync<string>("localStorage.getItem", $"seenProf_{userId}") ?? "";
+            var seenProfIds = seenProfStr.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+            NotifState.UnreadProfileEdits = profiles?.Count(p => (p.Status == ApprovalStatus.Approved || p.Status == ApprovalStatus.Rejected) && !seenProfIds.Contains(p.Id)) ?? 0;
+
+            NotifState.NotifyStateChanged();
+        } catch {}
+    }
+
+    public void Dispose()
+    {
+        NotifState.OnChange -= StateHasChanged;
+        AuthState.AuthenticationStateChanged -= OnAuthStateChanged;
+    }
+}

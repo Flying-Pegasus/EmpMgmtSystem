@@ -129,12 +129,21 @@ public class EmployeesController : ControllerBase
         // Only CEO can edit directly; others need approval
         if (userRole != "CEO")
         {
+            var changes = new Dictionary<string, object?>();
+            if (user.FirstName != dto.FirstName) changes["FirstName"] = dto.FirstName;
+            if (user.LastName != dto.LastName) changes["LastName"] = dto.LastName;
+            if (user.Phone != dto.Phone) changes["Phone"] = dto.Phone;
+            if (user.JobTitle != dto.JobTitle) changes["JobTitle"] = dto.JobTitle;
+            if (user.DepartmentId != dto.DepartmentId) changes["DepartmentId"] = dto.DepartmentId;
+
+            if (!changes.Any()) return BadRequest(new { message = "No changes detected" });
+
             var approvalRequest = new ApprovalRequest
             {
                 ApprovalType = ApprovalType.ProfileEdit,
                 RequestedById = userId,
                 TargetEntityId = userId,
-                DataJson = System.Text.Json.JsonSerializer.Serialize(dto),
+                DataJson = System.Text.Json.JsonSerializer.Serialize(changes),
                 Status = ApprovalStatus.Pending,
                 CreatedAt = DateTime.UtcNow
             };

@@ -1,6 +1,7 @@
 @page "/register"
 @attribute [AllowAnonymous]
 @layout MainLayout
+@using EmpMgmtSys.Core.Models
 @inject IAuthService AuthService
 @inject IApiService ApiService
 @inject NavigationManager Navigation
@@ -48,7 +49,16 @@
 
         <div class="form-group">
             <label>Department</label>
-            <InputNumber class="form-control" @bind-Value="registerModel.DepartmentId" />
+            <InputSelect class="form-control" @bind-Value="registerModel.DepartmentId">
+                <option value="">-- Select Department --</option>
+                @if (departments != null)
+                {
+                    @foreach (var dept in departments)
+                    {
+                        <option value="@dept.Id">@dept.Name</option>
+                    }
+                }
+            </InputSelect>
         </div>
 
         <div class="form-group">
@@ -70,9 +80,15 @@
 
 @code {
     private RegisterDto registerModel = new();
+    private List<Department>? departments;
     private string? message;
     private bool isSuccess;
     private bool isLoading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        departments = await ApiService.GetAsync<List<Department>>("api/departments");
+    }
 
     private async Task HandleRegister()
     {

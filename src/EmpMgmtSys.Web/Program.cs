@@ -25,5 +25,6 @@ builder.Services.AddAuthorizationCore();
 // App services
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IApiService, ApiService>();
+builder.Services.AddScoped<NotificationState>();
 
 await builder.Build().RunAsync();

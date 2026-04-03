@@ -62,7 +62,7 @@
 
 @if (!string.IsNullOrEmpty(message))
 {
-    <div class="alert alert-success">@message</div>
+    <div class="alert @(message.Contains("cannot", StringComparison.OrdinalIgnoreCase) ? "alert-danger" : "alert-success")">@message</div>
 }
 
 @if (employees == null)
@@ -152,7 +152,7 @@ else
                             </div>
                             <div class="form-group">
                                 <label>Change Salary</label>
-                                <input type="number" class="form-control" @bind="newSalary" />
+                                <input type="number" min="0" step="0.01" class="form-control" @bind="newSalary" />
                                 <button class="btn btn-success btn-sm" style="margin-top:0.5rem;"
                                         @onclick="UpdateSalary">Update Salary</button>
                             </div>
@@ -241,6 +241,11 @@ else
     private async Task UpdateSalary()
     {
         if (selectedEmployee == null) return;
+        if (newSalary < 0)
+        {
+            message = "Salary cannot be negative.";
+            return;
+        }
         await ApiService.PutAsync($"api/employees/{selectedEmployee.Id}/salary", new { Salary = newSalary });
         message = $"Salary updated for {selectedEmployee.FullName}";
         selectedEmployee = null;

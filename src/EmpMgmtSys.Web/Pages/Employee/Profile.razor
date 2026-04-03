@@ -1,6 +1,12 @@
 @page "/profile"
 @attribute [Authorize]
+@using EmpMgmtSys.Core.DTOs
+@using EmpMgmtSys.Web.Services
+@using Microsoft.AspNetCore.Components.Authorization
 @inject IApiService ApiService
+@inject IJSRuntime JS
+@inject NotificationState NotifState
+@inject AuthenticationStateProvider AuthState
 
 <h1 style="margin-bottom:1.5rem;">👤 My Profile</h1>
 
@@ -99,7 +105,7 @@ else
                         <tbody>
                             @foreach (var h in profileHistory)
                             {
-                                <tr>
+                                <tr style="cursor:pointer; transition: background 0.2s;" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='transparent'" @onclick="() => selectedHistory = h">
                                     <td>@h.CreatedAt.ToString("MMM dd, yyyy HH:mm")</td>
                                     <td>@h.RequestedByName</td>
                                     <td>
@@ -107,7 +113,7 @@ else
                                             @h.Status
                                         </span>
                                     </td>
-                                    <td>@(string.IsNullOrEmpty(h.ReviewRemarks) ? "—" : h.ReviewRemarks)</td>
+                                    <td>@(string.IsNullOrEmpty(h.ReviewRemarks) ? "—" : (h.ReviewRemarks.Length > 20 ? h.ReviewRemarks[..20]+"..." : h.ReviewRemarks))</td>
                                 </tr>
                             }
                         </tbody>
@@ -116,6 +122,35 @@ else
             }
         </div>
     </div>
+
+    @* History Details Modal *@
+    @if (selectedHistory != null)
+    {
+        <div class="modal-overlay" @onclick="() => selectedHistory = null">
+            <div class="modal-content" style="max-width:500px;" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>Edit Request Details</h3>
+                    <button class="modal-close" @onclick="() => selectedHistory = null">&times;</button>
+                </div>
+                <div style="font-size:0.9rem; margin-bottom:1rem;">
+                    <strong>Date:</strong> @selectedHistory.CreatedAt.ToString("MMM dd, yyyy HH:mm")<br/>
+                    <strong>Status:</strong> <span class="badge @(selectedHistory.Status == ApprovalStatus.Approved ? "badge-success" : selectedHistory.Status == ApprovalStatus.Pending ? "badge-pending" : "badge-danger")">@selectedHistory.Status</span>
+                    @if (!string.IsNullOrEmpty(selectedHistory.ReviewRemarks))
+                    {
+                        <div style="margin-top:0.5rem; padding:0.5rem; background:var(--surface); border-radius:4px;">
+                            <strong>Remarks:</strong> @selectedHistory.ReviewRemarks
+                        </div>
+                    }
+                </div>
+                <div style="border-top:1px solid var(--border); padding-top:1rem;">
+                    <strong>Changes Proposed:</strong>
+                    <div style="background:var(--surface); padding:1rem; border-radius:4px; margin-top:0.5rem; font-family:monospace; font-size:0.85rem; color:var(--text-light); white-space:pre-wrap;">
+@FormatDetails(selectedHistory.DataJson)
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 }
 
 @code {
@@ -147,7 +182,19 @@ else
 
     private async Task LoadHistory()
     {
+        var authState = await AuthState.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+
         profileHistory = await ApiService.GetAsync<List<ApprovalRequest>>("api/approvals/profile-history");
+        if (profileHistory?.Any() == true && !string.IsNullOrEmpty(userId))
+        {
+            var resolvedIds = profileHistory.Where(p => p.Status == ApprovalStatus.Approved || p.Status == ApprovalStatus.Rejected).Select(p => p.Id);
+            if (resolvedIds.Any()) {
+                await JS.InvokeVoidAsync("localStorage.setItem", $"seenProf_{userId}", string.Join(",", resolvedIds));
+            }
+            NotifState.UnreadProfileEdits = 0;
+            NotifState.NotifyStateChanged();
+        }
     }
 
     private async Task UpdateProfile()
@@ -172,5 +219,29 @@ else
         isSuccess = response.IsSuccessStatusCode;
         message = isSuccess ? "Password changed!" : "Failed. Check current password.";
         changePasswordModel = new();
+    }
+
+    private ApprovalRequest? selectedHistory;
+
+    private string FormatDetails(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return string.Empty;
+        try
+        {
+            var dict = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, System.Text.Json.JsonElement>>(json);
+            if (dict == null) return json;
+            var parts = new List<string>();
+            foreach (var kv in dict)
+            {
+                var valStr = kv.Value.ToString();
+                if (!string.IsNullOrEmpty(valStr))
+                    parts.Add($"{kv.Key}: {valStr}");
+            }
+            return string.Join("\n", parts);
+        }
+        catch
+        {
+            return json;
+        }
     }
 }

@@ -1,7 +1,9 @@
 @page "/messages"
 @page "/messages/{View}"
 @attribute [Authorize]
+@using EmpMgmtSys.Web.Services
 @inject IApiService ApiService
+@inject NotificationState NotifState
 
 <div class="d-flex justify-between align-center mb-2">
     <h1>✉️ Messages</h1>
@@ -179,6 +181,11 @@ else
         {
             await ApiService.PutAsync($"api/messages/{msg.Id}/read", new { });
             msg.IsRead = true;
+            if (NotifState.UnreadMessages > 0)
+            {
+                NotifState.UnreadMessages--;
+                NotifState.NotifyStateChanged();
+            }
         }
     }
 

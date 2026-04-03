@@ -9,13 +9,16 @@
             <div class="main-content">
                 <header class="top-bar">
                     <div class="top-bar-left">
-                        <h4>Employee Management System</h4>
+                        <h4>✨ EMS Portal</h4>
                     </div>
                     <div class="top-bar-right">
-                        <span class="user-name">👤 @context.User.Identity?.Name</span>
-                        <span
-                        class="user-role badge">@context.User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
-                        <button class="btn btn-outline-light btn-sm" @onclick="Logout">Logout</button>
+                        <span class="user-name">
+                            @context.User.Identity?.Name
+                        </span>
+                        <span class="user-role badge">@context.User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                        <button class="btn btn-outline-light btn-sm" @onclick="Logout">
+                            Logout
+                        </button>
                     </div>
                 </header>
                 <div class="page-content">

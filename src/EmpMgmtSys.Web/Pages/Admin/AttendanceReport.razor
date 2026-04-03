@@ -83,9 +83,12 @@ else
             </select>
         </div>
         <div class="form-group" style="margin-bottom:0;">
-            <input type="number" class="form-control" style="width:100px;" @bind="selectedYear" />
+            <input type="number" class="form-control" style="width:100px;" min="2000" max="2100" @bind="selectedYear" />
         </div>
         <button class="btn btn-primary btn-sm" @onclick="LoadMonthlyData">Load</button>
+        <div class="form-group" style="margin-bottom:0; margin-left:auto;">
+            <input type="text" class="form-control" placeholder="Search by name..." @bind="searchQuery" @bind:event="oninput" />
+        </div>
     </div>
 
     @if (monthlyReport == null)
@@ -115,11 +118,11 @@ else
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (monthlyReport.Any())
+                                @if (FilteredReport.Any())
                                 {
-                                    @foreach (var r in monthlyReport)
+                                    @foreach (var r in FilteredReport)
                                     {
-                                        <tr>
+                                        <tr style="cursor:pointer; transition: background 0.2s;" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='transparent'" @onclick="() => ShowDetails(r)">
                                             <td><strong>@r.EmployeeName</strong></td>
                                             <td>@r.TotalDaysWorked</td>
                                             <td>@r.TotalHoursWorked.ToString("F1")</td>
@@ -141,7 +144,49 @@ else
                 </div>
             </div>
         }
+
+    @* Employee Details Modal *@
+    @if (selectedEmployee != null && employeeDetails != null)
+    {
+        <div class="modal-overlay" @onclick="() => selectedEmployee = null" style="z-index: 2000;">
+            <div class="modal-content" style="max-width:600px; max-height:80vh; overflow-y:auto;" @onclick:stopPropagation>
+                <div class="modal-header">
+                    <h3>@selectedEmployee.EmployeeName - @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(selectedMonth) @selectedYear</h3>
+                    <button class="modal-close" @onclick="() => selectedEmployee = null">&times;</button>
+                </div>
+                
+                @if (!employeeDetails.Any())
+                {
+                    <p style="color:var(--text-light); text-align:center;">No records available for this month.</p>
+                }
+                else
+                {
+                    <table style="font-size:0.85rem;margin:0;">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Clock In</th>
+                                <th>Clock Out</th>
+                                <th>Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var d in employeeDetails.OrderBy(x => x.Date))
+                            {
+                                <tr>
+                                    <td>@d.Date.ToString("MMM dd (ddd)")</td>
+                                    <td>@(d.ClockIn?.ToString("hh:mm tt") ?? "—")</td>
+                                    <td>@(d.ClockOut?.ToString("hh:mm tt") ?? "—")</td>
+                                    <td>@(d.HoursWorked?.ToString("F1") ?? "—")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
     }
+}
 
 @code {
     private string viewMode = "daily";
@@ -150,6 +195,14 @@ else
     private int selectedYear = DateTime.Today.Year;
     private List<Attendance>? records;
     private List<AttendanceReportDto>? monthlyReport;
+    private string searchQuery = "";
+    private AttendanceReportDto? selectedEmployee;
+    private List<Attendance>? employeeDetails;
+
+    private IEnumerable<AttendanceReportDto> FilteredReport => 
+        monthlyReport?.Where(r => string.IsNullOrWhiteSpace(searchQuery) ||
+                                  r.EmployeeName.Contains(searchQuery, StringComparison.OrdinalIgnoreCase))
+                     ?? Enumerable.Empty<AttendanceReportDto>();
 
     protected override async Task OnInitializedAsync()
     {
@@ -163,7 +216,14 @@ else
 
     private async Task LoadMonthlyData()
     {
-        monthlyReport = await
-        ApiService.GetAsync<List<AttendanceReportDto>>($"api/attendance/monthly?year={selectedYear}&month={selectedMonth}");
+        monthlyReport = await ApiService.GetAsync<List<AttendanceReportDto>>($"api/attendance/monthly?year={selectedYear}&month={selectedMonth}");
+        selectedEmployee = null;
+    }
+
+    private async Task ShowDetails(AttendanceReportDto emp)
+    {
+        selectedEmployee = emp;
+        employeeDetails = null;
+        employeeDetails = await ApiService.GetAsync<List<Attendance>>($"api/attendance/employee/{emp.UserId}?year={selectedYear}&month={selectedMonth}");
     }
 }
