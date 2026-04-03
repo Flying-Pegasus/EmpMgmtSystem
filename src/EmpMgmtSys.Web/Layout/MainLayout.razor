@@ -13,11 +13,11 @@
                     </div>
                     <div class="top-bar-right">
                         <span class="user-name">
-                            <span style="font-size: 1.2rem;">👋</span> @context.User.Identity?.Name
+                            @context.User.Identity?.Name
                         </span>
                         <span class="user-role badge">@context.User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
                         <button class="btn btn-outline-light btn-sm" @onclick="Logout">
-                            <span style="font-size: 1rem;">🚪</span> Logout
+                            Logout
                         </button>
                     </div>
                 </header>
