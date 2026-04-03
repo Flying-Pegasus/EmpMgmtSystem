@@ -4,6 +4,8 @@ build_property.EnableSingleFileAnalyzer =
 build_property.EnableTrimAnalyzer = false
 build_property.IncludeAllContentForSelfExtract = 
 build_property.TargetFramework = net9.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = 
 build_property.ProjectTypeGuids = 
@@ -13,97 +15,97 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = EmpMgmtSys.Web
 build_property.RootNamespace = EmpMgmtSys.Web
-build_property.ProjectDir = /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/
+build_property.ProjectDir = C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = false
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web
+build_property.MSBuildProjectDirectory = C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/App.razor]
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Layout/MainLayout.razor]
-build_metadata.AdditionalFiles.TargetPath = TGF5b3V0L01haW5MYXlvdXQucmF6b3I=
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Layout/NavMenu.razor]
-build_metadata.AdditionalFiles.TargetPath = TGF5b3V0L05hdk1lbnUucmF6b3I=
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Approvals.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQXBwcm92YWxzLnJhem9y
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Approvals.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQXBwcm92YWxzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/AttendanceReport.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vQXR0ZW5kYW5jZVJlcG9ydC5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/AttendanceReport.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQXR0ZW5kYW5jZVJlcG9ydC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Departments.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vRGVwYXJ0bWVudHMucmF6b3I=
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Departments.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGVwYXJ0bWVudHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Employees.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vRW1wbG95ZWVzLnJhem9y
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Employees.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRW1wbG95ZWVzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/LeaveRequests.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vTGVhdmVSZXF1ZXN0cy5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/LeaveRequests.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cTGVhdmVSZXF1ZXN0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Letters.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRtaW4vTGV0dGVycy5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Admin/Letters.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cTGV0dGVycy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/CEO/Approvals.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ0VPL0FwcHJvdmFscy5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/CEO/Approvals.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ0VPXEFwcHJvdmFscy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Dashboard.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRGFzaGJvYXJkLnJhem9y
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Announcements.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRW1wbG95ZWUvQW5ub3VuY2VtZW50cy5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Announcements.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW1wbG95ZWVcQW5ub3VuY2VtZW50cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Attendance.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRW1wbG95ZWUvQXR0ZW5kYW5jZS5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Attendance.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW1wbG95ZWVcQXR0ZW5kYW5jZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Leaves.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRW1wbG95ZWUvTGVhdmVzLnJhem9y
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Leaves.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW1wbG95ZWVcTGVhdmVzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Messages.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRW1wbG95ZWUvTWVzc2FnZXMucmF6b3I=
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Messages.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW1wbG95ZWVcTWVzc2FnZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/MyLetters.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRW1wbG95ZWUvTXlMZXR0ZXJzLnJhem9y
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/MyLetters.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW1wbG95ZWVcTXlMZXR0ZXJzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Profile.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRW1wbG95ZWUvUHJvZmlsZS5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Employee/Profile.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRW1wbG95ZWVcUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Login.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvTG9naW4ucmF6b3I=
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Register.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvUmVnaXN0ZXIucmF6b3I=
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Register.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVnaXN0ZXIucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Shared/RedirectToLogin.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXMvU2hhcmVkL1JlZGlyZWN0VG9Mb2dpbi5yYXpvcg==
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/Pages/Shared/RedirectToLogin.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXFJlZGlyZWN0VG9Mb2dpbi5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/atulyashah/Desktop/VS/Projects/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/_Imports.razor]
+[C:/Users/atuly/source/repos/Flying-Pegasus/Emp-Mgmt-Sys/src/EmpMgmtSys.Web/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 

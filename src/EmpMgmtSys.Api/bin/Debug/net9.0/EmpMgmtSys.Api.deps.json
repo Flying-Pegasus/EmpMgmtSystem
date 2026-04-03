@@ -99,8 +99,7 @@
       },
       "Microsoft.AspNetCore.Components/9.0.12": {
         "dependencies": {
-          "Microsoft.AspNetCore.Authorization": "9.0.12",
-          "Microsoft.AspNetCore.Components.Analyzers": "9.0.12"
+          "Microsoft.AspNetCore.Authorization": "9.0.12"
         },
         "runtime": {
           "lib/net9.0/Microsoft.AspNetCore.Components.dll": {
@@ -109,7 +108,6 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Components.Analyzers/9.0.12": {},
       "Microsoft.AspNetCore.Components.Authorization/9.0.6": {
         "dependencies": {
           "Microsoft.AspNetCore.Authorization": "9.0.12",
@@ -209,7 +207,6 @@
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.0.1",
           "Microsoft.SqlServer.Server": "1.0.0",
           "System.Configuration.ConfigurationManager": "9.0.11",
-          "System.Diagnostics.DiagnosticSource": "9.0.11",
           "System.IdentityModel.Tokens.Jwt": "8.16.0",
           "System.Security.Cryptography.Pkcs": "9.0.11"
         },
@@ -280,17 +277,17 @@
           "runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "6.2.0.0"
           },
           "runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "6.2.0.0"
           },
           "runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "6.2.0.0"
           }
         }
       },
@@ -480,9 +477,7 @@
       },
       "Microsoft.Identity.Client/4.80.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Abstractions": "8.16.0",
-          "System.Diagnostics.DiagnosticSource": "9.0.11",
-          "System.ValueTuple": "4.5.0"
+          "Microsoft.IdentityModel.Abstractions": "8.16.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Client.dll": {
@@ -627,7 +622,6 @@
           }
         }
       },
-      "System.Diagnostics.DiagnosticSource/9.0.11": {},
       "System.Diagnostics.EventLog/9.0.11": {
         "runtime": {
           "lib/net9.0/System.Diagnostics.EventLog.dll": {
@@ -636,12 +630,6 @@
           }
         },
         "runtimeTargets": {
-          "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.Messages.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.1125.51716"
-          },
           "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.dll": {
             "rid": "win",
             "assetType": "runtime",
@@ -694,7 +682,6 @@
           }
         }
       },
-      "System.ValueTuple/4.5.0": {},
       "EmpMgmtSys.Core/1.0.0": {
         "runtime": {
           "EmpMgmtSys.Core.dll": {
@@ -794,13 +781,6 @@
       "sha512": "sha512-6w+6wqvUEtu0xHHyaKqWKH/M0D+px6e6rvtGHwQwf089V69R0+bRsfO+NIP6A01I8GBIxMSa925Ep3Sd4V8xYw==",
       "path": "microsoft.aspnetcore.components/9.0.12",
       "hashPath": "microsoft.aspnetcore.components.9.0.12.nupkg.sha512"
-    },
-    "Microsoft.AspNetCore.Components.Analyzers/9.0.12": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-ECXi+5+ZPikY5B0hRj2Fei/+pgZ8rgqb+cyMiLQsLdcaSyQ8nn15afZX7C9CVE3c4ztBpLiGI+pRUQl94fWaFQ==",
-      "path": "microsoft.aspnetcore.components.analyzers/9.0.12",
-      "hashPath": "microsoft.aspnetcore.components.analyzers.9.0.12.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Components.Authorization/9.0.6": {
       "type": "package",
@@ -1082,13 +1062,6 @@
       "path": "system.configuration.configurationmanager/9.0.11",
       "hashPath": "system.configuration.configurationmanager.9.0.11.nupkg.sha512"
     },
-    "System.Diagnostics.DiagnosticSource/9.0.11": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-/QzMFklOm8Ak//YB0I2kR+ByxUndT63ucrRWQm0xZsuLExJWrVDeGKtYZDuBackd9dThbwMdOotIEc4c4KwJiw==",
-      "path": "system.diagnostics.diagnosticsource/9.0.11",
-      "hashPath": "system.diagnostics.diagnosticsource.9.0.11.nupkg.sha512"
-    },
     "System.Diagnostics.EventLog/9.0.11": {
       "type": "package",
       "serviceable": true,
@@ -1123,13 +1096,6 @@
       "sha512": "sha512-s8yUYuYYu+PAwvBdhLG1KyrGrk9gkYeuPxfAsXsTqqWyepwSyEw8hAaflW4nO98NG52YpYI1am2+9o+79h2RtQ==",
       "path": "system.security.cryptography.protecteddata/9.0.11",
       "hashPath": "system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"
-    },
-    "System.ValueTuple/4.5.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-okurQJO6NRE/apDIP23ajJ0hpiNmJ+f0BwOlB/cSqTLQlw5upkf+5+96+iG2Jw40G1fCVCyPz/FhIABUjMR+RQ==",
-      "path": "system.valuetuple/4.5.0",
-      "hashPath": "system.valuetuple.4.5.0.nupkg.sha512"
     },
     "EmpMgmtSys.Core/1.0.0": {
       "type": "project",
