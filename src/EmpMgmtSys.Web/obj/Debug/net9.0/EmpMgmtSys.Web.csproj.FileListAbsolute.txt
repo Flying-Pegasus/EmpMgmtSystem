@@ -1,8 +1,6 @@
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\Blazored.LocalStorage.rtee5ama0k.wasm
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Core.oibyre4y69.pdb
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Core.r7mh56a1nh.wasm
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.ca6cbr8t25.pdb
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.wt4v0047jv.wasm
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\Microsoft.AspNetCore.Authorization.j0mj4vhukl.wasm
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\Microsoft.AspNetCore.Components.Authorization.e4o7p51zuj.wasm
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\Microsoft.AspNetCore.Components.Forms.gr2x7qa88t.wasm
@@ -241,7 +239,6 @@ C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\D
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.Text.Encoding.i6lgcrqgpu.wasm.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\Microsoft.IdentityModel.Logging.ynpcv6gpfk.wasm.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.Drawing.mrxfbyk2fa.wasm.gz
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.wt4v0047jv.wasm.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.Net.Security.f9da3k95nv.wasm.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.Net.zht3tjj6ex.wasm.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.Private.Xml.jr7e2xj3js.wasm.gz
@@ -350,7 +347,6 @@ C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\D
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\icudt_EFIGS.tptq2av103.dat.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\segmentation-rules.json.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\Microsoft.AspNetCore.Components.WebAssembly.te1uldh58k.wasm.gz
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.ca6cbr8t25.pdb.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.16952b37je.wasm.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.Security.Cryptography.X509Certificates.cxt8q88drg.wasm.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\System.ComponentModel.TypeConverter.lsxbxz4s19.wasm.gz
@@ -855,7 +851,6 @@ C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\D
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\blazor.build.boot-extension.json
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\blazor.boot.json
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\nwd8khcgzy-{0}-58xd8dh9un-58xd8dh9un.gz
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\3t5fvvz9q4-{0}-82kwxiyw8n-82kwxiyw8n.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\4l5d9a9a5s-{0}-t1cqhe9u97-t1cqhe9u97.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\clgl7migxu-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\vnxo5m5biy-{0}-sejl45xvog-sejl45xvog.gz
@@ -1112,9 +1107,6 @@ C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\D
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\m8opny5i8k-{0}-ec9yy67949-ec9yy67949.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\9rw87dwlte-{0}-r7mh56a1nh-r7mh56a1nh.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\u0olmciw0p-{0}-oibyre4y69-oibyre4y69.gz
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\4hjsvy5qdi-{0}-wt4v0047jv-wt4v0047jv.gz
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\mhwvs7uemm-{0}-ca6cbr8t25-ca6cbr8t25.gz
-C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\8wukgzajcd-{0}-styniq67v1-styniq67v1.gz
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\staticwebassets.build.json
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\staticwebassets.build.json.cache
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\staticwebassets.development.json
@@ -1126,3 +1118,11 @@ C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\D
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\refint\EmpMgmtSys.Web.dll
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\EmpMgmtSys.Web.pdb
 C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\ref\EmpMgmtSys.Web.dll
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.ay2lclo3fl.pdb
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.ycmh5aqjq1.wasm
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.ycmh5aqjq1.wasm.gz
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\bin\Debug\net9.0\wwwroot\_framework\EmpMgmtSys.Web.ay2lclo3fl.pdb.gz
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\3t5fvvz9q4-{0}-ubb08hnvcd-ubb08hnvcd.gz
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\4hjsvy5qdi-{0}-ycmh5aqjq1-ycmh5aqjq1.gz
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\mhwvs7uemm-{0}-ay2lclo3fl-ay2lclo3fl.gz
+C:\Users\atuly\source\repos\Flying-Pegasus\Emp-Mgmt-Sys\src\EmpMgmtSys.Web\obj\Debug\net9.0\compressed\8wukgzajcd-{0}-1t6b3y5bwm-1t6b3y5bwm.gz

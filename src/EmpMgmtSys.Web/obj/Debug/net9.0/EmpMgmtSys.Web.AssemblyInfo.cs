@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EmpMgmtSys.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e11b6ccefeef45091a5843eddc129772d3c85fa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c1472a7b5b7e213c96e93f8f0ece862e192cbf0a")]
 [assembly: System.Reflection.AssemblyProductAttribute("EmpMgmtSys.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EmpMgmtSys.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

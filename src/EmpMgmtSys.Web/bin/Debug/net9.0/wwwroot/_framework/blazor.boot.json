@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "EmpMgmtSys.Web",
   "resources": {
-    "hash": "sha256-FIjH4SWoL0zA/8beUCP1YrKM263j6y6Ux5kreSAlvB4=",
+    "hash": "sha256-C5CF4WHo+zg98FxeC+yrb/iEkYdyGNkfWvLSbz+cEk0=",
     "fingerprinting": {
       "Blazored.LocalStorage.rtee5ama0k.wasm": "Blazored.LocalStorage.wasm",
       "Microsoft.AspNetCore.Authorization.j0mj4vhukl.wasm": "Microsoft.AspNetCore.Authorization.wasm",
@@ -210,8 +210,8 @@
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
       "EmpMgmtSys.Core.r7mh56a1nh.wasm": "EmpMgmtSys.Core.wasm",
       "EmpMgmtSys.Core.oibyre4y69.pdb": "EmpMgmtSys.Core.pdb",
-      "EmpMgmtSys.Web.wt4v0047jv.wasm": "EmpMgmtSys.Web.wasm",
-      "EmpMgmtSys.Web.ca6cbr8t25.pdb": "EmpMgmtSys.Web.pdb"
+      "EmpMgmtSys.Web.ycmh5aqjq1.wasm": "EmpMgmtSys.Web.wasm",
+      "EmpMgmtSys.Web.ay2lclo3fl.pdb": "EmpMgmtSys.Web.pdb"
     },
     "jsModuleNative": {
       "dotnet.native.6m0hb3g78a.js": "sha256-oksVqHEW5dic8ULICrYkuUVNascZfAw7ZPMG45TR/ak="
@@ -429,11 +429,11 @@
       "mscorlib.l7xs6zruqy.wasm": "sha256-3waJ44t0BBPDuFSBnvKXk4ReWykH4S/GJoncIfrAlvg=",
       "netstandard.97to7qusgy.wasm": "sha256-K2fLR0yH1WiUkzlu09Y2p2sm9BhyhGsoYJBopqdIuV4=",
       "EmpMgmtSys.Core.r7mh56a1nh.wasm": "sha256-SZhTz1LFd3fcQcQr0tGxgmYJx7HwqF20J/C8WTlwg3o=",
-      "EmpMgmtSys.Web.wt4v0047jv.wasm": "sha256-zNWKRDPhENy4Mg2uaZ3no0xtc9j7IOh3wVs0dyt/Kog="
+      "EmpMgmtSys.Web.ycmh5aqjq1.wasm": "sha256-jocUA6sPXwDWqakZH3cVTvREBaoeW8bEFF5Lea1Efrg="
     },
     "pdb": {
       "EmpMgmtSys.Core.oibyre4y69.pdb": "sha256-0CE8GDSZTFhNPah9UVg+47FRZvG6FMSJKLdLweDJ3LQ=",
-      "EmpMgmtSys.Web.ca6cbr8t25.pdb": "sha256-1KHdwavb2212hsBSMREF1wDh0wc2aKiUPbO/l9sVa9g="
+      "EmpMgmtSys.Web.ay2lclo3fl.pdb": "sha256-MkIJTy34+MJkwJ7gh4s5Vw5MZeG8Km6gztKuS1LS4eY="
     }
   },
   "cacheBootResources": true,
